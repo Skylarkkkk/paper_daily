@@ -1,0 +1,18 @@
+{
+  "updated_at": "2026-12-07T15:44:20+08:00",
+  "total_days": 1,
+  "total_papers": 4,
+  "dates": [
+    {
+      "date": "2026-12-07",
+      "edition_type": "weekday",
+      "total_papers": 4,
+      "dexterous_count": 2,
+      "expanded_count": 2,
+      "open_source_count": 0,
+      "five_star_count": 0,
+      "trend_preview": "今日（2026-12-07）最新批次论文集中体现出三大趋势：其一，灵巧手跨本体迁移正从纯运动学重定向走向“接触动力学 + 触觉信号”的深层对齐（如 MorphMPC 的可微接触 MPC 分配与 TouchHub 的零样本触觉重定向），显著降低对机器人专属遥操作演示的依赖；其...",
+      "has_weekly_spotlight": false
+    }
+  ]
+}

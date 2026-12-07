@@ -1,0 +1,63 @@
+# 具身智能与灵巧手每日文献精读与交互阅读系统默认配置
+# 使用方式：复制本文件为 config.yaml 并按需修改本地参数（config.yaml 已被 .gitignore 忽略）
+
+cli:
+  # Antigravity CLI 可执行文件名或绝对路径（例如 C:\Users\huang\AppData\Local\agy\bin\agy.exe）
+  executable: "agy"
+  # 指定模型名称，留空表示沿用 agy CLI 默认配置
+  model: ""
+  # 推理强度（如 low / medium / high），留空表示沿用默认
+  effort: ""
+  # 每日精读流水线使用的 CLI 模式（留空直接基于预抓取原文生成，如需允许工具调用可设为 "auto"）
+  digest_mode: ""
+  # 交互式阅读问答使用的 CLI 模式，留空表示沿用默认
+  chat_mode: ""
+  # 单次问答请求超时时间（秒）
+  chat_timeout_sec: 180
+  # 单次精读生成超时时间（秒）
+  digest_timeout_sec: 600
+  # 同时调用 agy CLI 子进程的最大并发数
+  max_concurrency: 2
+
+bridge:
+  # 本地 Bridge 服务监听地址（仅建议绑定 127.0.0.1）
+  host: "127.0.0.1"
+  # 本地 Bridge 服务监听端口
+  port: 8765
+  # 允许跨域访问的前端 Origin 白名单（用于 GitHub Pages）
+  allowed_origins:
+    - "https://skylarkkkk.github.io"
+  # 允许本地开发服务器访问的 Origin 正则表达式
+  allow_local_regex: "^https?://(localhost|127\\.0\\.0\\.1)(:\\d+)?$"
+  # 单篇论文注入问答上下文的原文最大字符数
+  max_paper_context_chars: 65000
+  # 交互问答携带的历史对话轮数上限
+  history_turns: 8
+
+digest:
+  # 日期切分与调度时区
+  timezone: "Asia/Shanghai"
+  # 每日定时触发时间（24 小时制 HH:MM）
+  schedule_time: "09:30"
+  # arXiv 检索分类列表
+  arxiv_categories:
+    - "cs.RO"
+    - "cs.LG"
+    - "cs.AI"
+    - "cs.CV"
+  # 板块一（灵巧手全覆盖）每日上限篇数
+  max_dexterous: 5
+  # 板块二（拓展领域精选）每日上限篇数
+  max_expanded: 5
+  # 板块二（拓展领域精选）每日下限篇数
+  min_expanded: 3
+  # 生成每日精读后是否自动 git commit & push
+  auto_git_push: true
+
+github:
+  # 目标 Git 仓库地址
+  repo_url: "https://github.com/Skylarkkkk/paper_daily"
+  # GitHub Pages 静态站点地址
+  pages_url: "https://skylarkkkk.github.io/paper_daily/"
+  # 推送分支名称
+  branch: "main"
