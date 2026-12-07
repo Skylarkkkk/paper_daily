@@ -95,12 +95,12 @@
 ## 5. 7 大必填模块与完整 JSON Schema
 
 每篇论文条目（`PaperDigestEntry`）必须完整包含以下 **7 大必填模块**：
-1. **`tldr_and_rating`**：一句话总结、1–5★ 评分与评分依据
+1. **`tldr_and_rating`**：一句话总结、1–5★ 评分与一句话定性评分理由（不重复罗列局限）
 2. **`metadata`**：双语标题、作者、机构、发布日期、来源类型、链接集合与开源状态
-3. **`motivation`**：现有痛点（`pain_points`）与核心洞察（`core_insight`）
+3. **`motivation`**：现有痛点（`pain_points`）、核心洞察（`core_insight`）与作者原图（`key_figures`）
 4. **`methodology`**：方法总览、输入输出规格、训练机制、数据与评估指标
-5. **`formulas_and_algorithm`**：关键公式（LaTeX + 解释）、奖励/损失函数设计、核心算法伪代码
-6. **`experiments`**：仿真器、真机平台、灵巧手型号、基线对比、关键定量结果、消融发现
+5. **`formulas_and_algorithm`**：关键公式（LaTeX + 物理/优化含义）与奖励/损失函数设计（不再输出伪代码）
+6. **`experiments`**：仿真器、真机平台、灵巧手型号、核心指标对比表（含基线对比）与消融发现
 7. **`limitations_and_takeaways`**：局限性、对灵巧手研究的直接启发、Verbatim 英文原摘要
 
 ### 5.1 顶层结构（`DailyDigest`）
@@ -194,14 +194,14 @@
           }
         ],
         "reward_or_loss_design": "奖励或损失设计细节",
-        "pseudocode": "1. Initialize ...\n2. For each step ..."
+        "pseudocode": ""
       },
       "experiments": {
         "simulators": ["Isaac Gym", "MuJoCo"],
         "real_world_platforms": ["UR5e + LEAP Hand"],
         "hand_models": ["LEAP Hand"],
-        "baselines_comparison": ["vs Baseline A: +12.3%"],
-        "key_quantitative_results": "核心定量结论",
+        "baselines_comparison": [],
+        "key_quantitative_results": "核心定量对比表（含基线对比）与精炼结论",
         "ablation_findings": ["消融发现1"]
       },
       "limitations_and_takeaways": {
@@ -214,9 +214,10 @@
 }
 ```
 
-### 5.2 索引与去重账本 Schema
+### 5.2 索引、收藏与去重账本 Schema
 - **`data/index.json`**（`DigestIndex`）：记录 `updated_at`、`total_days`、`total_papers` 与按日期倒序的 `dates: list[DigestIndexItem]`。
-- **`data/pushed_papers.json`**（`PushedPapersLedger`）：持久化所有已推送论文的 `arxiv_id`、`normalized_url`、`normalized_title`、`title_en`、`pushed_date`。
+- **`data/favorites.json`**（`FavoritesCollection`）：记录跨端永久保留的收藏论文及写过本地笔记的自动归档论文（豁免 30 天滚动清理，关联本地原图迁入 `data/figures/favorites/`；私人笔记正文仅存本机 SQLite，不写入仓库）。
+- **`data/pushed_papers.json`**（`PushedPapersLedger`）：持久化所有已推送论文的 `arxiv_id`、`normalized_url`、`normalized_title`、`title_en`、`pushed_date`（保留 365 天防重复推送）。
 
 ---
 

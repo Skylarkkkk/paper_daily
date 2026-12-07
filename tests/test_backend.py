@@ -714,3 +714,64 @@ print(json.dumps({"event": "result", "result": {"conversation_id": "conv-nested-
     assert res.structured_output == {"ok": True}
     assert res.usage == {"total_tokens": 42}
 
+
+@pytest.mark.asyncio
+async def test_bridge_favorites_crud_and_digest_fallback(tmp_path: Path) -> None:
+    from backend.bridge_server import _find_paper_digest
+
+    fig_dir = tmp_path / "data" / "figures" / "2026-04-12"
+    fig_dir.mkdir(parents=True, exist_ok=True)
+    (fig_dir / "2604.12345_fig1.webp").write_bytes(b"webp-data")
+
+    paper = _sample_paper_entry()
+    paper["key_figures"] = [
+        {
+            "figure_id": "Figure 1",
+            "role": "pipeline",
+            "url": "data/figures/2026-04-12/2604.12345_fig1.webp",
+            "caption": "Pipeline",
+        }
+    ]
+
+    app = create_app(
+        config={
+            "bridge": {
+                "allowed_origins": ["https://skylarkkkk.github.io"],
+                "trust_whitelisted_origins": True,
+            },
+            "cli": {"executable": "mock"},
+        },
+        chat_store=ChatStore(tmp_path / "cache" / "chat_store.sqlite3"),
+        bridge_token="fav-secret-token",
+        project_root=tmp_path,
+    )
+    auth_headers = {"X-Bridge-Token": "fav-secret-token"}
+
+    transport = httpx.ASGITransport(app=app)
+    async with httpx.AsyncClient(transport=transport, base_url="http://127.0.0.1:8765") as client:
+        r0 = await client.get("/api/favorites", headers=auth_headers)
+        assert r0.status_code == 200
+        assert r0.json()["items"] == []
+
+        r1 = await client.post(
+            "/api/favorites",
+            headers=auth_headers,
+            json={"origin_date": "2026-04-12", "paper": paper},
+        )
+        assert r1.status_code == 200
+        items = r1.json()["items"]
+        assert len(items) == 1
+        assert items[0]["arxiv_id"] == "2604.12345"
+        assert items[0]["paper"]["key_figures"][0]["url"] == "data/figures/favorites/2604.12345_fig1.webp"
+        assert (tmp_path / "data" / "figures" / "favorites" / "2604.12345_fig1.webp").is_file()
+
+        # Verify _find_paper_digest falls back to favorites.json even when digests dir is empty
+        found = _find_paper_digest("2604.12345", tmp_path / "data" / "digests", repo_root=tmp_path)
+        assert found is not None
+        assert found["arxiv_id"] == "2604.12345"
+
+        r2 = await client.delete("/api/favorites/2604.12345", headers=auth_headers)
+        assert r2.status_code == 200
+        assert r2.json()["items"] == []
+        assert not (tmp_path / "data" / "figures" / "favorites" / "2604.12345_fig1.webp").exists()
+

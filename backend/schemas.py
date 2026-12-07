@@ -73,14 +73,14 @@ class KeyFormula(BaseModel):
 class PaperFormulasAndAlgorithm(BaseModel):
     key_formulas: list[KeyFormula]
     reward_or_loss_design: str
-    pseudocode: str
+    pseudocode: str = ""
 
 
 class PaperExperiments(BaseModel):
     simulators: list[str]
     real_world_platforms: list[str]
     hand_models: list[str]
-    baselines_comparison: list[str]
+    baselines_comparison: list[str] = Field(default_factory=list)
     key_quantitative_results: str
     ablation_findings: list[str]
 
@@ -187,6 +187,18 @@ class PushedPaperRecord(BaseModel):
 class PushedPapersLedger(BaseModel):
     updated_at: str
     entries: list[PushedPaperRecord]
+
+
+class FavoritePaperRecord(BaseModel):
+    arxiv_id: str
+    origin_date: str
+    saved_at: str
+    paper: PaperDigestEntry
+
+
+class FavoritesCollection(BaseModel):
+    updated_at: str
+    items: list[FavoritePaperRecord] = Field(default_factory=list)
 
 
 def normalize_arxiv_id(raw: str) -> str:

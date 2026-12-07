@@ -100,14 +100,14 @@ export interface KeyFormula {
 export interface PaperFormulasAndAlgorithm {
   key_formulas: KeyFormula[];
   reward_or_loss_design: string;
-  pseudocode: string;
+  pseudocode?: string;
 }
 
 export interface PaperExperiments {
   simulators: string[];
   real_world_platforms: string[];
   hand_models: string[];
-  baselines_comparison: string[];
+  baselines_comparison?: string[];
   key_quantitative_results: string;
   ablation_findings: string[];
 }
@@ -155,6 +155,18 @@ export interface DailyDigest {
   };
   weekly_spotlight: WeeklySpotlight | null;
   papers: PaperDigestEntry[];
+}
+
+export interface FavoritePaperRecord {
+  arxiv_id: string;
+  origin_date: string;
+  saved_at: string;
+  paper: PaperDigestEntry;
+}
+
+export interface FavoritesCollection {
+  updated_at: string;
+  items: FavoritePaperRecord[];
 }
 
 export interface BridgeSettings {

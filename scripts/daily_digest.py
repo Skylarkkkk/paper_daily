@@ -603,9 +603,11 @@ def anchor_paper_entry(
     if not str(os_info.get("status_note", "")).strip():
         os_info["status_note"] = "已开源代码" if os_info["has_code"] else "暂未发现公开代码仓库"
 
-    # Anchor verbatim English abstract
+    # Anchor verbatim English abstract and strip pseudocode
     if candidate.abstract:
         data["limitations_and_takeaways"]["abstract_en"] = candidate.abstract
+    if isinstance(data.get("formulas_and_algorithm"), dict):
+        data["formulas_and_algorithm"]["pseudocode"] = ""
 
     return PaperDigestEntry.model_validate(data)
 
@@ -848,7 +850,7 @@ def render_digest_markdown(digest: DailyDigest) -> str:
                 lines.extend(_fmt_md_field("数据与评测指标", paper.methodology.data_and_metrics))
             lines.append("")
 
-            lines.append("#### 核心公式与算法")
+            lines.append("#### 核心公式与目标函数设计")
             for formula in paper.formulas_and_algorithm.key_formulas:
                 lines.append(f"**{formula.name}**")
                 lines.append("$$")
@@ -862,15 +864,6 @@ def render_digest_markdown(digest: DailyDigest) -> str:
                         "Reward / Loss 设计",
                         paper.formulas_and_algorithm.reward_or_loss_design,
                     )
-                )
-            if paper.formulas_and_algorithm.pseudocode.strip():
-                lines.extend(
-                    [
-                        "",
-                        "```text",
-                        paper.formulas_and_algorithm.pseudocode.strip(),
-                        "```",
-                    ]
                 )
             lines.append("")
 
@@ -945,6 +938,23 @@ def prune_expired_data(
     ref_dt = date.fromisoformat(reference_date)
     cutoff = ref_dt - timedelta(days=retention_days)
 
+    from backend.chat_store import ChatStore
+    from backend.favorites_store import add_or_update_favorite, load_favorites
+
+    db_path = repo_root / "cache" / "chat_store.sqlite3"
+    noted_ids: set[str] = set()
+    if db_path.is_file():
+        try:
+            noted_ids = ChatStore(db_path).list_noted_arxiv_ids()
+        except Exception as exc:
+            logger.warning("Failed to inspect ChatStore notes before pruning: %s", exc)
+
+    existing_fav_ids: set[str] = {
+        normalize_arxiv_id(item.arxiv_id) or item.arxiv_id.strip()
+        for item in load_favorites(repo_root).items
+    }
+    protected_ids = noted_ids | existing_fav_ids
+
     digests_dir = repo_root / "data" / "digests"
     if digests_dir.is_dir():
         for path in sorted(digests_dir.glob("*.json")):
@@ -953,6 +963,25 @@ def prune_expired_data(
             except ValueError:
                 continue
             if file_dt < cutoff:
+                if protected_ids:
+                    try:
+                        expired_digest = DailyDigest.model_validate(
+                            json.loads(path.read_text(encoding="utf-8"))
+                        )
+                        for p in expired_digest.papers:
+                            canon = normalize_arxiv_id(p.arxiv_id) or p.arxiv_id.strip()
+                            if canon in protected_ids:
+                                add_or_update_favorite(
+                                    repo_root,
+                                    p,
+                                    origin_date=expired_digest.date,
+                                )
+                    except Exception as exc:
+                        logger.warning(
+                            "Failed to archive protected papers from %s before pruning: %s",
+                            path.name,
+                            exc,
+                        )
                 path.unlink(missing_ok=True)
                 removed["digests"].append(path.name)
 
@@ -1125,13 +1154,13 @@ def _build_paper_digest_prompt(
         "1. **克制英文括号注音**：中文精读为主，仅对核心专有名词/缩写/硬件/算法名（如 Sim2Real, VLA, MPC, MANO, LEAP Hand, Diffusion Policy）保留英文；**严禁**对普通修饰词或常见词逐个加英文括号（如禁止写 `即插即用（plug-and-play）`、`无需重训（without retraining）`、`冻结（frozen model）`、`无标注（unlabeled）`）。\n"
         "2. **严禁大段不分行的文字墙**：凡是超过 100 字的文本字段（`overview`、`io_spec`、`training_mechanism`、`data_and_metrics`、`reward_or_loss_design`、`rating_reason`），**必须**使用 Markdown 分点列表（`- **小标题**：精炼说明`）或 `\\n\\n` 短段落分段，每小点控制在 1–2 句话（40–75 字）。\n"
         "3. **严禁编造**：不得编造论文中未出现的实验数字、仿真器名称、开源链接或公式；若文中未提及，仅用 1 句极简说明（如 `未披露开源代码`），严禁反复写长篇免责废话。\n"
-        "4. **7 大必填模块格式规范**：\n"
-        "   - `tldr_and_rating`: 一句话核心总结（<= 65 字）+ 1~5 整数星级 + 分点打分理由（`- **亮点**：...\\n- **不足**：...`）。\n"
+        "4. **7 大必填模块格式规范（严格去重，拒绝跨模块复读）**：\n"
+        "   - `tldr_and_rating`: 一句话核心总结（<= 65 字）+ 1~5 整数星级 + **一句话核心打分定性理由**（<= 75 字，只点明核心技术创新与验证层级；**严禁**在此处重复罗列局限/不足，所有局限统一收归模块 7）。\n"
         "   - `metadata`: 准确英文原题、自然中文译题、作者、机构、发表日期、链接与精简开源状态。\n"
         "   - `motivation`: `pain_points` 每条必须以 `**4~10字核心痛点**：` 开头且 <= 65 字；`core_insight` 用 2 句精炼点破核心切入点。\n"
         "   - `methodology`: `overview` 用 3–4 条分点拆解核心模块；`io_spec` 严格按 `- **输入**：...\\n- **输出**：...\\n- **动作空间/频率**：...` 分行；`training_mechanism` 与 `data_and_metrics` 也用 2–3 条短分点。\n"
-        "   - `formulas_and_algorithm`: 至少包含 1 个规范 LaTeX 核心公式（`latex` 字段不要包裹外层 `$$`，`explanation` 用 1–2 句讲清核心物理/优化含义），`reward_or_loss_design` 分点写清各项作用，`pseudocode` 控制在 12–22 行清晰主干步骤。\n"
-        "   - `experiments`: 仿真器/真机/灵巧手型号尽量精简为清晰短标签；`key_quantitative_results` **必须**优先用紧凑 Markdown 表格（`| 场景/平台 | 本文方法 | 最强基线 | 关键提升 |`）+ 2 条精炼结论要点；`baselines_comparison` 和 `ablation_findings` 每条以 `**关键词**：` 开头（<= 65 字）。\n"
+        "   - `formulas_and_algorithm`: 至少包含 1 个规范 LaTeX 核心公式（`latex` 字段不要包裹外层 `$$`，`explanation` 用 1–2 句讲清核心物理/优化含义），`reward_or_loss_design` 分点写清各项作用；`pseudocode` 固定留空字符串 `\"\"`（**不需要生成伪代码**）。\n"
+        "   - `experiments`: 仿真器/真机/灵巧手型号尽量精简为清晰短标签；`baselines_comparison` 固定留空数组 `[]`，将所有与基线的定量对比统一收口到 `key_quantitative_results`（紧凑 Markdown 表格 `| 场景/平台 | 本文方法 | 最强基线 | 关键提升 |` + 1–2 条精炼结论要点）；`ablation_findings` 写 2–3 条消融结论，每条以 `**关键词**：` 开头（<= 65 字）。\n"
         "   - `limitations_and_takeaways`: `limitations` 与 `dexterous_hand_takeaways` 每条均以 `**4~10字核心锚点**：` 开头且 <= 65 字；保留完整英文原摘要 `abstract_en`。\n"
         f"4. 固定标识字段：`paper_uid`=\"{target_date}-{candidate.arxiv_id.replace('/', '_')}\"，`index_in_day`={index_in_day}，`arxiv_id`=\"{candidate.arxiv_id}\"，`section`=\"{plan.section}\"，`sub_category`=\"{plan.sub_category}\"，`is_backfill`={str(plan.is_backfill).lower()}。\n"
         f"5. 注意：论文元数据与正文已完整提供在下方，请直接生成符合 JSON Schema 的结构化结果，严禁调用任何工具（如命令行、文件读取或网页搜索）。\n\n"

@@ -43,7 +43,7 @@
       "tldr_and_rating": {
         "tldr": "提出双层形态感知可微接触 MPC 框架，联合优化跨本体接触映射与闭环控制，无需策略训练即实现多构型灵巧手与真机迁移。",
         "stars": 4,
-        "rating_reason": "- **亮点**：将接触映射筛选与无互补可微接触 MPC 统一为双层优化，无需 RL 重训或 Sim2Real 适配即在多构型灵巧手与真机取得高成功率（四指 100%、真机 82.5%）及约 85 倍重定向提速。\n- **不足**：单步求解耗时约 0.58–0.69 s 尚难支持高频实时控制，且外层采用固定接触映射与离线枚举，难以处理长程换指重抓取及复杂不规则几何物体。"
+        "rating_reason": "将接触映射筛选与无互补可微接触 MPC 统一为双层优化，无需 RL 重训或 Sim2Real 适配即在多构型灵巧手与真机取得高成功率（四指 100%、真机 82.5%）及约 85 倍重定向提速。"
       },
       "metadata": {
         "title_en": "MorphMPC: Morphology-Aware Dexterity Transfer Across Embodiments via Differentiable Contact Model Predictive Control",
@@ -107,7 +107,7 @@
           }
         ],
         "reward_or_loss_design": "- **物体追踪项（$J_k^{\\mathrm{obj}}$）与终端项（$J_k^{\\mathrm{term}}$）**：在时域内及终端步惩罚预测物体位置 L2 误差与符号不变四元数姿态误差，驱动机器人复现目标物体轨迹。\n- **指尖追踪项（$J_k^{\\mathrm{con}}$）**：将距物体表面 2 cm 内的人手指尖投影至物体网格表面，随预测物体位姿变换回世界系，采用 Huber 损失限制大偏差梯度爆炸。\n- **SDF 接触项（$J_k^{\\mathrm{SDF}}$）**：仅在演示接触相位激活，对略微内缩的物体规则基元施加 3 mm 窄带 SoftPlus 距离惩罚，防止指尖悬空或深穿透。\n- **控制正则项（$J_k^{\\mathrm{ctrl}}$）**：同时惩罚控制指令幅值平方与相邻时间步变化量平方，保证手指运动平滑且减少执行抖动。\n- **外层映射评估代价（$S(\\pi)$）**：由闭环平均物体位姿误差 $S_{\\mathrm{obj}}$ 与接触相位下的 Sigmoid 表面贴近度损失 $S_{\\mathrm{con}}$ 组成，直接以闭环物理效果筛选映射。",
-        "pseudocode": "输入: 人手演示 D={T_o, p_h, M_o}, 候选接触映射集 Π(R), 预测时域 H, 控制步数 K\n输出: 最优接触映射 π*, 闭环状态与控制轨迹 X_cl, U_cl\n\n1. 依目标构型构造候选映射集 Π(R)（H-adapt 选人手指尖，HR-adapt 联合选启用机械指）\n2. 结合首帧演示与 AnyTeleop 逆运动学初始化机器人与物体初始状态\n3. for 每个候选映射 π ∈ Π(R) do:\n4.     for 控制步 k = 0, ..., K-1 do:\n5.         观测当前状态 x_k；执行一次碰撞检测并冻结局部接触集 C_k={J, ψ, m_hat}\n6.         初始化控制序列 U（首步置零，后续平移上步最优解 U*_{k-1} 热启动）\n7.         for 迭代批次 ℓ = 0, ..., N_max-1（每 B 步评估一次）do:\n8.             按线性退火调度更新 SoftPlus 锐度 β_ℓ ∈ [6, 10]\n9.             基于冻结 C_k 前向展开可微接触动力学并自动微分计算梯度 ∇J_k\n10.            经全局范数梯度裁剪后执行 Adam 更新并投影至动作边界 [-1, 1]\n11.            在 β_final 下评估总代价：若未下降则回退终止；若连续满足早停则跳出\n12.        end for\n13.        下发首步控制量 u_k = u*_{0|k} 至 MuJoCo 或真机，获取反馈状态 x_{k+1}\n14.    end for\n15.    汇总闭环轨迹计算外层物体追踪与接触维持得分 S(π) = S_obj(π) + S_con(π)\n16. end for\n17. 选定最优映射 π* = argmin S(π)，固定该映射运行内层 MPC 闭环执行任务"
+        "pseudocode": ""
       },
       "experiments": {
         "simulators": [
@@ -120,11 +120,7 @@
           "LEAP Hand（4指/3指/2指）",
           "Robotiq 平行夹爪"
         ],
-        "baselines_comparison": [
-          "**对比运动学基线 RangedIK/KMR**：缺少接触动力学建模，四指成功率仅 33.67% 与 58.33%，远低于本文的 100%。",
-          "**对比采样基线 SPIDER**：梯度求解免去百万级序列采样，四指成功率高 37 个百分点，总耗时由 111.7 s 降至 46.3 s。",
-          "**对比 RL 参考 OmniRetarget**：虽平均位姿误差更低，但需亿级交互分任务重训，本文提速约 85 倍且各构型成功率更高。"
-        ],
+        "baselines_comparison": [],
         "key_quantitative_results": "| 场景/平台 | 本文方法 | 最强基线 | 关键提升 |\n| --- | --- | --- | --- |\n| 4指 LEAP Hand（12任务） | **100.00%**（H-adapt，46.3 s） | 91.67%（OmniRetarget，4095.1 s） / 63.00%（SPIDER，111.7 s） | 成功率 +8.33 / +37.00 pp；较 RL 提速约 85 倍 |\n| 3指 LEAP Hand（12任务） | **91.67%**（HR-adapt，52.6 s） | 75.00%（OmniRetarget，3993.0 s） / 66.50%（SPIDER，119.1 s） | 成功率 +16.67 / +25.17 pp；末端位置误差降至 4.25 cm |\n| 2指 LEAP Hand（12任务） | **83.33%**（HR-adapt，52.3 s） | 74.60%（OmniRetarget，3926.5 s） / 68.00%（SPIDER，118.7 s） | 成功率 +8.73 / +15.33 pp；显著缓解少指性能退化 |\n| 真机硬件闭环实验 | **82.5%**（MorphMPC） | 47.5%（固定映射采样基线） | 无需 Sim2Real 适配，真机成功率提升 +35.0 pp |\n\n- **跨本体性能与效率双优**：MorphMPC 免去亿级 RL 交互与百万级控制采样，在四指、三指和二指构型下均取得最高任务成功率，较运动重定向基线平均成功率提升 28.3 个百分点。\n- **非拟人夹爪泛化记录**：在 Robotiq 平行夹爪上 MorphMPC（H-adapt）取得 6.66 cm 平均位置误差与 0.25 rad 平均姿态误差（正文节选在 Table III 该行截断，其余夹爪基线数值未完整提供）。",
         "ablation_findings": [
           "**四指构型自适应增益有限**：全指可用时 Fixed 与 H-adapt 均达 100% 成功率，H-adapt 仅小幅降低末端位姿误差。",
@@ -180,7 +176,7 @@
       "tldr_and_rating": {
         "tldr": "提出解耦空间足迹与响应尺度的 TouchHub 框架，无需配对数据与重训即可将人类手套触觉直接重定向至异构灵巧手原生感测单元。",
         "stars": 5,
-        "rating_reason": "- **亮点**：问题切入极准，以共享 MANO 曲面解耦“位置”与“响应”，仅凭厂商布局和无标注录屏即可零重训跨物理机制迁移；在电容 XHand 1 Pro 与光学 Sharpa W01 两款异构商用灵巧手上完成三项高接触真机闭环验证，少样本增益显著。\n- **不足**：依赖静息态 MANO 配准，未显式建模深屈指手套滑移与人机手指曲率差异；仅对齐相对负载分布且限于法向标量触觉，尚未覆盖三轴切向力与开源代码发布。"
+        "rating_reason": "以共享 MANO 曲面解耦手部几何与传感器响应，仅凭无标注触觉录屏即可零重训跨物理机制迁移，并在 XHand 1 Pro 与 Sharpa W01 异构商用灵巧手完成真机闭环验证。"
       },
       "metadata": {
         "title_en": "TouchHub: Tactile Retargeting from Human Gloves to Dexterous Hands without Retraining",
@@ -249,7 +245,7 @@
           }
         ],
         "reward_or_loss_design": "- **足迹恢复 L1 损失**：在线性插值路径 s_t = (1-t)s_0 + t s_1 上，对覆盖通道掩码 R 内的预测足迹 ŝ_1 与真实足迹 s_1 计算 L1 误差，驱动局部注意力网络在 15 mm 测地线邻域内收拢扩散质量。\n- **强度标定流匹配损失**：基于标准化对数强度 u_d 与共享阶段桶中心 e，用均方误差回归条件速度场 ω̃_ϕ((1-t)e + t u_d, t, γ_d) 至目标速度 u_d - e，学得跨设备共享单调标定族。\n- **策略联合训练辅助损失**：下游 Diffusion Policy 除标准动作扩散去噪损失外，附加权重 0.5 的未来 +8/+16 帧机器人触觉预测头，并配合 40% 相机丢弃强化策略对触觉的因果依赖。",
-        "pseudocode": "# 阶段一：预训练（仅需注册 3D 布局与无标注触觉窗口）\n1. 为各传感器 d 估计静息中位值 ρ_d、噪声底 η_d、高负载跨度 q_d 与三参数分位数 c_d\n2. 循环直至收敛：\n3.   对每套传感器 d 采样去噪窗口 x̄，分解为平均强度 I 与单位和足迹 s_1 = x̄ / ||x̄||_1\n4.   经中介布局 d'（真实或 MANO 泊松盘采样）往返映射并叠加串扰与区域掩码，生成退化足迹 s_0\n5.   采样 t ~ U(0,1)，构造线性插值 s_t = (1-t)s_0 + t s_1，用局部注意力网络 f_θ 预测 ŝ_1 并以 L1 损失更新 θ\n6.   按阶段桶采样全皮肤对数强度 ℓ_d，计算共享潜枢轴速度匹配损失 L_int 并更新单调标定网络 ω_ϕ\n\n# 阶段二：零重训接入新皮肤与离线触觉重定向（冻结 f_θ, ω_ϕ）\n7. 读取未见手套或灵巧手 n 的 3D 布局 L_n 及无标注交互录屏，提取基线 ρ_n, q_n, η_n\n8. 计算源与目标共享覆盖区 C_ab = C_a ∩ C_b 的分位数 c_a(C_ab), c_b(C_ab)，缓存 256 点单调查表\n9. 输入源手套 8 帧窗口 x_a，去噪得到 x̄_a；若共享区总和为 0，直接返回目标静息基线 ρ_b\n10. 通过缓存单调映射将共享区对数强度 ℓ_{a|ab} 变换为目标强度 ℓ_b 与 I_b = exp(ℓ_b) - 1\n11. 用 3 mm 测地线高斯核执行零权重曲面传输，在目标布局 L_b 上获得初始扩散足迹 s_0\n12. 以 ℓ_b 为条件，在 15 mm 测地线邻域内对 f_θ 执行 4 步 Euler 迭代，恢复锐化足迹 ŝ_b\n13. 按 x̂_b = W · I_b · ŝ_b 重构原生读数，经目标噪声底 η_b 门控并加回静息基线 ρ_b\n14. 离线转换全部人类演示后，与真机演示共用未修改的原生触觉输入层联合训练 Diffusion Policy"
+        "pseudocode": ""
       },
       "experiments": {
         "simulators": [
@@ -265,12 +261,7 @@
           "Sharpa W01",
           "Wuji 2"
         ],
-        "baselines_comparison": [
-          "**几何传输与阈值**：纯传输误激活高达 0.534；加固定阈值虽降误激活，却抹除 7.7% 轻触且真机多项任务不升反降。",
-          "**非配对生成模型**：DFM 与 CycleGAN 受阶段内落点差异拖累，10 mm 定位准确率骤降至 0.074 和 0.215。",
-          "**力标定与池化法**：OpenTac 风格重叠法抹除 10.3% 轻触；FACT 风格按指求和直接丢失指内精细接触位置。",
-          "**区域槽位编码器**：FTP-1 风格编码器在六项真机任务均落后于 TouchHub，拧灯泡仅 47%–70% 对比 90%–93%。"
-        ],
+        "baselines_comparison": [],
         "key_quantitative_results": "| 场景/平台 | 本文方法 | 最强基线 | 关键提升 |\n| :--- | :--- | :--- | :--- |\n| 12 方向台架跨传感传输 | 10 mm 准度 0.731 / 误激活 0.076 / 读数误差 0.60 | OpenTac 风格 0.620 / 0.082 / 0.86；纯传输 0.743 / 0.534 / 1.54 | 较纯传输误激活降 7×、误差降 61%，恢复 4.9 单元紧凑足迹 |\n| 未见针织 Matrix（零重训） | 10 mm 准度 0.729 / 误激活 0.062 / 读数误差 0.69 | 几何传输 0.745 / 0.568 / 2.10 | 仅靠薄膜手套训练，跨物理机制误激活降 9×、误差降 3× |\n| 未见商用手与公开语料（5 套） | 误激活 0.058–0.121；漂移最低 10.4 mm（Sharpa） | 几何传输误激活 0.396–0.469；TouchScale 漂移 29.2 mm | 误激活整体降 69%–86%，TouchScale 漂移缩减 55% |\n| XHand 1 Pro 纸杯/擦板/拧灯泡 | 100% / 90% / 90%（15 条真机拧灯泡 80%） | FTP-1 风格区域编码器 60% / 60% / 70%（15 条 60%） | 三任务高出最强基线 20–40 个百分点，15 条即反超全量基线 |\n| Sharpa W01 纸杯/擦板/拧灯泡 | 90% / 97% / 93% | 纸杯阈值 100%；擦板纯真机 100%；拧灯泡掩码 50% | 光学指尖手高难拧灯泡任务暴涨 43 个百分点，兼顾稳健性 |\n\n- **跨物理机制零梯度泛化**：冻结模型仅凭厂商 3D 布局与无标注交互录屏，即可在电阻编织、电容与光学视触觉皮肤间稳定抑制 69%–86% 跨指串扰。\n- **低真机预算高效提点**：将 150 条 Juqiao 手套演示转为原生通道后，XHand 1 Pro 仅需 15 条真机演示即可在拧灯泡任务取得 80% 成功率，超越全部 79 条真机基线。",
         "ablation_findings": [
           "**双模块缺一不可**：仅做尺度标定误激活仍达 0.444，仅做足迹恢复为 0.235，二者联合降至 0.076。",
@@ -329,7 +320,7 @@
       "tldr_and_rating": {
         "tldr": "提出机器人开发智能体 Cléo，借前沿模型在仿真中自动建环境、产数据并迭代蒸馏，零人工示范落地高速实时真机策略。",
         "stars": 4,
-        "rating_reason": "- **亮点**：清晰定义从机器人使用到开发的范式跃迁，零人工示范覆盖乒乓颠球、毫米插销、白板写字与六臂协同等高难真机任务。\n- **亮点**：将慢推理完全卸载至开发期，真机端策略推理仅 45 ms，相比直接控制提速约 247 倍，兼顾泛化与高频响应。\n- **不足**：作为技术报告，除抓取外缺乏多技能定量成功率统计表，且未披露仿真器选型、机械臂型号与开源代码，复现门槛较高。\n- **不足**：面对绳索与纸张等柔性物体仍存在显著仿真失真，系鞋带、折纸盒等长程复杂任务尚无法零样本生成可用教师策略。"
+        "rating_reason": "清晰定义从机器人在线推理到离线全栈开发的范式跃迁，零人工示范覆盖乒乓颠球、毫米插销与六臂协同等高难真机任务，且真机端推理低至 45 ms。"
       },
       "metadata": {
         "title_en": "Cléo: From Robot-Use To Robot-Dev Agents",
@@ -400,7 +391,7 @@
           }
         ],
         "reward_or_loss_design": "- **显式损失未披露**：本报告未公布行为克隆、NAT 词元化及各任务 RL 奖励函数的具体解析式与权重设置。\n- **监督信号来源**：学生策略以教师在特权仿真中验证成功的轨迹及失败态 DAgger 纠偏动作为模仿目标，避免人工设计复杂真机奖励。\n- **智能体自纠错闭环**：开发智能体依据仿真成败状态自动诊断程序控制器或 RL 失败原因，并借助真机滚动结果反推仿真边界失配。",
-        "pseudocode": "Input: Real-world scene observation O_real, task specification T\nOutput: Real-time student policy pi_S1, async decision model pi_dec\n1: E_0 <- AgenticReal2Sim(O_real, T)                # Build simulation from single observation\n2: pi_T <- AgentDevelopTeacher(E_0, privileged_state) # Write controller or train RL iteratively\n3: D_0 <- RolloutTeacher(pi_T, E_0)                 # Generate zero-human-demo BC trajectories\n4: for real_round r = 1 to R_real do\n5:   for sim_round k = 1 to R_sim do\n6:     pi_S1 <- PostTrainStudent(D, obs_only=True) # Train pi_0.5 or Qwen3.6-35B-A3B + NAT\n7:     F_sim <- EvalInSimAndFindFailures(pi_S1, E)\n8:     D_corr <- TeacherTakeoverDAgger(pi_T, F_sim, E)\n9:     D <- D U D_corr                             # Aggregate sim DAgger corrections\n10:  end for\n11:  pi_dec <- FineTuneDecisionModel(D_skill)       # Train Qwen3.8-27B for skill switching\n12:  F_real <- DeployOnRealRobot(pi_S1, pi_dec)     # Run 1x real-time without frontier agent\n13:  if F_real meets target then break\n14:  E <- AgentRefineSim(E, F_real)                 # Widen ranges & fix sim-to-real gaps\n15:  D <- D U TeacherTakeoverDAgger(pi_T, F_real, E)\n16: end for\n17: return pi_S1, pi_dec"
+        "pseudocode": ""
       },
       "experiments": {
         "simulators": [
@@ -413,11 +404,7 @@
         "hand_models": [
           "无（仅使用双指夹爪）"
         ],
-        "baselines_comparison": [
-          "**对比在线直控智能体**：相较 GPT-6 Astra 直接控臂，抓取成功率由 65.7% 升至 84.3%，累计推理耗时由 74 s 降至 0.3 s。",
-          "**对比仿真特权态教师**：赋予特权状态后 Astra 仿真抓取达 100%，验证开发智能体在仿真中产出高质量示范的显著优势。",
-          "**对比人类遥操作方案**：六臂协同分拣叠杯超出人类遥操作极限，证明机器人开发智能体可突破人工示范的数据采集边界。"
-        ],
+        "baselines_comparison": [],
         "key_quantitative_results": "| 场景/平台 | 本文方法 | 最强基线 | 关键提升 |\n| :--- | :--- | :--- | :--- |\n| 仿真抓取成功率（70次，Qwen3.6+NAT） | 84.3%（V4 策略） | 65.7%（GPT-6 Astra 直控） | 成功率提升 +18.6 pp |\n| 仿真抓取教师上限（70次，特权状态） | 100.0%（Astra 仿真教师） | 65.7%（GPT-6 Astra 直控） | 特权态解锁 +34.3 pp |\n| 仿真单次成功抓取累计推理耗时 | ~0.3 s（VLA 单步 25 ms） | 74 s（GPT-6 Astra 直控） | 推理耗时加速约 247× |\n| 真机端实时推理延迟（RTX 5090） | π0.5 约 45 ms / 决策 140 ms | 在线慢思考（需中途停顿） | 稳定 1× 实速无停顿运行 |\n\n- **跨轮次迭代与泛化收敛**：真机 60 次未见物体抓取评测（含简易与困难物体各 30 次）随迭代检查点持续攀升，且后期 Sim2Real 差距明显收窄。\n- **多类高难技能实速验证**：零人工示范下自主完成桌面整理、双臂气垫球对打、乒乓颠球、毫米级插销与拧手电筒盖、白板写字及六臂协同叠杯。",
         "ablation_findings": [
           "**多轮迭代收窄迁移差**：随着仿真 DAgger 与真机回修轮次增加，仿真与真机抓取成功率同步攀升，后期 Sim2Real 差距逐步收窄。",
@@ -473,7 +460,7 @@
       "tldr_and_rating": {
         "tldr": "提出去噪预测编码 DPC，以纯上下文梯度将扩散世界模型端到端转为随机 JEPA，1.5B 参数从零预训练即媲美主流大模型。",
         "stars": 5,
-        "rating_reason": "- **亮点**：概念极度凝练，仅凭纯上下文梯度即在统一框架内打通随机视频扩散与端到端 JEPA，无须额外坍缩正则；1.5B 参数从零预训练的 DPC-WAM 在多仿真基准与 Franka FR3 真机上比肩甚至超越 3.3B–14B 模型。\n- **不足**：未依托预训练多模态大模型导致 RoboCasa-365 未见组合任务泛化明显落后于头部 VLA；低运动操作场景仍需额外引入 EMA 慢目标，且尚未在多指灵巧手等高维触觉任务上验证。"
+        "rating_reason": "以纯上下文梯度统一随机视频扩散与端到端 JEPA（免额外坍缩正则），1.5B 从零预训练 DPC-WAM 在多基准与 Franka FR3 真机上比肩甚至超越 3.3B–14B 模型且已开源。"
       },
       "metadata": {
         "title_en": "Denoising Predictive Coding: End-to-End Generative World Models",
@@ -542,7 +529,7 @@
           }
         ],
         "reward_or_loss_design": "- **潜空间去噪项 $\\mathcal{L}_z$**：以 Flow Matching 速度预测误差为核心损失，依托纯上下文梯度同时驱动 MoT 动力学主干与视觉编码器。\n- **动作块去噪项 $\\mathcal{L}_a$**：仅在 WAM 配置下启用（$\\lambda_a > 0$），与未来潜变量联合去噪，使视觉表征直接感知策略控制需求。\n- **远期跳跃去噪项 $\\mathcal{L}_{\\text{skip}}$**：由训练期专用跳跃头直接去噪 $k$ 步后的目标潜变量，为编码器补充长时程预测监督信号。\n- **无额外正则项设计**：完全不依赖对比损失或 SIGReg 分布约束，仅靠跨时间步的梯度非对称性（停止梯度 + 可选 EMA 慢目标）防止表征坍缩。",
-        "pseudocode": "# DPC / DPC-WAM 单次前向训练主干流程\n1. z_clean = online_encoder(O)                      # 编码全片观测帧并保留梯度\n2. z_tgt   = slow_encoder(O) if use_ema else z_clean\n3. z_tgt   = stop_gradient(z_tgt)                   # 阻断噪声流与目标端的编码器梯度\n4. tau, eps = sample_noise_schedule(z_tgt)\n5. z_noisy = (1 - tau) * z_tgt + tau * eps          # 构造加噪潜变量流\n6. a_noisy = add_flow_noise(A) if is_WAM else None  # WAM 模式下同步对动作块加噪\n7. C_blocks = pack_blocks(z_clean, A_clean)         # 干净上下文流 (tau=0)\n8. N_blocks = pack_blocks(z_noisy, a_noisy)         # 噪声流，按块组织 F 帧与动作\n9. mask = build_block_mask(C_blocks, N_blocks)      # N_b 仅注意 C_{<b} 与自身 N_b\n10. h_lat, h_act = MoT_backbone(C_blocks, N_blocks, mask, lang_proprio)\n11. z_hat = wide_head(h_lat, z_noisy, tau)          # 宽去噪头预测干净未来潜向量\n12. L_z   = velocity_mse(z_hat, z_noisy, z_tgt, eps, tau)\n13. z_skip = skip_head(h_lat[t], z_noisy[t+k], tau_k + cond(k, A[t:t+k]))\n14. L_skip = velocity_mse(z_skip, z_noisy[t+k], z_tgt[t+k], eps_k, tau_k)\n15. L_a   = action_flow_loss(h_act, A) if is_WAM else 0\n16. loss  = lambda_z * L_z + lambda_a * L_a + lambda_s * L_skip\n17. backprop_and_step(loss); update_ema(slow_encoder, online_encoder, d)"
+        "pseudocode": ""
       },
       "experiments": {
         "simulators": [
@@ -558,11 +545,7 @@
         "hand_models": [
           "平行夹爪（正文未涉及多指灵巧手）"
         ],
-        "baselines_comparison": [
-          "**驾驶与导航基线**：Waymo 预测 AP_L(16) 达 19.87% 优于 FlowWM，RECON 规划 ATE 降至 1.164 胜过 NWM。",
-          "**高参数效率**：仅 1.5B 参数从零预训练，在 RoboTwin 与 RoboLab 总体表现比肩 5B–14B 的主流 WAM。",
-          "**真机与复杂档领先**：RoboLab 复杂任务达 20.0%，Franka FR3 真机成功率 82.0%，均显著超越 π0.5 与 Cosmos3-Edge。"
-        ],
+        "baselines_comparison": [],
         "key_quantitative_results": "| 场景/平台 | 本文方法 | 最强基线 | 关键提升 |\n| :--- | :--- | :--- | :--- |\n| Waymo 预测 (AP_L(16) ↑ / Oracle ↑) | DPC: 19.87% / 57.98% | FlowWM†: 17.72% / 56.91% | 预测 +2.15%，Oracle 表征 +1.07% |\n| RECON 规划 (ATE ↓ / RPE ↓) | DPC: 1.164 / 0.340 | NWM†: 1.247 / 0.350 | 轨迹误差 ATE 降低 6.7% |\n| RoboCasa-365 (Total / Atomic ↑) | DPC-WAM (1.5B): 47.6% / 82.8% | ProWAM (5B): 48.1% / 76.0%；Xiaomi-Robotics-1 (5.1B): 57.4% / 80.2% | 原子任务居首 (+2.6%)，总分以 30% 参数量持平 ProWAM |\n| RoboTwin Full (C / R ↑) | DPC-WAM (1.5B): 92.9% / 92.0% | OpenWAM (7B): 93.7% / 93.5%；Lingbot-VA (5.3B): 92.9% / 91.6% | 参数量仅为 OpenWAM 的 21%，随机场景超 Lingbot-VA |\n| RoboLab (Total / Complex ↑) | DPC-WAM (1.5B): 24.7% / 20.0% | π0.5 (3.3B): 28.0% / 13.5%；DreamZero (14B): 25.7% / 14.1% | 复杂任务达 20.0%，领先所有 VLA 与 WAM 基线 |\n| 真机 Franka FR3 (5 任务 50 次 ↑) | DPC-WAM (1.5B): 82.0% (均分 88.9) | Cosmos3-Edge (3.9B): 72.0%；π0.5 (3.3B): 64.0% | 真机总成功率领先 +10.0% 至 +18.0% |\n\n- **端到端表征收益可泛化**：Waymo 的 Oracle 检测精度同步提升且 DROID 动作探针误差显著下降，证明预测编码确实让视觉特征内化了环境动力学。\n- **小参数从零训练具备强竞争力**：无需预训练多模态大模型或视频生成器，1.5B 的 DPC-WAM 即可在真机与高难度仿真操作中与 3.3B–14B 模型抗衡。",
         "ablation_findings": [
           "**纯上下文梯度防坍缩**：移除预测编码训练后 RoboCasa 成功率由 72.2% 骤降至 44.1%，通道标准差跌至 0.15。",

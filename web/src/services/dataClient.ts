@@ -1,4 +1,4 @@
-import type { DailyDigest, DigestIndex } from '../types';
+import type { DailyDigest, DigestIndex, FavoritePaperRecord, FavoritesCollection } from '../types';
 
 const digestCache = new Map<string, DailyDigest>();
 
@@ -28,4 +28,30 @@ export async function fetchDailyDigest(date: string, forceRefresh = false): Prom
   const data = (await resp.json()) as DailyDigest;
   digestCache.set(date, data);
   return data;
+}
+
+export async function fetchAllDigests(dates: string[]): Promise<DailyDigest[]> {
+  const uniqueDates = Array.from(new Set(dates.filter(Boolean)));
+  const results = await Promise.all(
+    uniqueDates.map(async (d) => {
+      try {
+        return await fetchDailyDigest(d, false);
+      } catch {
+        return null;
+      }
+    })
+  );
+  return results.filter((d): d is DailyDigest => d !== null);
+}
+
+export async function fetchStaticFavorites(): Promise<FavoritePaperRecord[]> {
+  const url = `${getBaseUrl()}data/favorites.json`;
+  try {
+    const resp = await fetch(url, { cache: 'no-cache' });
+    if (!resp.ok) return [];
+    const data = (await resp.json()) as FavoritesCollection;
+    return Array.isArray(data.items) ? data.items : [];
+  } catch {
+    return [];
+  }
 }

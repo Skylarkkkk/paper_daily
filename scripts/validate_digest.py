@@ -185,17 +185,16 @@ def validate_digest_data(
         if not _is_non_empty_str(paper.methodology.training_mechanism):
             errors.append(f"{label}: methodology.training_mechanism must be non-empty")
 
-        # Module 5: Formulas & Algorithm
+        # Module 5: Formulas & Objective Design
         has_valid_formula = any(
             _is_non_empty_str(f.name)
             and _is_non_empty_str(f.latex)
             and _is_non_empty_str(f.explanation)
             for f in paper.formulas_and_algorithm.key_formulas
         )
-        has_pseudocode = _is_non_empty_str(paper.formulas_and_algorithm.pseudocode)
-        if not (has_valid_formula or has_pseudocode):
+        if not has_valid_formula:
             errors.append(
-                f"{label}: formulas_and_algorithm requires at least one valid key_formula or non-empty pseudocode"
+                f"{label}: formulas_and_algorithm requires at least one valid key_formula"
             )
 
         # Module 6: Experiments

@@ -318,6 +318,14 @@ export function formatPaperNumber(indexInDay: number): string {
   return `#${String(indexInDay).padStart(2, '0')}`;
 }
 
+export function resolveAssetUrl(url: string): string {
+  const trimmed = (url || '').trim();
+  if (!trimmed) return '';
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  const base = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
+  return `${base}${trimmed.replace(/^\/+/, '')}`;
+}
+
 export function buildOfflineSearchResults(
   paper: PaperDigestEntry,
   query: string
@@ -361,9 +369,9 @@ export function buildOfflineSearchResults(
         .join('\n'),
     },
     {
-      moduleLabel: '模块 5 · 公式与算法',
-      fieldLabel: '奖励/损失与伪代码',
-      text: `${paper.formulas_and_algorithm.reward_or_loss_design}\n${paper.formulas_and_algorithm.pseudocode}`,
+      moduleLabel: '模块 5 · 公式与目标设计',
+      fieldLabel: '奖励/损失设计',
+      text: paper.formulas_and_algorithm.reward_or_loss_design,
     },
     {
       moduleLabel: '模块 6 · 实验与消融',
@@ -376,10 +384,10 @@ export function buildOfflineSearchResults(
     },
     {
       moduleLabel: '模块 6 · 实验与消融',
-      fieldLabel: '量化结果与 Baseline / 消融',
+      fieldLabel: '量化结果与消融',
       text: [
         paper.experiments.key_quantitative_results,
-        paper.experiments.baselines_comparison.join('\n'),
+        (paper.experiments.baselines_comparison || []).join('\n'),
         paper.experiments.ablation_findings.join('\n'),
       ].join('\n'),
     },
@@ -404,7 +412,7 @@ export function buildOfflineSearchResults(
   // Add Chinese semantic hints for common quick-ask chips
   const expandedTerms = new Set(terms);
   if (cleanQuery.includes('公式') || cleanQuery.includes('推导')) {
-    ['公式', '损失', '奖励', 'loss', 'reward', '算法', '伪代码'].forEach((k) => expandedTerms.add(k));
+    ['公式', '损失', '奖励', 'loss', 'reward', '目标'].forEach((k) => expandedTerms.add(k));
   }
   if (cleanQuery.includes('sota') || cleanQuery.includes('消融') || cleanQuery.includes('对比')) {
     ['baseline', '消融', '实验', '量化', '成功率', '对比'].forEach((k) => expandedTerms.add(k));

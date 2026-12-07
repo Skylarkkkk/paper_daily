@@ -1,8 +1,9 @@
-import { Code2, Search, Star, X } from 'lucide-react';
+import { Code2, Globe, Search, Star, X } from 'lucide-react';
 import type { SectionType } from '../types';
 
 export type SectionFilter = 'all' | SectionType;
 export type StarFilter = 0 | 4 | 5;
+export type SearchScope = 'all' | 'day';
 
 interface FilterBarProps {
   query: string;
@@ -13,6 +14,11 @@ interface FilterBarProps {
   onMinStarsChange: (val: StarFilter) => void;
   openSourceOnly: boolean;
   onOpenSourceOnlyChange: (val: boolean) => void;
+  searchScope?: SearchScope;
+  onSearchScopeChange?: (scope: SearchScope) => void;
+  canGlobalSearch?: boolean;
+  loadingGlobalSearch?: boolean;
+  isFavoritesView?: boolean;
   counts: {
     all: number;
     dexterous: number;
@@ -30,8 +36,15 @@ export function FilterBar({
   onMinStarsChange,
   openSourceOnly,
   onOpenSourceOnlyChange,
+  searchScope = 'all',
+  onSearchScopeChange,
+  canGlobalSearch = false,
+  loadingGlobalSearch = false,
+  isFavoritesView = false,
   counts,
 }: FilterBarProps) {
+  const showScopeToggle = !isFavoritesView && canGlobalSearch && Boolean(query.trim()) && Boolean(onSearchScopeChange);
+
   return (
     <section className="filter-bar" aria-label="论文筛选工具条">
       <div className="filter-row-top">
@@ -41,7 +54,11 @@ export function FilterBar({
             type="text"
             value={query}
             onChange={(e) => onQueryChange(e.target.value)}
-            placeholder="搜索标题、arXiv ID、标签、机构、方法或灵巧手型号…"
+            placeholder={
+              isFavoritesView
+                ? '在收藏夹中搜索标题、arXiv ID、标签或灵巧手型号…'
+                : '搜索标题、arXiv ID、标签、机构、方法或灵巧手型号（自动支持跨 30 天全库检索）…'
+            }
             aria-label="关键词搜索"
           />
           {query && (
@@ -55,6 +72,27 @@ export function FilterBar({
             </button>
           )}
         </div>
+
+        {showScopeToggle && onSearchScopeChange && (
+          <div className="scope-toggle-group" role="group" aria-label="检索范围">
+            <button
+              type="button"
+              className={`pill-filter ${searchScope === 'all' ? 'pill-filter--active' : ''}`}
+              onClick={() => onSearchScopeChange('all')}
+              title="搜索近 30 天全部已归档日报"
+            >
+              <Globe size={12} /> {loadingGlobalSearch ? '全库加载中…' : '全库 30 天'}
+            </button>
+            <button
+              type="button"
+              className={`pill-filter ${searchScope === 'day' ? 'pill-filter--active' : ''}`}
+              onClick={() => onSearchScopeChange('day')}
+              title="仅在当前选中日期中过滤"
+            >
+              仅当前日
+            </button>
+          </div>
+        )}
 
         <label className="toggle-chip">
           <input

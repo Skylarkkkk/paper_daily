@@ -182,7 +182,7 @@ def test_validate_digest_catches_missing_module_fields() -> None:
     paper["tldr_and_rating"]["tldr"] = "   "
     paper["motivation"]["pain_points"] = []
     paper["formulas_and_algorithm"]["key_formulas"] = []
-    paper["formulas_and_algorithm"]["pseudocode"] = ""
+    paper["formulas_and_algorithm"]["pseudocode"] = "even non-empty pseudocode cannot replace formula"
     paper["limitations_and_takeaways"]["abstract_en"] = ""
 
     ok, errors = validate_digest_data(digest, strict_dedup=False)
@@ -312,7 +312,7 @@ def test_render_digest_markdown_contains_all_sections() -> None:
     assert "## Weekly Spotlight (2026-04-06 ~ 2026-04-12)" in md
     assert "| 主题方向 | 代表论文 |" in md
     assert "$$" in md
-    assert "```text" in md
+    assert "```text" not in md
     assert "<summary>Original English Abstract</summary>" in md
     assert "We present DexPolicy" in md
 
@@ -510,4 +510,46 @@ def test_prune_expired_data_removes_old_digests_and_keeps_ledger(tmp_path: Path)
     # 2026-10-01 stays in dedup ledger (< 365 days) so it cannot be re-pushed!
     ledger_after = json.loads((tmp_path / "data" / "pushed_papers.json").read_text(encoding="utf-8"))
     assert [e["arxiv_id"] for e in ledger_after["entries"]] == ["2610.00001"]
+
+
+def test_prune_expired_data_preserves_noted_papers_in_favorites(tmp_path: Path) -> None:
+    from backend.chat_store import ChatStore
+    from backend.favorites_store import load_favorites
+    from scripts.daily_digest import prune_expired_data
+
+    digests_dir = tmp_path / "data" / "digests"
+    figures_dir = tmp_path / "data" / "figures"
+    (figures_dir / "2026-10-01").mkdir(parents=True, exist_ok=True)
+    digests_dir.mkdir(parents=True, exist_ok=True)
+
+    fig_path = figures_dir / "2026-10-01" / "2610.00001_fig1.webp"
+    fig_path.write_bytes(b"fake-webp-bytes")
+
+    noted_paper = _make_paper(arxiv_id="2610.00001", title_en="Noted Dexterous Hand Paper")
+    noted_paper["key_figures"] = [
+        {
+            "figure_id": "Figure 1",
+            "role": "pipeline",
+            "url": "data/figures/2026-10-01/2610.00001_fig1.webp",
+            "caption": "Pipeline overview",
+        }
+    ]
+    old_digest = _make_digest(date_str="2026-10-01", papers=[noted_paper])
+    (digests_dir / "2026-10-01.json").write_text(json.dumps(old_digest, ensure_ascii=False), encoding="utf-8")
+
+    # User wrote a local reading note for 2610.00001
+    store = ChatStore(tmp_path / "cache" / "chat_store.sqlite3")
+    store.save_note("2610.00001", "Important contact-implicit trick to reproduce!")
+
+    removed = prune_expired_data(tmp_path, "2026-12-07", retention_days=30, ledger_retention_days=365)
+    assert removed["digests"] == ["2026-10-01.json"]
+    assert removed["figures"] == ["2026-10-01"]
+
+    # Paper and its local figure must be permanently preserved in favorites!
+    favs = load_favorites(tmp_path)
+    assert len(favs.items) == 1
+    assert favs.items[0].arxiv_id == "2610.00001"
+    assert favs.items[0].origin_date == "2026-10-01"
+    assert favs.items[0].paper.key_figures[0].url == "data/figures/favorites/2610.00001_fig1.webp"
+    assert (tmp_path / "data" / "figures" / "favorites" / "2610.00001_fig1.webp").read_bytes() == b"fake-webp-bytes"
 

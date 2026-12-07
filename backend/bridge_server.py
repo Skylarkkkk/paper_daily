@@ -25,8 +25,13 @@ from backend.cli_adapter import (
     CliExecutionError,
     load_app_config,
 )
+from backend.favorites_store import (
+    add_or_update_favorite,
+    load_favorites,
+    remove_favorite,
+)
 from backend.paper_fetcher import FetchedPaperText, get_or_fetch_paper_text
-from backend.schemas import normalize_arxiv_id
+from backend.schemas import PaperDigestEntry, normalize_arxiv_id
 
 
 def _utc_now_iso() -> str:
@@ -55,6 +60,11 @@ def ensure_bridge_token(env_path: Path) -> str:
 
 class NoteUpdateRequest(BaseModel):
     content: str = ""
+
+
+class FavoriteUpsertRequest(BaseModel):
+    origin_date: str = ""
+    paper: PaperDigestEntry
 
 
 class ChatRequest(BaseModel):
@@ -88,20 +98,22 @@ def _find_paper_digest(
     arxiv_id: str,
     digests_dir: Path,
     paper_date: str | None = None,
+    repo_root: Path | None = None,
 ) -> dict[str, Any] | None:
     canonical = normalize_arxiv_id(arxiv_id)
-    if not canonical or not digests_dir.is_dir():
+    if not canonical:
         return None
 
     candidate_files: list[Path] = []
-    if paper_date:
-        specific = digests_dir / f"{paper_date}.json"
-        if specific.is_file():
-            candidate_files.append(specific)
+    if digests_dir.is_dir():
+        if paper_date:
+            specific = digests_dir / f"{paper_date}.json"
+            if specific.is_file():
+                candidate_files.append(specific)
 
-    for path in sorted(digests_dir.glob("*.json"), reverse=True):
-        if path not in candidate_files:
-            candidate_files.append(path)
+        for path in sorted(digests_dir.glob("*.json"), reverse=True):
+            if path not in candidate_files:
+                candidate_files.append(path)
 
     for path in candidate_files:
         try:
@@ -117,6 +129,13 @@ def _find_paper_digest(
             pid = normalize_arxiv_id(str(paper.get("arxiv_id", "")))
             if pid and pid == canonical:
                 return paper
+
+    if repo_root is not None:
+        favs = load_favorites(repo_root)
+        for item in favs.items:
+            pid = normalize_arxiv_id(item.arxiv_id)
+            if pid and pid == canonical:
+                return item.paper.model_dump(mode="json")
     return None
 
 
@@ -310,6 +329,24 @@ def create_app(
     async def put_paper_note(arxiv_id: str, body: NoteUpdateRequest) -> dict[str, Any]:
         return store.save_note(arxiv_id, body.content)
 
+    @app.get("/api/favorites", dependencies=[Depends(require_token)])
+    async def get_favorites() -> dict[str, Any]:
+        return load_favorites(root).model_dump(mode="json")
+
+    @app.post("/api/favorites", dependencies=[Depends(require_token)])
+    async def upsert_favorite(body: FavoriteUpsertRequest) -> dict[str, Any]:
+        updated = add_or_update_favorite(
+            root,
+            body.paper,
+            origin_date=body.origin_date,
+        )
+        return updated.model_dump(mode="json")
+
+    @app.delete("/api/favorites/{arxiv_id:path}", dependencies=[Depends(require_token)])
+    async def delete_favorite(arxiv_id: str) -> dict[str, Any]:
+        updated = remove_favorite(root, arxiv_id)
+        return updated.model_dump(mode="json")
+
     @app.post("/api/chat", dependencies=[Depends(require_token)])
     async def chat_stream(req: ChatRequest, request: Request) -> StreamingResponse:
         user_text = (req.question or req.message or "").strip()
@@ -338,7 +375,7 @@ def create_app(
                 paper_digest = req.paper_digest
                 if paper_digest is None:
                     paper_digest = _find_paper_digest(
-                        canonical, digests_dir, paper_date=req.paper_date
+                        canonical, digests_dir, paper_date=req.paper_date, repo_root=root
                     )
 
                 fetched_text: FetchedPaperText | None = None

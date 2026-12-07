@@ -2,11 +2,12 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   BookOpen,
-  Check,
+  Bookmark,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   ChevronUp,
   Code2,
-  Copy,
   ExternalLink,
   FileText,
   Globe,
@@ -19,7 +20,7 @@ import {
   X,
 } from 'lucide-react';
 import type { BridgeStatusSummary, PaperDigestEntry, PaperFigure } from '../types';
-import { formatPaperNumber } from '../utils/mathMarkdown';
+import { formatPaperNumber, resolveAssetUrl } from '../utils/mathMarkdown';
 import { FormulaDisplay, MathMarkdown } from './MathMarkdown';
 import { renderStars } from './PaperCard';
 import { SideChatPanel } from './SideChatPanel';
@@ -31,6 +32,12 @@ interface PaperReaderProps {
   bridgeStatus: BridgeStatusSummary;
   onBack: () => void;
   onOpenBridgeSettings: () => void;
+  prevPaper?: PaperDigestEntry | null;
+  nextPaper?: PaperDigestEntry | null;
+  positionLabel?: string;
+  onNavigateSibling?: (direction: 'prev' | 'next') => void;
+  isFavorite?: boolean;
+  onToggleFavorite?: () => void;
 }
 
 interface FloatingSelection {
@@ -49,13 +56,6 @@ const MODULE_TOC = [
   { id: 'mod-7', num: '07', label: '局限&启发' },
 ] as const;
 
-function resolveFigureUrl(url: string): string {
-  const trimmed = (url || '').trim();
-  if (/^https?:\/\//i.test(trimmed)) return trimmed;
-  const base = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
-  return `${base}${trimmed.replace(/^\/+/, '')}`;
-}
-
 export function PaperReader({
   paper,
   paperDate,
@@ -63,11 +63,15 @@ export function PaperReader({
   bridgeStatus,
   onBack,
   onOpenBridgeSettings,
+  prevPaper = null,
+  nextPaper = null,
+  positionLabel = '',
+  onNavigateSibling,
+  isFavorite = false,
+  onToggleFavorite,
 }: PaperReaderProps) {
   const [activeTab, setActiveTab] = useState<'digest' | 'pdf'>('digest');
   const [abstractOpen, setAbstractOpen] = useState(false);
-  const [pseudoExpanded, setPseudoExpanded] = useState(false);
-  const [copiedPseudo, setCopiedPseudo] = useState(false);
   const [activeFigIdx, setActiveFigIdx] = useState(0);
   const [brokenFigUrls, setBrokenFigUrls] = useState<Record<string, boolean>>({});
   const [lightboxFig, setLightboxFig] = useState<PaperFigure | null>(null);
@@ -81,7 +85,6 @@ export function PaperReader({
   useEffect(() => {
     setActiveTab('digest');
     setAbstractOpen(false);
-    setPseudoExpanded(false);
     setActiveFigIdx(0);
     setBrokenFigUrls({});
     setLightboxFig(null);
@@ -93,13 +96,34 @@ export function PaperReader({
   }, [paper.paper_uid, initialOpenChat]);
 
   useEffect(() => {
-    if (!lightboxFig) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setLightboxFig(null);
+      if (lightboxFig) {
+        if (e.key === 'Escape') setLightboxFig(null);
+        return;
+      }
+      if (!onNavigateSibling) return;
+      if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+      const activeEl = document.activeElement as HTMLElement | null;
+      if (
+        activeEl &&
+        (activeEl.tagName === 'INPUT' ||
+          activeEl.tagName === 'TEXTAREA' ||
+          activeEl.tagName === 'SELECT' ||
+          activeEl.isContentEditable)
+      ) {
+        return;
+      }
+      if (e.key === 'ArrowLeft' && prevPaper) {
+        e.preventDefault();
+        onNavigateSibling('prev');
+      } else if (e.key === 'ArrowRight' && nextPaper) {
+        e.preventDefault();
+        onNavigateSibling('next');
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [lightboxFig]);
+  }, [lightboxFig, onNavigateSibling, prevPaper, nextPaper]);
 
   const jumpToModule = (id: string) => {
     const el = document.getElementById(id);
@@ -163,16 +187,6 @@ export function PaperReader({
     window.getSelection()?.removeAllRanges();
   };
 
-  const handleCopyPseudocode = async () => {
-    try {
-      await navigator.clipboard.writeText(paper.formulas_and_algorithm.pseudocode);
-      setCopiedPseudo(true);
-      window.setTimeout(() => setCopiedPseudo(false), 1800);
-    } catch {
-      // ignore clipboard error
-    }
-  };
-
   const { metadata, tldr_and_rating, motivation, methodology, formulas_and_algorithm, experiments, limitations_and_takeaways } =
     paper;
   const { links, open_source } = metadata;
@@ -190,11 +204,50 @@ export function PaperReader({
         onKeyUp={checkSelection}
       >
         <div className="reader-top-actions">
-          <button type="button" className="btn-ghost" onClick={onBack}>
-            <ArrowLeft size={15} /> 返回每日列表
-          </button>
+          <div className="reader-top-left">
+            <button type="button" className="btn-ghost" onClick={onBack}>
+              <ArrowLeft size={15} /> 返回列表
+            </button>
+
+            {onNavigateSibling && (prevPaper || nextPaper) && (
+              <div className="reader-nav-group" role="group" aria-label="切换上下篇论文">
+                <button
+                  type="button"
+                  className="btn-ghost btn-xs"
+                  disabled={!prevPaper}
+                  onClick={() => onNavigateSibling('prev')}
+                  title={prevPaper ? `上一篇 (←)：${prevPaper.metadata.title_zh}` : '已是第一篇'}
+                >
+                  <ChevronLeft size={14} /> 上一篇
+                </button>
+                {positionLabel && <span className="reader-nav-pos">{positionLabel}</span>}
+                <button
+                  type="button"
+                  className="btn-ghost btn-xs"
+                  disabled={!nextPaper}
+                  onClick={() => onNavigateSibling('next')}
+                  title={nextPaper ? `下一篇 (→)：${nextPaper.metadata.title_zh}` : '已是最后一篇'}
+                >
+                  下一篇 <ChevronRight size={14} />
+                </button>
+              </div>
+            )}
+          </div>
 
           <div className="reader-top-right">
+            {onToggleFavorite && (
+              <button
+                type="button"
+                className={`fav-btn ${isFavorite ? 'fav-btn--active' : ''}`}
+                onClick={onToggleFavorite}
+                title={isFavorite ? '从收藏夹移除' : '收藏论文（永久保留，豁免 30 天清理）'}
+                aria-pressed={isFavorite}
+              >
+                <Bookmark size={13} fill={isFavorite ? 'currentColor' : 'none'} />
+                <span>{isFavorite ? '已收藏' : '收藏'}</span>
+              </button>
+            )}
+
             <div className="segmented-tabs" role="tablist">
               <button
                 type="button"
@@ -421,7 +474,7 @@ export function PaperReader({
                 if (figs.length === 0) return null;
                 const safeIdx = Math.min(activeFigIdx, figs.length - 1);
                 const curFig = figs[safeIdx];
-                const resolvedSrc = resolveFigureUrl(curFig.url);
+                const resolvedSrc = resolveAssetUrl(curFig.url);
                 const roleLabel = (role: PaperFigure['role']) =>
                   role === 'pipeline'
                     ? 'Pipeline / 框架总览'
@@ -540,11 +593,11 @@ export function PaperReader({
               </div>
             </section>
 
-            {/* Module 5: Formulas & Algorithm */}
+            {/* Module 5: Formulas & Objective Design */}
             <section className="module-card" id="mod-5">
               <div className="module-head">
                 <span className="module-idx">05</span>
-                <h2>关键公式与核心算法</h2>
+                <h2>关键公式与目标函数设计</h2>
               </div>
 
               {formulas_and_algorithm.key_formulas.length > 0 && (
@@ -567,69 +620,6 @@ export function PaperReader({
                 <span className="kv-label">奖励函数 / 损失设计</span>
                 <MathMarkdown content={formulas_and_algorithm.reward_or_loss_design} />
               </div>
-
-              {formulas_and_algorithm.pseudocode && (() => {
-                const pseudoLines = formulas_and_algorithm.pseudocode.split('\n');
-                const isLongPseudo = pseudoLines.length > 18;
-                const displayPseudo =
-                  isLongPseudo && !pseudoExpanded
-                    ? pseudoLines.slice(0, 16).join('\n')
-                    : formulas_and_algorithm.pseudocode;
-                return (
-                  <div className="kv-block">
-                    <div className="code-header-row">
-                      <span className="kv-label">
-                        核心伪代码（{pseudoLines.length} 行）
-                      </span>
-                      <div className="code-header-actions">
-                        {isLongPseudo && (
-                          <button
-                            type="button"
-                            className="btn-ghost btn-xs"
-                            onClick={() => setPseudoExpanded((v) => !v)}
-                          >
-                            {pseudoExpanded ? (
-                              <>
-                                <ChevronUp size={12} /> 收起
-                              </>
-                            ) : (
-                              <>
-                                <ChevronDown size={12} /> 展开全部
-                              </>
-                            )}
-                          </button>
-                        )}
-                        <button
-                          type="button"
-                          className="btn-ghost btn-xs"
-                          onClick={handleCopyPseudocode}
-                        >
-                          {copiedPseudo ? <Check size={12} /> : <Copy size={12} />}
-                          {copiedPseudo ? '已复制' : '复制伪代码'}
-                        </button>
-                      </div>
-                    </div>
-                    <div
-                      className={`pseudocode-wrap ${
-                        isLongPseudo && !pseudoExpanded ? 'pseudocode-wrap--collapsed' : ''
-                      }`}
-                    >
-                      <pre className="pseudocode-block">
-                        <code>{displayPseudo}</code>
-                      </pre>
-                      {isLongPseudo && !pseudoExpanded && (
-                        <button
-                          type="button"
-                          className="pseudocode-expand-bar"
-                          onClick={() => setPseudoExpanded(true)}
-                        >
-                          <ChevronDown size={13} /> 展开剩余 {pseudoLines.length - 16} 行伪代码
-                        </button>
-                      )}
-                    </div>
-                  </div>
-                );
-              })()}
             </section>
 
             {/* Module 6: Experiments */}
@@ -691,11 +681,11 @@ export function PaperReader({
                 <MathMarkdown content={experiments.key_quantitative_results} />
               </div>
 
-              {experiments.baselines_comparison.length > 0 && (
+              {(experiments.baselines_comparison || []).length > 0 && (
                 <div className="kv-block">
                   <span className="kv-label">Baseline 对比要点</span>
                   <ul className="styled-list">
-                    {experiments.baselines_comparison.map((item, idx) => (
+                    {(experiments.baselines_comparison || []).map((item, idx) => (
                       <li key={idx}>
                         <MathMarkdown content={item} />
                       </li>
@@ -836,7 +826,7 @@ export function PaperReader({
               </strong>
               <div className="figure-lightbox-actions">
                 <a
-                  href={resolveFigureUrl(lightboxFig.url)}
+                  href={resolveAssetUrl(lightboxFig.url)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="link-pill"
@@ -855,7 +845,7 @@ export function PaperReader({
             </div>
             <div className="figure-lightbox-body">
               <img
-                src={resolveFigureUrl(lightboxFig.url)}
+                src={resolveAssetUrl(lightboxFig.url)}
                 alt={lightboxFig.caption || lightboxFig.figure_id}
                 className="figure-lightbox-img"
               />

@@ -1,5 +1,6 @@
 import {
   BookOpen,
+  Bookmark,
   Calendar,
   Moon,
   Radio,
@@ -24,6 +25,9 @@ interface TopBarProps {
   bridgeStatus: BridgeStatusSummary;
   onOpenBridgeSettings: () => void;
   isReadingPaper: boolean;
+  favoritesCount: number;
+  isFavoritesView: boolean;
+  onSelectFavorites: () => void;
 }
 
 function editionLabel(edition: DigestIndexItem['edition_type']): string {
@@ -42,6 +46,9 @@ export function TopBar({
   bridgeStatus,
   onOpenBridgeSettings,
   isReadingPaper,
+  favoritesCount,
+  isFavoritesView,
+  onSelectFavorites,
 }: TopBarProps) {
   const statusClass =
     bridgeStatus.state === 'ready'
@@ -100,6 +107,17 @@ export function TopBar({
           {isReadingPaper && (
             <span className="topbar-mode-pill">精读模式</span>
           )}
+
+          <button
+            type="button"
+            className={`topbar-fav-btn ${isFavoritesView && !isReadingPaper ? 'topbar-fav-btn--active' : ''}`}
+            onClick={onSelectFavorites}
+            title="打开永久收藏夹（豁免 30 天清理）"
+          >
+            <Bookmark size={13} fill={isFavoritesView || favoritesCount > 0 ? 'currentColor' : 'none'} />
+            <span>收藏</span>
+            {favoritesCount > 0 && <span className="topbar-fav-count">{favoritesCount}</span>}
+          </button>
 
           <button
             type="button"

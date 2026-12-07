@@ -1,18 +1,27 @@
+import { useState } from 'react';
 import {
   BookOpen,
+  Bookmark,
+  Calendar,
   Code2,
+  Cpu,
   ExternalLink,
   Globe,
+  Hand,
   MessageSquare,
   Package,
   Star,
 } from 'lucide-react';
 import type { PaperDigestEntry } from '../types';
-import { formatPaperNumber } from '../utils/mathMarkdown';
+import { formatPaperNumber, resolveAssetUrl } from '../utils/mathMarkdown';
 
 interface PaperCardProps {
   paper: PaperDigestEntry;
-  onOpenReader: (paper: PaperDigestEntry, focusChat?: boolean) => void;
+  paperDate?: string;
+  showDateBadge?: boolean;
+  isFavorite?: boolean;
+  onToggleFavorite?: (paper: PaperDigestEntry, paperDate?: string) => void;
+  onOpenReader: (paper: PaperDigestEntry, focusChat?: boolean, paperDate?: string) => void;
 }
 
 export function renderStars(stars: number): number[] {
@@ -20,8 +29,32 @@ export function renderStars(stars: number): number[] {
   return [1, 2, 3, 4, 5].map((n) => (n <= clamped ? 1 : 0));
 }
 
-export function PaperCard({ paper, onOpenReader }: PaperCardProps) {
-  const { metadata, tldr_and_rating } = paper;
+function cleanHardwareLabel(raw: string): string {
+  const cleaned = (raw || '')
+    .replace(/（[^）]*）/g, '')
+    .replace(/\([^)]*\)/g, '')
+    .trim();
+  const base = cleaned || (raw || '').trim();
+  return base.length > 24 ? `${base.slice(0, 23)}…` : base;
+}
+
+function isMeaningfulHardware(item: string): boolean {
+  const s = (item || '').trim();
+  if (!s) return false;
+  return !/^(未提及|无|纯仿真|暂无|none|n\/a|—|-)$/i.test(s);
+}
+
+export function PaperCard({
+  paper,
+  paperDate,
+  showDateBadge = false,
+  isFavorite = false,
+  onToggleFavorite,
+  onOpenReader,
+}: PaperCardProps) {
+  const [thumbBroken, setThumbBroken] = useState(false);
+
+  const { metadata, tldr_and_rating, experiments } = paper;
   const { links, open_source } = metadata;
   const starArr = renderStars(tldr_and_rating.stars);
 
@@ -37,11 +70,26 @@ export function PaperCard({ paper, onOpenReader }: PaperCardProps) {
       ? `${metadata.authors.slice(0, 5).join(', ')} 等 ${metadata.authors.length} 人`
       : metadata.authors.join(', ');
 
+  const realPlatforms = (experiments.real_world_platforms || []).filter(isMeaningfulHardware);
+  const handModels = (experiments.hand_models || []).filter(isMeaningfulHardware);
+  const simulators = (experiments.simulators || []).filter(isMeaningfulHardware);
+  const hasRealRobot = realPlatforms.length > 0;
+
+  const previewFig = !thumbBroken && paper.key_figures && paper.key_figures.length > 0
+    ? paper.key_figures[0]
+    : null;
+  const previewSrc = previewFig ? resolveAssetUrl(previewFig.url) : '';
+
   return (
     <article className="paper-card">
       <div className="paper-card-meta-row">
         <div className="paper-card-ids">
           <span className="paper-num">{formatPaperNumber(paper.index_in_day)}</span>
+          {showDateBadge && paperDate && (
+            <span className="date-origin-pill" title={`收录日期：${paperDate}`}>
+              <Calendar size={11} /> {paperDate}
+            </span>
+          )}
           <a
             href={links.arxiv_abs}
             target="_blank"
@@ -58,62 +106,133 @@ export function PaperCard({ paper, onOpenReader }: PaperCardProps) {
           {paper.is_backfill && <span className="backfill-pill">补录</span>}
         </div>
 
-        <div
-          className="star-rating"
-          title={`推荐星级 ${tldr_and_rating.stars}/5：${tldr_and_rating.rating_reason}`}
-          aria-label={`推荐星级 ${tldr_and_rating.stars} 星`}
-        >
-          {starArr.map((filled, idx) => (
-            <Star
-              key={idx}
-              size={14}
-              className={filled ? 'star-filled' : 'star-empty'}
-              fill={filled ? 'currentColor' : 'none'}
-            />
-          ))}
-          <span className="star-num">{tldr_and_rating.stars}.0</span>
+        <div className="paper-card-right-meta">
+          <div
+            className="star-rating"
+            title={`推荐星级 ${tldr_and_rating.stars}/5：${tldr_and_rating.rating_reason}`}
+            aria-label={`推荐星级 ${tldr_and_rating.stars} 星`}
+          >
+            {starArr.map((filled, idx) => (
+              <Star
+                key={idx}
+                size={14}
+                className={filled ? 'star-filled' : 'star-empty'}
+                fill={filled ? 'currentColor' : 'none'}
+              />
+            ))}
+            <span className="star-num">{tldr_and_rating.stars}.0</span>
+          </div>
+
+          {onToggleFavorite && (
+            <button
+              type="button"
+              className={`fav-btn ${isFavorite ? 'fav-btn--active' : ''}`}
+              onClick={() => onToggleFavorite(paper, paperDate)}
+              title={isFavorite ? '从收藏夹移除' : '收藏论文（永久保留，豁免 30 天清理）'}
+              aria-pressed={isFavorite}
+            >
+              <Bookmark size={13} fill={isFavorite ? 'currentColor' : 'none'} />
+              <span>{isFavorite ? '已收藏' : '收藏'}</span>
+            </button>
+          )}
         </div>
       </div>
 
-      <div
-        className="paper-card-titles"
-        onClick={() => onOpenReader(paper, false)}
-        role="button"
-        tabIndex={0}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            onOpenReader(paper, false);
-          }
-        }}
-      >
-        <h3 className="paper-title-en">{metadata.title_en}</h3>
-        <p className="paper-title-zh">{metadata.title_zh}</p>
-      </div>
+      <div className={`paper-card-main-grid ${previewSrc ? 'paper-card-main-grid--with-thumb' : ''}`}>
+        <div className="paper-card-main-text">
+          <div
+            className="paper-card-titles"
+            onClick={() => onOpenReader(paper, false, paperDate)}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                onOpenReader(paper, false, paperDate);
+              }
+            }}
+          >
+            <h3 className="paper-title-en">{metadata.title_en}</h3>
+            <p className="paper-title-zh">{metadata.title_zh}</p>
+          </div>
 
-      <div className="paper-authors-line">
-        {authorsPreview && <span className="paper-authors">{authorsPreview}</span>}
-        {metadata.affiliations.length > 0 && (
-          <span className="paper-affils">
-            · {metadata.affiliations.slice(0, 3).join(' / ')}
-          </span>
+          <div className="paper-authors-line">
+            {authorsPreview && <span className="paper-authors">{authorsPreview}</span>}
+            {metadata.affiliations.length > 0 && (
+              <span className="paper-affils">
+                · {metadata.affiliations.slice(0, 3).join(' / ')}
+              </span>
+            )}
+          </div>
+
+          <p className="paper-tldr">
+            <span className="tldr-prefix">TL;DR</span>
+            {tldr_and_rating.tldr}
+          </p>
+
+          {(hasRealRobot || simulators.length > 0 || handModels.length > 0) && (
+            <div className="hw-inline-badges" aria-label="硬件与仿真验证概览">
+              {hasRealRobot ? (
+                <span className="hw-pill hw-pill--real" title={realPlatforms.join(' / ')}>
+                  <Cpu size={11} /> 真机验证
+                </span>
+              ) : (
+                simulators.length > 0 && (
+                  <span className="hw-pill hw-pill--sim">
+                    <Cpu size={11} /> 纯仿真
+                  </span>
+                )
+              )}
+              {handModels.slice(0, 2).map((hand) => (
+                <span key={hand} className="hw-pill hw-pill--hand" title={hand}>
+                  <Hand size={11} /> {cleanHardwareLabel(hand)}
+                </span>
+              ))}
+              {simulators.slice(0, 1).map((sim) => (
+                <span key={sim} className="hw-pill hw-pill--sim" title={sim}>
+                  {cleanHardwareLabel(sim)}
+                </span>
+              ))}
+            </div>
+          )}
+
+          {paper.tags.length > 0 && (
+            <div className="paper-tags">
+              {paper.tags.map((tag) => (
+                <span key={tag} className="tag-chip">
+                  #{tag}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {previewSrc && previewFig && (
+          <div
+            className="paper-card-thumb"
+            role="button"
+            tabIndex={0}
+            onClick={() => onOpenReader(paper, false, paperDate)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                onOpenReader(paper, false, paperDate);
+              }
+            }}
+            title={`点击进入精读查看高清原图（${previewFig.figure_id}）`}
+          >
+            <img
+              src={previewSrc}
+              alt={previewFig.caption || previewFig.figure_id}
+              loading="lazy"
+              onError={() => setThumbBroken(true)}
+            />
+            <span className="paper-card-thumb-tag">
+              {previewFig.role === 'pipeline' ? 'Pipeline' : previewFig.role === 'teaser' ? 'Teaser' : previewFig.figure_id}
+            </span>
+          </div>
         )}
       </div>
-
-      <p className="paper-tldr">
-        <span className="tldr-prefix">TL;DR</span>
-        {tldr_and_rating.tldr}
-      </p>
-
-      {paper.tags.length > 0 && (
-        <div className="paper-tags">
-          {paper.tags.map((tag) => (
-            <span key={tag} className="tag-chip">
-              #{tag}
-            </span>
-          ))}
-        </div>
-      )}
 
       <div className="paper-card-footer">
         <div className="os-badges">
@@ -173,14 +292,14 @@ export function PaperCard({ paper, onOpenReader }: PaperCardProps) {
           <button
             type="button"
             className="btn-secondary btn-sm"
-            onClick={() => onOpenReader(paper, true)}
+            onClick={() => onOpenReader(paper, true, paperDate)}
           >
             <MessageSquare size={14} /> 打开 Side Chat
           </button>
           <button
             type="button"
             className="btn-primary btn-sm"
-            onClick={() => onOpenReader(paper, false)}
+            onClick={() => onOpenReader(paper, false, paperDate)}
           >
             <BookOpen size={14} /> 进入精读
           </button>

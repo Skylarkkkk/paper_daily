@@ -5,6 +5,7 @@ import {
   Download,
   Eye,
   FileEdit,
+  FilePlus2,
   MessageSquare,
   Radio,
   Search,
@@ -85,6 +86,7 @@ export function SideChatPanel({
   const [noteContent, setNoteContent] = useState('');
   const [notePreview, setNotePreview] = useState(false);
   const [noteSaveLabel, setNoteSaveLabel] = useState('');
+  const [savedBubbleMap, setSavedBubbleMap] = useState<Record<string, boolean>>({});
 
   const abortRef = useRef<AbortController | null>(null);
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
@@ -337,6 +339,42 @@ export function SideChatPanel({
     }
   };
 
+  const handleAppendReplyToNote = (assistantIndex: number) => {
+    const assistantMsg = messages[assistantIndex];
+    if (!assistantMsg || assistantMsg.role !== 'assistant' || !assistantMsg.content.trim()) {
+      return;
+    }
+    let userMsg: ChatMessage | null = null;
+    for (let i = assistantIndex - 1; i >= 0; i -= 1) {
+      if (messages[i].role === 'user') {
+        userMsg = messages[i];
+        break;
+      }
+    }
+    const blockLines: string[] = [];
+    if (userMsg) {
+      blockLines.push(`### Q: ${userMsg.content.trim()}`);
+      if (userMsg.selected_quote) {
+        blockLines.push(`> 引用：${userMsg.selected_quote.trim().replace(/\n/g, '\n> ')}`);
+      }
+    } else {
+      blockLines.push('### Side Chat 摘录');
+    }
+    blockLines.push('', assistantMsg.content.trim());
+    const snippet = blockLines.join('\n');
+
+    setNoteContent((prev) => {
+      const trimmed = prev.trim();
+      return trimmed ? `${trimmed}\n\n---\n\n${snippet}` : snippet;
+    });
+
+    const bubbleKey = String(assistantMsg.id ?? assistantIndex);
+    setSavedBubbleMap((prev) => ({ ...prev, [bubbleKey]: true }));
+    window.setTimeout(() => {
+      setSavedBubbleMap((prev) => ({ ...prev, [bubbleKey]: false }));
+    }, 2000);
+  };
+
   const handleExportNotes = () => {
     const md = buildExportNotesMarkdown(paper, noteContent, messages);
     const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
@@ -513,7 +551,29 @@ export function SideChatPanel({
                 )}
                 {msg.role === 'assistant' ? (
                   msg.content ? (
-                    <MathMarkdown content={msg.content} />
+                    <>
+                      <MathMarkdown content={msg.content} />
+                      {!(streaming && idx === messages.length - 1) && (
+                        <div className="bubble-actions-row">
+                          <button
+                            type="button"
+                            className={`bubble-note-btn ${savedBubbleMap[String(msg.id ?? idx)] ? 'bubble-note-btn--saved' : ''}`}
+                            onClick={() => handleAppendReplyToNote(idx)}
+                            title="将本轮问答追加到当前论文的个人笔记"
+                          >
+                            {savedBubbleMap[String(msg.id ?? idx)] ? (
+                              <>
+                                <Check size={12} /> 已记入个人笔记
+                              </>
+                            ) : (
+                              <>
+                                <FilePlus2 size={12} /> + 记入笔记
+                              </>
+                            )}
+                          </button>
+                        </div>
+                      )}
+                    </>
                   ) : (
                     <span className="streaming-placeholder">正在生成回答…</span>
                   )

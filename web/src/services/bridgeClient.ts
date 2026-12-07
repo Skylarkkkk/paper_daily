@@ -6,6 +6,9 @@ import type {
   BridgeSettings,
   BridgeStatusSummary,
   ChatMessage,
+  FavoritePaperRecord,
+  FavoritesCollection,
+  PaperDigestEntry,
 } from '../types';
 
 const STORAGE_BRIDGE_URL = 'eph_bridge_url';
@@ -378,4 +381,68 @@ export function saveLocalNote(arxivId: string, content: string): void {
   } catch {
     // ignore
   }
+}
+
+const STORAGE_FAVORITES_KEY = 'eph_favorites_v1';
+
+export function loadLocalFavorites(): FavoritePaperRecord[] {
+  try {
+    const raw = localStorage.getItem(STORAGE_FAVORITES_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as FavoritePaperRecord[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveLocalFavorites(items: FavoritePaperRecord[]): void {
+  try {
+    localStorage.setItem(STORAGE_FAVORITES_KEY, JSON.stringify(items));
+  } catch {
+    // ignore
+  }
+}
+
+export async function getRemoteFavorites(): Promise<FavoritePaperRecord[]> {
+  const { baseUrl, token } = loadBridgeSettings();
+  const resp = await fetch(`${baseUrl}/api/favorites`, {
+    method: 'GET',
+    headers: buildAuthHeaders(token),
+  });
+  if (!resp.ok) {
+    throw new Error(`读取收藏夹失败 (${resp.status})`);
+  }
+  const data = (await resp.json()) as FavoritesCollection;
+  return Array.isArray(data.items) ? data.items : [];
+}
+
+export async function saveRemoteFavorite(
+  paper: PaperDigestEntry,
+  originDate: string
+): Promise<FavoritePaperRecord[]> {
+  const { baseUrl, token } = loadBridgeSettings();
+  const resp = await fetch(`${baseUrl}/api/favorites`, {
+    method: 'POST',
+    headers: buildAuthHeaders(token, { 'Content-Type': 'application/json' }),
+    body: JSON.stringify({ origin_date: originDate, paper }),
+  });
+  if (!resp.ok) {
+    throw new Error(`同步收藏失败 (${resp.status})`);
+  }
+  const data = (await resp.json()) as FavoritesCollection;
+  return Array.isArray(data.items) ? data.items : [];
+}
+
+export async function deleteRemoteFavorite(arxivId: string): Promise<FavoritePaperRecord[]> {
+  const { baseUrl, token } = loadBridgeSettings();
+  const resp = await fetch(`${baseUrl}/api/favorites/${encodeURIComponent(arxivId)}`, {
+    method: 'DELETE',
+    headers: buildAuthHeaders(token),
+  });
+  if (!resp.ok) {
+    throw new Error(`取消收藏失败 (${resp.status})`);
+  }
+  const data = (await resp.json()) as FavoritesCollection;
+  return Array.isArray(data.items) ? data.items : [];
 }

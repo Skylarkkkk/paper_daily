@@ -162,3 +162,21 @@ class ChatStore:
             "content": content,
             "updated_at": updated_at,
         }
+
+    def list_noted_arxiv_ids(self) -> set[str]:
+        """Return canonical arXiv IDs that have non-empty personal notes."""
+        with self._connect() as conn:
+            rows = conn.execute(
+                """
+                SELECT arxiv_id
+                FROM notes
+                WHERE trim(content) != ''
+                """
+            ).fetchall()
+        result: set[str] = set()
+        for row in rows:
+            raw_id = str(row["arxiv_id"] or "").strip()
+            if not raw_id:
+                continue
+            result.add(_canonical_paper_key(raw_id))
+        return result
