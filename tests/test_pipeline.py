@@ -441,3 +441,73 @@ def test_anchor_paper_entry_and_helpers() -> None:
     assert anchored.metadata.title_en == "Real Verbatim Title"
     assert anchored.metadata.links.code == "https://github.com/org/dexgrasp"
     assert anchored.limitations_and_takeaways.abstract_en == "Real verbatim abstract text."
+
+
+def test_prune_expired_data_removes_old_digests_and_keeps_ledger(tmp_path: Path) -> None:
+    from scripts.daily_digest import prune_expired_data
+
+    digests_dir = tmp_path / "data" / "digests"
+    figures_dir = tmp_path / "data" / "figures"
+    archive_dir = tmp_path / "archive"
+    cache_dir = tmp_path / "cache" / "papers"
+    for d in (digests_dir, figures_dir / "2026-10-01", figures_dir / "2026-12-05", archive_dir, cache_dir):
+        d.mkdir(parents=True, exist_ok=True)
+
+    old_digest = _make_digest(date_str="2026-10-01", papers=[_make_paper(arxiv_id="2610.00001", title_en="Old Paper")])
+    new_digest = _make_digest(date_str="2026-12-05", papers=[_make_paper(arxiv_id="2612.00002", title_en="New Paper")])
+    (digests_dir / "2026-10-01.json").write_text(json.dumps(old_digest), encoding="utf-8")
+    (digests_dir / "2026-12-05.json").write_text(json.dumps(new_digest), encoding="utf-8")
+    (figures_dir / "2026-10-01" / "2610.00001_fig1.webp").write_bytes(b"old")
+    (figures_dir / "2026-12-05" / "2612.00002_fig1.webp").write_bytes(b"new")
+    (archive_dir / "2026-10-01.md").write_text("# old", encoding="utf-8")
+    (archive_dir / "2026-12-05.md").write_text("# new", encoding="utf-8")
+
+    old_cache = cache_dir / "2610.00001.txt"
+    old_cache.write_text("old text", encoding="utf-8")
+    old_ts = os.path.getmtime(old_cache) - 45 * 86400
+    os.utime(old_cache, (old_ts, old_ts))
+
+    ledger = {
+        "updated_at": "2026-12-07T00:00:00+08:00",
+        "entries": [
+            {
+                "arxiv_id": "2610.00001",
+                "normalized_url": "https://arxiv.org/abs/2610.00001",
+                "normalized_title": "oldpaper",
+                "title_en": "Old Paper",
+                "pushed_date": "2026-10-01",
+            },
+            {
+                "arxiv_id": "2501.00000",
+                "normalized_url": "https://arxiv.org/abs/2501.00000",
+                "normalized_title": "ancientpaper",
+                "title_en": "Ancient Paper",
+                "pushed_date": "2025-01-01",
+            },
+        ],
+    }
+    (tmp_path / "data" / "pushed_papers.json").write_text(json.dumps(ledger), encoding="utf-8")
+
+    removed = prune_expired_data(
+        tmp_path,
+        "2026-12-07",
+        retention_days=30,
+        ledger_retention_days=365,
+    )
+    assert removed["digests"] == ["2026-10-01.json"]
+    assert removed["figures"] == ["2026-10-01"]
+    assert removed["archives"] == ["2026-10-01.md"]
+    assert removed["cache_papers"] == ["2610.00001.txt"]
+    assert removed["ledger_entries"] == ["2501.00000"]
+
+    # Recent files preserved
+    assert (digests_dir / "2026-12-05.json").is_file()
+    assert (figures_dir / "2026-12-05" / "2612.00002_fig1.webp").is_file()
+    assert (archive_dir / "2026-12-05.md").is_file()
+    # Index rebuilt with only recent date
+    idx_data = json.loads((tmp_path / "data" / "index.json").read_text(encoding="utf-8"))
+    assert [d["date"] for d in idx_data["dates"]] == ["2026-12-05"]
+    # 2026-10-01 stays in dedup ledger (< 365 days) so it cannot be re-pushed!
+    ledger_after = json.loads((tmp_path / "data" / "pushed_papers.json").read_text(encoding="utf-8"))
+    assert [e["arxiv_id"] for e in ledger_after["entries"]] == ["2610.00001"]
+

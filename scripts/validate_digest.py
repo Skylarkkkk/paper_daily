@@ -163,6 +163,14 @@ def validate_digest_data(
                         f"{label}: metadata.links.{link_field} must be a valid http(s) URL, got '{link_val}'"
                     )
 
+        for f_idx, fig in enumerate(paper.key_figures):
+            fig_url = (fig.url or "").strip()
+            is_rel_fig = fig_url.startswith("data/figures/") and ".." not in fig_url
+            if not (_is_valid_http_url(fig_url) or is_rel_fig):
+                errors.append(
+                    f"{label}: key_figures[{f_idx}].url must be http(s) or data/figures/... path, got '{fig_url}'"
+                )
+
         # Module 3: Motivation
         if not _is_non_empty_str_list(paper.motivation.pain_points):
             errors.append(f"{label}: motivation.pain_points must be non-empty")

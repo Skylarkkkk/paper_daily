@@ -57,6 +57,10 @@ digest:
   min_expanded: 3
   # 生成每日精读后是否自动 git commit & push
   auto_git_push: true
+  # 滚动保留最近 N 天的日报 JSON、配图、Markdown 归档与本地原文缓存（0 表示不自动清理）
+  retention_days: 30
+  # 去重台账 data/pushed_papers.json 保留天数（建议 365 天，避免 30 天前的旧论文被重复推送）
+  ledger_retention_days: 365
 
 github:
   # 目标 Git 仓库地址

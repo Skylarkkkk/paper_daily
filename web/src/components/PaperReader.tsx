@@ -10,12 +10,15 @@ import {
   ExternalLink,
   FileText,
   Globe,
+  Image as ImageIcon,
+  Maximize2,
   MessageSquare,
   Package,
   Quote,
   Star,
+  X,
 } from 'lucide-react';
-import type { BridgeStatusSummary, PaperDigestEntry } from '../types';
+import type { BridgeStatusSummary, PaperDigestEntry, PaperFigure } from '../types';
 import { formatPaperNumber } from '../utils/mathMarkdown';
 import { FormulaDisplay, MathMarkdown } from './MathMarkdown';
 import { renderStars } from './PaperCard';
@@ -46,6 +49,13 @@ const MODULE_TOC = [
   { id: 'mod-7', num: '07', label: '局限&启发' },
 ] as const;
 
+function resolveFigureUrl(url: string): string {
+  const trimmed = (url || '').trim();
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  const base = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
+  return `${base}${trimmed.replace(/^\/+/, '')}`;
+}
+
 export function PaperReader({
   paper,
   paperDate,
@@ -58,6 +68,9 @@ export function PaperReader({
   const [abstractOpen, setAbstractOpen] = useState(false);
   const [pseudoExpanded, setPseudoExpanded] = useState(false);
   const [copiedPseudo, setCopiedPseudo] = useState(false);
+  const [activeFigIdx, setActiveFigIdx] = useState(0);
+  const [brokenFigUrls, setBrokenFigUrls] = useState<Record<string, boolean>>({});
+  const [lightboxFig, setLightboxFig] = useState<PaperFigure | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(initialOpenChat);
   const [selectedQuote, setSelectedQuote] = useState('');
   const [quoteTick, setQuoteTick] = useState(0);
@@ -69,12 +82,24 @@ export function PaperReader({
     setActiveTab('digest');
     setAbstractOpen(false);
     setPseudoExpanded(false);
+    setActiveFigIdx(0);
+    setBrokenFigUrls({});
+    setLightboxFig(null);
     setFloatingSel(null);
     setSelectedQuote('');
     if (initialOpenChat) {
       setDrawerOpen(true);
     }
   }, [paper.paper_uid, initialOpenChat]);
+
+  useEffect(() => {
+    if (!lightboxFig) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightboxFig(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [lightboxFig]);
 
   const jumpToModule = (id: string) => {
     const el = document.getElementById(id);
@@ -382,12 +407,97 @@ export function PaperReader({
               )}
             </section>
 
-            {/* Module 3: Motivation */}
+            {/* Module 3: Motivation + Author Pipeline/Teaser Figures */}
             <section className="module-card" id="mod-3">
               <div className="module-head">
                 <span className="module-idx">03</span>
                 <h2>核心痛点与 Motivation</h2>
               </div>
+
+              {(() => {
+                const figs = (paper.key_figures || []).filter(
+                  (f) => f && f.url && !brokenFigUrls[f.url]
+                );
+                if (figs.length === 0) return null;
+                const safeIdx = Math.min(activeFigIdx, figs.length - 1);
+                const curFig = figs[safeIdx];
+                const resolvedSrc = resolveFigureUrl(curFig.url);
+                const roleLabel = (role: PaperFigure['role']) =>
+                  role === 'pipeline'
+                    ? 'Pipeline / 框架总览'
+                    : role === 'teaser'
+                      ? 'Teaser / 问题示意'
+                      : '论文原图';
+
+                return (
+                  <div className="paper-figure-showcase">
+                    <div className="figure-showcase-bar">
+                      <div className="figure-showcase-title">
+                        <ImageIcon size={14} />
+                        <span>作者原图 · {roleLabel(curFig.role)}</span>
+                      </div>
+                      <div className="figure-showcase-controls">
+                        {figs.length > 1 && (
+                          <div className="figure-tabs" role="tablist">
+                            {figs.map((f, idx) => (
+                              <button
+                                key={`${f.figure_id}-${idx}`}
+                                type="button"
+                                role="tab"
+                                aria-selected={idx === safeIdx}
+                                className={`figure-tab-btn ${idx === safeIdx ? 'figure-tab-btn--active' : ''}`}
+                                onClick={() => setActiveFigIdx(idx)}
+                              >
+                                {f.figure_id} · {f.role === 'pipeline' ? 'Pipeline' : f.role === 'teaser' ? 'Teaser' : '图'}
+                              </button>
+                            ))}
+                          </div>
+                        )}
+                        <button
+                          type="button"
+                          className="btn-ghost btn-xs"
+                          onClick={() => setLightboxFig(curFig)}
+                          title="点击查看大图"
+                        >
+                          <Maximize2 size={12} /> 放大原图
+                        </button>
+                      </div>
+                    </div>
+
+                    <div
+                      className="figure-canvas"
+                      role="button"
+                      tabIndex={0}
+                      onClick={() => setLightboxFig(curFig)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          setLightboxFig(curFig);
+                        }
+                      }}
+                      title="点击放大查看高清原图"
+                    >
+                      <img
+                        src={resolvedSrc}
+                        alt={curFig.caption || curFig.figure_id}
+                        className="figure-img"
+                        loading="lazy"
+                        onError={() =>
+                          setBrokenFigUrls((prev) => ({ ...prev, [curFig.url]: true }))
+                        }
+                      />
+                    </div>
+
+                    {curFig.caption && (
+                      <p className="figure-caption">
+                        <strong>{curFig.figure_id}：</strong>
+                        {curFig.caption.replace(/^(?:Figure|Fig\.?)\s*\d+\s*[:.]\s*/i, '')}
+                      </p>
+                    )}
+                  </div>
+                );
+              })()}
+
               <div className="kv-block">
                 <span className="kv-label">现有工作痛点</span>
                 <ul className="styled-list">
@@ -702,6 +812,60 @@ export function PaperReader({
           </section>
         )}
       </div>
+
+      {/* Figure Lightbox Zoom Modal */}
+      {lightboxFig && (
+        <div
+          className="figure-lightbox-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label={lightboxFig.figure_id}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setLightboxFig(null);
+          }}
+        >
+          <div className="figure-lightbox-card">
+            <div className="figure-lightbox-head">
+              <strong>
+                {lightboxFig.figure_id} ·{' '}
+                {lightboxFig.role === 'pipeline'
+                  ? 'Pipeline / 框架总览图'
+                  : lightboxFig.role === 'teaser'
+                    ? 'Teaser / 问题示意图'
+                    : '论文原图'}
+              </strong>
+              <div className="figure-lightbox-actions">
+                <a
+                  href={resolveFigureUrl(lightboxFig.url)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link-pill"
+                >
+                  新标签打开 <ExternalLink size={11} />
+                </a>
+                <button
+                  type="button"
+                  className="icon-btn"
+                  onClick={() => setLightboxFig(null)}
+                  aria-label="关闭原图预览"
+                >
+                  <X size={16} />
+                </button>
+              </div>
+            </div>
+            <div className="figure-lightbox-body">
+              <img
+                src={resolveFigureUrl(lightboxFig.url)}
+                alt={lightboxFig.caption || lightboxFig.figure_id}
+                className="figure-lightbox-img"
+              />
+            </div>
+            {lightboxFig.caption && (
+              <p className="figure-lightbox-caption">{lightboxFig.caption}</p>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* Floating Highlight-to-Ask button */}
       {floatingSel && (

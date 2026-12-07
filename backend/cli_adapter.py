@@ -46,6 +46,8 @@ DEFAULT_APP_CONFIG: dict[str, Any] = {
         "max_expanded": 5,
         "min_expanded": 3,
         "auto_git_push": True,
+        "retention_days": 30,
+        "ledger_retention_days": 365,
     },
     "github": {
         "repo_url": "https://github.com/Skylarkkkk/paper_daily",

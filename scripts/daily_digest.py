@@ -15,9 +15,11 @@ import json
 import logging
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
@@ -38,6 +40,7 @@ from backend.schemas import (  # noqa: E402
     DigestIndexItem,
     EditionType,
     PaperDigestEntry,
+    PaperFigure,
     PushedPaperRecord,
     PushedPapersLedger,
     SectionNotes,
@@ -546,6 +549,7 @@ def anchor_paper_entry(
     index_in_day: int,
     target_date: str,
     plan: SelectedPaperPlan,
+    key_figures: list[PaperFigure] | None = None,
 ) -> PaperDigestEntry:
     """Anchor model-generated PaperDigestEntry with ground-truth arXiv/HF metadata and URLs."""
     norm_id = normalize_arxiv_id(candidate.arxiv_id)
@@ -557,6 +561,8 @@ def anchor_paper_entry(
     data["section"] = plan.section
     data["sub_category"] = plan.sub_category or data.get("sub_category") or "Embodied AI"
     data["is_backfill"] = bool(plan.is_backfill)
+    if key_figures is not None:
+        data["key_figures"] = [f.model_dump() for f in key_figures]
 
     # Clamp stars to strict int 1..5
     stars = int(data["tldr_and_rating"].get("stars", 3))
@@ -825,6 +831,13 @@ def render_digest_markdown(digest: DailyDigest) -> str:
             for pt in paper.motivation.pain_points:
                 lines.append(f"- {pt}")
             lines.append(f"- **Core Insight**：{paper.motivation.core_insight}")
+            if paper.key_figures:
+                lines.append("")
+                for fig in paper.key_figures:
+                    role_label = "Pipeline / 框架总览" if fig.role == "pipeline" else "Teaser / 示意图"
+                    lines.append(f"![{fig.figure_id} ({role_label})]({fig.url})")
+                    if fig.caption:
+                        lines.append(f"*{fig.figure_id} ({role_label})：{fig.caption}*")
             lines.append("")
 
             lines.append("#### 方法详解")
@@ -907,10 +920,111 @@ def render_digest_markdown(digest: DailyDigest) -> str:
     return "\n".join(lines).rstrip() + "\n"
 
 
+def prune_expired_data(
+    repo_root: Path,
+    reference_date: str,
+    *,
+    retention_days: int = 30,
+    ledger_retention_days: int = 365,
+) -> dict[str, list[str]]:
+    """Prune digests, figures, markdown archives, and paper cache older than retention_days.
+
+    Keeps data/pushed_papers.json entries for ledger_retention_days (default 365) so pruned
+    papers are never re-pushed.
+    """
+    removed: dict[str, list[str]] = {
+        "digests": [],
+        "figures": [],
+        "archives": [],
+        "cache_papers": [],
+        "ledger_entries": [],
+    }
+    if retention_days <= 0:
+        return removed
+
+    ref_dt = date.fromisoformat(reference_date)
+    cutoff = ref_dt - timedelta(days=retention_days)
+
+    digests_dir = repo_root / "data" / "digests"
+    if digests_dir.is_dir():
+        for path in sorted(digests_dir.glob("*.json")):
+            try:
+                file_dt = date.fromisoformat(path.stem)
+            except ValueError:
+                continue
+            if file_dt < cutoff:
+                path.unlink(missing_ok=True)
+                removed["digests"].append(path.name)
+
+    figures_dir = repo_root / "data" / "figures"
+    if figures_dir.is_dir():
+        for child in sorted(figures_dir.iterdir()):
+            if not child.is_dir():
+                continue
+            try:
+                dir_dt = date.fromisoformat(child.name)
+            except ValueError:
+                continue
+            if dir_dt < cutoff:
+                shutil.rmtree(child, ignore_errors=True)
+                removed["figures"].append(child.name)
+
+    archive_dir = repo_root / "archive"
+    if archive_dir.is_dir():
+        for path in sorted(archive_dir.glob("*.md")):
+            try:
+                file_dt = date.fromisoformat(path.stem)
+            except ValueError:
+                continue
+            if file_dt < cutoff:
+                path.unlink(missing_ok=True)
+                removed["archives"].append(path.name)
+
+    cache_papers_dir = repo_root / "cache" / "papers"
+    if cache_papers_dir.is_dir():
+        cutoff_ts = time.time() - retention_days * 86400
+        for path in sorted(cache_papers_dir.glob("*.txt")):
+            try:
+                if path.stat().st_mtime < cutoff_ts:
+                    path.unlink(missing_ok=True)
+                    removed["cache_papers"].append(path.name)
+            except OSError:
+                continue
+
+    if removed["digests"]:
+        rebuild_digest_index(digests_dir, repo_root / "data" / "index.json")
+
+    if ledger_retention_days > 0:
+        ledger_path = repo_root / "data" / "pushed_papers.json"
+        if ledger_path.is_file():
+            ledger = load_ledger(ledger_path)
+            ledger_cutoff = ref_dt - timedelta(days=ledger_retention_days)
+            kept: list[PushedPaperRecord] = []
+            for entry in ledger.entries:
+                try:
+                    entry_dt = date.fromisoformat(entry.pushed_date)
+                except ValueError:
+                    kept.append(entry)
+                    continue
+                if entry_dt < ledger_cutoff:
+                    removed["ledger_entries"].append(entry.arxiv_id)
+                else:
+                    kept.append(entry)
+            if removed["ledger_entries"]:
+                ledger.entries = kept
+                ledger.updated_at = now_beijing_iso()
+                ledger_path.write_text(
+                    json.dumps(ledger.model_dump(mode="json"), ensure_ascii=False, indent=2) + "\n",
+                    encoding="utf-8",
+                )
+
+    return removed
+
+
 def git_publish(target_date: str, edition: EditionType, branch: str = "main") -> None:
-    """Stage data/ and archive/, commit if changed, and push to origin."""
+    """Stage data/ and archive/ (including pruned deletions), commit if changed, and push to origin."""
     subprocess.run(
-        ["git", "add", "data/", "archive/"],
+        ["git", "add", "-A", "data/", "archive/"],
         cwd=str(REPO_ROOT),
         check=True,
     )
@@ -1120,6 +1234,7 @@ def _load_recent_digests(digests_dir: Path, target_date: str, days: int = 7) -> 
 
 async def run_pipeline(args: argparse.Namespace) -> int:
     from backend.cli_adapter import AgyCliAdapter, load_app_config
+    from backend.figure_extractor import extract_paper_figures
     from backend.paper_fetcher import get_or_fetch_paper_text
 
     config = load_app_config()
@@ -1131,6 +1246,24 @@ async def run_pipeline(args: argparse.Namespace) -> int:
     target_date = args.date or today_beijing_str()
     # Validate date format early
     date.fromisoformat(target_date)
+
+    retention_days = (
+        args.retention_days
+        if args.retention_days is not None
+        else int(digest_cfg.get("retention_days", 30))
+    )
+    ledger_retention_days = int(digest_cfg.get("ledger_retention_days", 365))
+
+    if args.prune_only:
+        removed = prune_expired_data(
+            REPO_ROOT,
+            target_date,
+            retention_days=retention_days,
+            ledger_retention_days=ledger_retention_days,
+        )
+        print(f"[PRUNE] retention_days={retention_days}: {json.dumps(removed, ensure_ascii=False)}")
+        return 0
+
     edition: EditionType = args.edition or determine_edition_type(target_date)
 
     digests_dir = REPO_ROOT / "data" / "digests"
@@ -1228,10 +1361,18 @@ async def run_pipeline(args: argparse.Namespace) -> int:
 
     async def _process_one(idx: int, plan: SelectedPaperPlan) -> PaperDigestEntry:
         cand = cand_map[plan.arxiv_id]
-        fetched = await get_or_fetch_paper_text(
-            plan.arxiv_id,
-            cache_dir=REPO_ROOT / "cache" / "papers",
-            max_chars=max_chars,
+        fetched, figures = await asyncio.gather(
+            get_or_fetch_paper_text(
+                plan.arxiv_id,
+                cache_dir=REPO_ROOT / "cache" / "papers",
+                max_chars=max_chars,
+            ),
+            extract_paper_figures(
+                plan.arxiv_id,
+                target_date=target_date,
+                repo_root=REPO_ROOT,
+                max_figures=2,
+            ),
         )
         prompt = _build_paper_digest_prompt(
             candidate=cand,
@@ -1257,6 +1398,7 @@ async def run_pipeline(args: argparse.Namespace) -> int:
             index_in_day=idx,
             target_date=target_date,
             plan=plan,
+            key_figures=figures,
         )
 
     paper_entries = await asyncio.gather(
@@ -1315,6 +1457,16 @@ async def run_pipeline(args: argparse.Namespace) -> int:
     archive_path.write_text(render_digest_markdown(digest), encoding="utf-8")
 
     update_pushed_papers_ledger(digest, ledger_path, force=args.force)
+
+    if retention_days > 0:
+        pruned = prune_expired_data(
+            REPO_ROOT,
+            target_date,
+            retention_days=retention_days,
+            ledger_retention_days=ledger_retention_days,
+        )
+        if any(pruned.values()):
+            logger.info("Pruned expired data (> %d days): %s", retention_days, pruned)
 
     print(
         f"[OK] Generated {digest_path.relative_to(REPO_ROOT)}, "
@@ -1375,6 +1527,17 @@ def build_arg_parser() -> argparse.ArgumentParser:
         "--skip-git",
         action="store_true",
         help="Skip git commit and git push",
+    )
+    parser.add_argument(
+        "--prune-only",
+        action="store_true",
+        help="Only prune digests/figures/archives/cache older than retention_days and rebuild index.json",
+    )
+    parser.add_argument(
+        "--retention-days",
+        type=int,
+        default=None,
+        help="Override rolling retention window in days (default: config digest.retention_days, 30)",
     )
     return parser
 

@@ -26,6 +26,20 @@
         "Sim2Real免适配"
       ],
       "is_backfill": false,
+      "key_figures": [
+        {
+          "figure_id": "Figure 3",
+          "role": "pipeline",
+          "url": "https://arxiv.org/html/2612.07741v1/bilevel.png",
+          "caption": "Fig. 3: Overview of the bilevel manipulation transfer framework. (a) The outer level selects a morphology-adaptive contact assignment by evaluating object tracking and contact maintenance over the closed-loop rollout of each candidate. (b) For each assignment, the inner level op…"
+        },
+        {
+          "figure_id": "Figure 1",
+          "role": "teaser",
+          "url": "https://arxiv.org/html/2612.07741v1/teaser_v2.png",
+          "caption": "Fig. 1: Morphology-aware manipulation transfer from a human demonstration to a dexterous hand and a two-finger configuration. Our framework adapts contact assignments to the available robot contact sites and uses gradient-based MPC to reproduce the demonstrated object motion in…"
+        }
+      ],
       "tldr_and_rating": {
         "tldr": "提出双层形态感知可微接触 MPC 框架，联合优化跨本体接触映射与闭环控制，无需策略训练即实现多构型灵巧手与真机迁移。",
         "stars": 4,
@@ -149,6 +163,20 @@
         "Diffusion Policy"
       ],
       "is_backfill": false,
+      "key_figures": [
+        {
+          "figure_id": "Figure 1",
+          "role": "teaser",
+          "url": "data/figures/2026-12-07/2612.07347_fig1.webp",
+          "caption": "Figure 1. TouchHub retargets tactile demonstrations across sensors. (a) Gloves and robot hands share a 3D MANO surface. (b) A Matrix press, its projection onto Crocket, the TouchHub reconstruction, and the measured Crocket contact. (c) Robot task success with robot demonstration…"
+        },
+        {
+          "figure_id": "Figure 2",
+          "role": "figure",
+          "url": "data/figures/2026-12-07/2612.07347_fig2.webp",
+          "caption": "Figure 2. Taxel layouts on a shared MANO surface [27]. Each column pairs a glove or robot hand (top) with its registered layout (bottom). Blue, teal, and ochre denote resistive, capacitive, and optical sensors, respectively."
+        }
+      ],
       "tldr_and_rating": {
         "tldr": "提出解耦空间足迹与响应尺度的 TouchHub 框架，无需配对数据与重训即可将人类手套触觉直接重定向至异构灵巧手原生感测单元。",
         "stars": 5,
@@ -284,6 +312,20 @@
         "反应式控制"
       ],
       "is_backfill": false,
+      "key_figures": [
+        {
+          "figure_id": "Figure 2",
+          "role": "pipeline",
+          "url": "data/figures/2026-12-07/2612.07934_fig2.webp",
+          "caption": "Figure 2. A robot-use agent (left) controls the robot directly through actions or code. A robot-dev agent (right) builds a robot-dev stack to generate demonstrations in simulation. A policy trained on those demonstrations reads the robot’s observations and sends actions in real…"
+        },
+        {
+          "figure_id": "Figure 1",
+          "role": "teaser",
+          "url": "data/figures/2026-12-07/2612.07934_fig1.webp",
+          "caption": "Figure 1. Featured demonstrations from Section 4. Every policy runs autonomously on the real robot at real-time (1×) speed."
+        }
+      ],
       "tldr_and_rating": {
         "tldr": "提出机器人开发智能体 Cléo，借前沿模型在仿真中自动建环境、产数据并迭代蒸馏，零人工示范落地高速实时真机策略。",
         "stars": 4,
@@ -414,6 +456,20 @@
         "多机器人预训练"
       ],
       "is_backfill": false,
+      "key_figures": [
+        {
+          "figure_id": "Figure 2",
+          "role": "pipeline",
+          "url": "https://arxiv.org/html/2612.07941v1/overall.png",
+          "caption": "Figure 2 : Overview of DPC. (a) One forward pass runs the MoT denoiser over a clean context stream and a noisy stream of the same clip. The noisy stream holds detached, noised latents and actions, so the gradient of the denoising loss returns to the encoder ℰ θ \\mathcal{E}_{\\the…"
+        },
+        {
+          "figure_id": "Figure 1",
+          "role": "teaser",
+          "url": "https://arxiv.org/html/2612.07941v1/teaser_v.png",
+          "caption": "Figure 1 : Denoising Predictive Coding (DPC). Left: the loss on a future frame trains the denoiser and, through the clean context of earlier frames only, the encoder; the gradient stops at the frame’s own noisy input. Right: success rate (%) of DPC-WAM, our World-Action Model, a…"
+        }
+      ],
       "tldr_and_rating": {
         "tldr": "提出去噪预测编码 DPC，以纯上下文梯度将扩散世界模型端到端转为随机 JEPA，1.5B 参数从零预训练即媲美主流大模型。",
         "stars": 5,

@@ -91,6 +91,13 @@ class PaperLimitationsAndTakeaways(BaseModel):
     abstract_en: str
 
 
+class PaperFigure(BaseModel):
+    figure_id: str = Field(min_length=1)
+    role: Literal["pipeline", "teaser", "figure"] = "pipeline"
+    url: str = Field(min_length=1)
+    caption: str = ""
+
+
 class PaperDigestEntry(BaseModel):
     paper_uid: str
     index_in_day: int
@@ -99,6 +106,7 @@ class PaperDigestEntry(BaseModel):
     sub_category: str
     tags: list[str]
     is_backfill: bool = False
+    key_figures: list[PaperFigure] = Field(default_factory=list)
     tldr_and_rating: TldrAndRating
     metadata: PaperMetadata
     motivation: PaperMotivation

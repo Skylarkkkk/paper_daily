@@ -118,6 +118,13 @@ export interface PaperLimitationsAndTakeaways {
   abstract_en: string;
 }
 
+export interface PaperFigure {
+  figure_id: string;
+  role: 'pipeline' | 'teaser' | 'figure';
+  url: string;
+  caption: string;
+}
+
 export interface PaperDigestEntry {
   paper_uid: string;
   index_in_day: number;
@@ -126,6 +133,7 @@ export interface PaperDigestEntry {
   sub_category: string;
   tags: string[];
   is_backfill: boolean;
+  key_figures?: PaperFigure[];
   tldr_and_rating: PaperTldrAndRating;
   metadata: PaperMetadata;
   motivation: PaperMotivation;
