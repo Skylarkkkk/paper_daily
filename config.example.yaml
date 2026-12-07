@@ -2,7 +2,9 @@
 # 使用方式：复制本文件为 config.yaml 并按需修改本地参数（config.yaml 已被 .gitignore 忽略）
 
 cli:
-  # Antigravity CLI 可执行文件名或绝对路径（例如 C:\Users\huang\AppData\Local\agy\bin\agy.exe）
+  # 本地官方 CLI 提供方："auto"（自动探测，优先 agy，其次 gemini）、"agy" 或 "gemini"（纯本地 stdin->stdout 进程调用，严禁反代）
+  provider: "auto"
+  # Antigravity CLI 或 Gemini CLI 可执行文件名或绝对路径（例如 C:\Users\huang\AppData\Local\agy\bin\agy.exe 或 gemini）
   executable: "agy"
   # 指定模型名称，留空表示沿用 agy CLI 默认配置
   model: ""
@@ -29,6 +31,8 @@ bridge:
     - "https://skylarkkkk.github.io"
   # 允许本地开发服务器访问的 Origin 正则表达式
   allow_local_regex: "^https?://(localhost|127\\.0\\.0\\.1)(:\\d+)?$"
+  # 白名单 Origin（如自己的 GitHub Pages 域名与本机 localhost）免手动填 Token 直连，非白名单来源仍强制拦截
+  trust_whitelisted_origins: true
   # 单篇论文注入问答上下文的原文最大字符数
   max_paper_context_chars: 65000
   # 交互问答携带的历史对话轮数上限

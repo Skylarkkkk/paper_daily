@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T15:44:20+08:00",
+  "updated_at": "2026-12-07T16:44:50+08:00",
   "entries": [
     {
       "arxiv_id": "2612.07741",
@@ -23,10 +23,10 @@
       "pushed_date": "2026-12-07"
     },
     {
-      "arxiv_id": "2612.07450",
-      "normalized_url": "https://arxiv.org/abs/2612.07450",
-      "normalized_title": "am-tec:action-relevantmultimodaltokenroutingviaexpertchoiceinvision-language-actionmodels",
-      "title_en": "AM-TEC: Action-Relevant Multimodal Token Routing via Expert Choice in Vision-Language-Action Models",
+      "arxiv_id": "2612.07941",
+      "normalized_url": "https://arxiv.org/abs/2612.07941",
+      "normalized_title": "denoisingpredictivecoding:end-to-endgenerativeworldmodels",
+      "title_en": "Denoising Predictive Coding: End-to-End Generative World Models",
       "pushed_date": "2026-12-07"
     }
   ]

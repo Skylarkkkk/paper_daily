@@ -19,6 +19,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 DEFAULT_APP_CONFIG: dict[str, Any] = {
     "cli": {
+        "provider": "auto",
         "executable": "agy",
         "model": "",
         "effort": "",
@@ -33,6 +34,7 @@ DEFAULT_APP_CONFIG: dict[str, Any] = {
         "port": 8765,
         "allowed_origins": ["https://skylarkkkk.github.io"],
         "allow_local_regex": r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$",
+        "trust_whitelisted_origins": True,
         "max_paper_context_chars": 65000,
         "history_turns": 8,
     },
@@ -153,9 +155,20 @@ class AgyCliAdapter:
             self._semaphores[loop_id] = sem
         return sem
 
-    def resolve_executable(self) -> Path:
-        """Resolve the agy CLI executable in strict priority order."""
+    def resolve_provider(self, exe: Path | None = None) -> Literal["agy", "gemini"]:
         cli_cfg = self.config.get("cli", {})
+        raw = str(cli_cfg.get("provider", "auto") or "auto").strip().lower()
+        if raw in {"agy", "gemini"}:
+            return raw  # type: ignore[return-value]
+        name = (exe.name if exe is not None else str(cli_cfg.get("executable", ""))).lower()
+        if "gemini" in name:
+            return "gemini"
+        return "agy"
+
+    def resolve_executable(self) -> Path:
+        """Resolve the official local CLI executable (agy or gemini) in strict priority order."""
+        cli_cfg = self.config.get("cli", {})
+        provider_pref = str(cli_cfg.get("provider", "auto") or "auto").strip().lower()
         configured = str(cli_cfg.get("executable", "") or "").strip()
 
         if configured:
@@ -169,37 +182,52 @@ class AgyCliAdapter:
             if p.is_file():
                 return p.resolve()
 
-        if configured and configured not in {"agy", "agy-cli"}:
+        if configured and configured not in {"agy", "agy-cli", "gemini"}:
             found_cfg = shutil.which(configured)
             if found_cfg:
                 return Path(found_cfg).resolve()
 
-        for name in ("agy", "agy-cli"):
+        search_names = ("gemini",) if provider_pref == "gemini" else ("agy", "agy-cli", "gemini")
+        for name in search_names:
             found = shutil.which(name)
             if found:
                 return Path(found).resolve()
 
-        local_appdata = os.environ.get("LOCALAPPDATA", "").strip()
-        if local_appdata:
-            p = Path(local_appdata) / "agy" / "bin" / "agy.exe"
-            if p.is_file():
-                return p.resolve()
+        if provider_pref != "gemini":
+            local_appdata = os.environ.get("LOCALAPPDATA", "").strip()
+            if local_appdata:
+                p = Path(local_appdata) / "agy" / "bin" / "agy.exe"
+                if p.is_file():
+                    return p.resolve()
 
-        home_win = Path.home() / "AppData" / "Local" / "agy" / "bin" / "agy.exe"
-        if home_win.is_file():
-            return home_win.resolve()
+            home_win = Path.home() / "AppData" / "Local" / "agy" / "bin" / "agy.exe"
+            if home_win.is_file():
+                return home_win.resolve()
 
-        home_unix = Path.home() / ".local" / "bin" / "agy"
-        if home_unix.is_file():
-            return home_unix.resolve()
+            home_unix = Path.home() / ".local" / "bin" / "agy"
+            if home_unix.is_file():
+                return home_unix.resolve()
+
+        appdata = os.environ.get("APPDATA", "").strip()
+        if appdata:
+            gem_js = Path(appdata) / "npm" / "node_modules" / "@google" / "gemini-cli" / "bundle" / "gemini.js"
+            if gem_js.is_file():
+                return gem_js.resolve()
+            gem_cmd = Path(appdata) / "npm" / "gemini.cmd"
+            if gem_cmd.is_file():
+                return gem_cmd.resolve()
 
         raise FileNotFoundError(
-            "Unable to locate agy CLI executable. Configure cli.executable or AGY_CLI_PATH."
+            "Unable to locate official agy or gemini CLI executable. Configure cli.executable or AGY_CLI_PATH."
         )
 
     def _build_base_exec(self, exe: Path) -> list[str]:
-        if exe.suffix.lower() == ".py":
+        suffix = exe.suffix.lower()
+        if suffix == ".py":
             return [sys.executable, str(exe)]
+        if suffix in {".js", ".mjs", ".cjs"}:
+            node = shutil.which("node") or "node"
+            return [node, str(exe)]
         return [str(exe)]
 
     async def check_health(self, timeout_sec: float = 10.0) -> dict[str, Any]:
@@ -274,8 +302,9 @@ class AgyCliAdapter:
         json_schema_path: Path | None = None,
         disable_slash_commands: bool = True,
     ) -> AsyncIterator[CliStreamEvent]:
-        """Stream NDJSON events from `agy` using stdin/stdout without a shell."""
+        """Stream response events from official local CLI (`agy` or `gemini`) via stdin/stdout without a shell."""
         exe = self.resolve_executable()
+        provider = self.resolve_provider(exe)
         cli_cfg = self.config.get("cli", {})
 
         eff_model = model if model is not None else str(cli_cfg.get("model", "") or "")
@@ -286,6 +315,82 @@ class AgyCliAdapter:
             if timeout_sec is not None
             else int(cli_cfg.get("chat_timeout_sec", 180))
         )
+
+        if provider == "gemini":
+            cmd = [
+                *self._build_base_exec(exe),
+                "-p",
+                "Read the complete academic prompt from stdin and answer directly.",
+            ]
+            if eff_model:
+                cmd.extend(["-m", eff_model])
+
+            sem = self._get_semaphore()
+            async with sem:
+                proc_g: asyncio.subprocess.Process | None = None
+                loop = asyncio.get_running_loop()
+                deadline = (
+                    (loop.time() + float(eff_timeout)) if eff_timeout and eff_timeout > 0 else None
+                )
+                try:
+                    proc_g = await asyncio.create_subprocess_exec(
+                        *cmd,
+                        stdin=asyncio.subprocess.PIPE,
+                        stdout=asyncio.subprocess.PIPE,
+                        stderr=asyncio.subprocess.PIPE,
+                        cwd=str(self.workdir),
+                        limit=16 * 1024 * 1024,
+                    )
+                    assert proc_g.stdin is not None and proc_g.stdout is not None and proc_g.stderr is not None
+                    proc_g.stdin.write(prompt.encode("utf-8"))
+                    await proc_g.stdin.drain()
+                    proc_g.stdin.close()
+                    try:
+                        await proc_g.stdin.wait_closed()
+                    except Exception:
+                        pass
+
+                    yield CliStreamEvent(type="init", conversation_id=conversation_id)
+                    collected: list[str] = []
+                    while True:
+                        remaining = (deadline - loop.time()) if deadline is not None else None
+                        if remaining is not None and remaining <= 0:
+                            raise CliExecutionError(f"Gemini CLI timed out after {eff_timeout}s")
+                        try:
+                            chunk = await asyncio.wait_for(
+                                proc_g.stdout.read(2048), timeout=remaining
+                            )
+                        except asyncio.TimeoutError as exc:
+                            raise CliExecutionError(
+                                f"Gemini CLI timed out after {eff_timeout}s"
+                            ) from exc
+                        if not chunk:
+                            break
+                        piece = chunk.decode("utf-8", errors="replace")
+                        if piece:
+                            collected.append(piece)
+                            yield CliStreamEvent(
+                                type="delta",
+                                text=piece,
+                                conversation_id=conversation_id,
+                            )
+
+                    await proc_g.wait()
+                    stderr_text = (await proc_g.stderr.read()).decode("utf-8", errors="replace").strip()
+                    full_text = "".join(collected).strip()
+                    if proc_g.returncode != 0 and not full_text:
+                        raise CliExecutionError(
+                            stderr_text or f"Gemini CLI exited with code {proc_g.returncode}"
+                        )
+                    yield CliStreamEvent(
+                        type="result",
+                        text=full_text,
+                        conversation_id=conversation_id,
+                    )
+                finally:
+                    if proc_g is not None and proc_g.returncode is None:
+                        await _terminate_process_tree(proc_g)
+            return
 
         cmd = [
             *self._build_base_exec(exe),

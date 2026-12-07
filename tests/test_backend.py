@@ -582,11 +582,25 @@ async def test_bridge_server_full_flow(tmp_path: Path) -> None:
         )
         assert opt_bad.status_code == 403
 
-        # 4. Missing / wrong token -> 401
+        # 4. Missing / wrong token without trusted Origin -> 401
         assert (await client.get("/api/auth-check")).status_code == 401
         assert (
             await client.get("/api/auth-check", headers={"X-Bridge-Token": "wrong"})
         ).status_code == 401
+        assert (
+            await client.get(
+                "/api/auth-check",
+                headers={"Origin": "https://evil.example.com"},
+            )
+        ).status_code == 401
+
+        # 4b. Trusted whitelisted GitHub Pages Origin works zero-config without token
+        trusted_auth = await client.get(
+            "/api/auth-check",
+            headers={"Origin": "https://skylarkkkk.github.io"},
+        )
+        assert trusted_auth.status_code == 200
+        assert trusted_auth.json() == {"ok": True, "authenticated": True}
 
         auth_headers = {"X-Bridge-Token": token}
 

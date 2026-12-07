@@ -155,7 +155,7 @@ export function BridgeSettingsModal({
 
         <div className="modal-body">
           <p className="modal-desc">
-            连接运行在你本机的 FastAPI Bridge 服务，以启用 Side Chat 实时流式问答（调用本机 <code>agy</code>）、SQLite 笔记同步与一键触发每日调研。
+            纯本地 Prompt 传递：直接调用你本机已登录的官方 CLI（<code>agy</code> 或 <code>gemini</code>，无任何反代）。白名单来源（本站 GitHub Pages 与本机 localhost）已自动免密直连，无需手动填 Token。
           </p>
 
           <label className="form-field">
@@ -169,7 +169,7 @@ export function BridgeSettingsModal({
           </label>
 
           <label className="form-field">
-            <span>X-Bridge-Token（保存在本机浏览器 localStorage）</span>
+            <span>X-Bridge-Token（可选，白名单来源默认免填）</span>
             <div className="password-input-wrap">
               <input
                 type={showToken ? 'text' : 'password'}

@@ -705,6 +705,15 @@ def update_pushed_papers_ledger(
     return ledger
 
 
+def _fmt_md_field(label: str, value: str) -> list[str]:
+    text = (value or "").strip()
+    if not text:
+        return []
+    if text.startswith("- ") or text.startswith("|") or "\n" in text:
+        return [f"- **{label}**：", "", text]
+    return [f"- **{label}**：{text}"]
+
+
 def render_digest_markdown(digest: DailyDigest) -> str:
     """Render a DailyDigest into a clean, readable Markdown archive document."""
     edition_labels = {
@@ -819,11 +828,11 @@ def render_digest_markdown(digest: DailyDigest) -> str:
             lines.append("")
 
             lines.append("#### 方法详解")
-            lines.append(f"- **整体架构**：{paper.methodology.overview}")
-            lines.append(f"- **输入 / 输出规范**：{paper.methodology.io_spec}")
-            lines.append(f"- **训练机制**：{paper.methodology.training_mechanism}")
+            lines.extend(_fmt_md_field("整体架构", paper.methodology.overview))
+            lines.extend(_fmt_md_field("输入 / 输出规范", paper.methodology.io_spec))
+            lines.extend(_fmt_md_field("训练机制", paper.methodology.training_mechanism))
             if paper.methodology.data_and_metrics:
-                lines.append(f"- **数据与评测指标**：{paper.methodology.data_and_metrics}")
+                lines.extend(_fmt_md_field("数据与评测指标", paper.methodology.data_and_metrics))
             lines.append("")
 
             lines.append("#### 核心公式与算法")
@@ -835,8 +844,11 @@ def render_digest_markdown(digest: DailyDigest) -> str:
                 lines.append(formula.explanation.strip())
                 lines.append("")
             if paper.formulas_and_algorithm.reward_or_loss_design:
-                lines.append(
-                    f"- **Reward / Loss 设计**：{paper.formulas_and_algorithm.reward_or_loss_design}"
+                lines.extend(
+                    _fmt_md_field(
+                        "Reward / Loss 设计",
+                        paper.formulas_and_algorithm.reward_or_loss_design,
+                    )
                 )
             if paper.formulas_and_algorithm.pseudocode.strip():
                 lines.extend(
@@ -863,7 +875,7 @@ def render_digest_markdown(digest: DailyDigest) -> str:
                 lines.append(
                     f"- **对比 Baselines**：{', '.join(paper.experiments.baselines_comparison)}"
                 )
-            lines.append(f"- **关键定量结果**：{paper.experiments.key_quantitative_results}")
+            lines.extend(_fmt_md_field("关键定量结果", paper.experiments.key_quantitative_results))
             if paper.experiments.ablation_findings:
                 lines.append("- **消融发现**：")
                 for ab in paper.experiments.ablation_findings:
@@ -978,7 +990,7 @@ def _build_selection_prompt(
         f"   (d) 通用 RL / LLM Post-training 算法突破（虽无机器人实验但算法具有明确迁移价值）。\n"
         f"5. 严格排除规则：排除纯触觉硬件传感器、纯世界模型视频生成、纯物理仿真器工具类论文（除非与灵巧手操作或 RL/VLA 直接强绑定），并拒绝与机器人/具身无关的纯 CV/NLP 论文或纯机械结构设计。\n"
         f"6. 严禁编造 `arxiv_id`：每一篇 `selected` 项的 `arxiv_id` 必须完全来自下方候选列表。\n"
-        f"7. 用简洁专业的中文撰写 `trend_summary`（今日趋势简评，2-4句）与 `section_notes`。\n"
+        f"7. 用简洁、易扫读的 Markdown 分点撰写 `trend_summary`（2–3 条 `- **趋势关键词**：一句话总结`）与 `section_notes`（每板块 1–2 句精炼概括，禁止超长一整段）。\n"
         f"8. 注意：所有候选信息均已完整提供在下方，请直接生成符合 JSON Schema 的结构化结果，严禁调用任何工具（如命令行、文件读取或网页搜索）。\n\n"
         f"候选论文列表（JSON）：\n{json.dumps(compact, ensure_ascii=False)}"
     )
@@ -995,17 +1007,18 @@ def _build_paper_digest_prompt(
     return (
         "你是具身智能与灵巧手方向的资深研究科学家。请严格基于下方提供的论文元数据与真实全文，"
         "生成结构化中文精读 JSON（严格遵守给定的 `PaperDigestEntry` JSON Schema）。\n\n"
-        "硬性写作与事实要求：\n"
-        "1. 语言：中文精读为主，保留准确英文专业术语（如 Sim2Real, Proprioception, Diffusion Policy, In-hand Manipulation）。\n"
-        "2. 严禁编造：不得编造论文中未出现的实验数字、仿真器名称、开源链接或公式；若文中无明确信息，明确说明未披露。\n"
-        "3. 7 大必填模块均须内容扎实、非空：\n"
-        "   - `tldr_and_rating`: 一句话核心总结 + 1~5 整数星级 + 具体打分理由。\n"
-        "   - `metadata`: 准确英文原题、自然中文译题、作者、机构、发表日期、链接与开源状态。\n"
-        "   - `motivation`: 现有方法痛点 (`pain_points`) 与本文核心洞察 (`core_insight`)。\n"
-        "   - `methodology`: 整体架构 (`overview`)、输入输出规范 (`io_spec`)、训练机制 (`training_mechanism`)、数据与指标 (`data_and_metrics`)。\n"
-        "   - `formulas_and_algorithm`: 至少包含 1 个规范 LaTeX 核心公式 (`key_formulas`，`latex` 字段不要包裹外层 `$$`) 和/或清晰的训练/推理伪代码 (`pseudocode`)，以及 `reward_or_loss_design`。\n"
-        "   - `experiments`: 仿真器、真机平台、手/夹爪型号、对比 baselines、具体定量结果 (`key_quantitative_results`) 与消融结论 (`ablation_findings`)。\n"
-        "   - `limitations_and_takeaways`: 客观局限性 (`limitations`)、对灵巧手/具身研究的可迁移启发 (`dexterous_hand_takeaways`)、以及完整英文原摘要 (`abstract_en`)。\n"
+        "硬性写作、排版与事实要求（务必保证极高可读性，杜绝文字墙）：\n"
+        "1. **克制英文括号注音**：中文精读为主，仅对核心专有名词/缩写/硬件/算法名（如 Sim2Real, VLA, MPC, MANO, LEAP Hand, Diffusion Policy）保留英文；**严禁**对普通修饰词或常见词逐个加英文括号（如禁止写 `即插即用（plug-and-play）`、`无需重训（without retraining）`、`冻结（frozen model）`、`无标注（unlabeled）`）。\n"
+        "2. **严禁大段不分行的文字墙**：凡是超过 100 字的文本字段（`overview`、`io_spec`、`training_mechanism`、`data_and_metrics`、`reward_or_loss_design`、`rating_reason`），**必须**使用 Markdown 分点列表（`- **小标题**：精炼说明`）或 `\\n\\n` 短段落分段，每小点控制在 1–2 句话（40–75 字）。\n"
+        "3. **严禁编造**：不得编造论文中未出现的实验数字、仿真器名称、开源链接或公式；若文中未提及，仅用 1 句极简说明（如 `未披露开源代码`），严禁反复写长篇免责废话。\n"
+        "4. **7 大必填模块格式规范**：\n"
+        "   - `tldr_and_rating`: 一句话核心总结（<= 65 字）+ 1~5 整数星级 + 分点打分理由（`- **亮点**：...\\n- **不足**：...`）。\n"
+        "   - `metadata`: 准确英文原题、自然中文译题、作者、机构、发表日期、链接与精简开源状态。\n"
+        "   - `motivation`: `pain_points` 每条必须以 `**4~10字核心痛点**：` 开头且 <= 65 字；`core_insight` 用 2 句精炼点破核心切入点。\n"
+        "   - `methodology`: `overview` 用 3–4 条分点拆解核心模块；`io_spec` 严格按 `- **输入**：...\\n- **输出**：...\\n- **动作空间/频率**：...` 分行；`training_mechanism` 与 `data_and_metrics` 也用 2–3 条短分点。\n"
+        "   - `formulas_and_algorithm`: 至少包含 1 个规范 LaTeX 核心公式（`latex` 字段不要包裹外层 `$$`，`explanation` 用 1–2 句讲清核心物理/优化含义），`reward_or_loss_design` 分点写清各项作用，`pseudocode` 控制在 12–22 行清晰主干步骤。\n"
+        "   - `experiments`: 仿真器/真机/灵巧手型号尽量精简为清晰短标签；`key_quantitative_results` **必须**优先用紧凑 Markdown 表格（`| 场景/平台 | 本文方法 | 最强基线 | 关键提升 |`）+ 2 条精炼结论要点；`baselines_comparison` 和 `ablation_findings` 每条以 `**关键词**：` 开头（<= 65 字）。\n"
+        "   - `limitations_and_takeaways`: `limitations` 与 `dexterous_hand_takeaways` 每条均以 `**4~10字核心锚点**：` 开头且 <= 65 字；保留完整英文原摘要 `abstract_en`。\n"
         f"4. 固定标识字段：`paper_uid`=\"{target_date}-{candidate.arxiv_id.replace('/', '_')}\"，`index_in_day`={index_in_day}，`arxiv_id`=\"{candidate.arxiv_id}\"，`section`=\"{plan.section}\"，`sub_category`=\"{plan.sub_category}\"，`is_backfill`={str(plan.is_backfill).lower()}。\n"
         f"5. 注意：论文元数据与正文已完整提供在下方，请直接生成符合 JSON Schema 的结构化结果，严禁调用任何工具（如命令行、文件读取或网页搜索）。\n\n"
         f"论文元数据：\n{json.dumps({'arxiv_id': candidate.arxiv_id, 'title_en': candidate.title, 'authors': candidate.authors, 'published_date': candidate.published, 'categories': candidate.categories, 'abs_url': candidate.abs_url, 'pdf_url': candidate.pdf_url, 'github_url': candidate.github_url, 'project_url': candidate.project_url, 'source_type': source_type, 'abstract_en': candidate.abstract}, ensure_ascii=False)}\n\n"

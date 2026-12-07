@@ -253,14 +253,21 @@ def create_app(
             apply_cors_headers(response, origin)
         return response
 
+    trust_whitelisted_origins = bool(bridge_cfg.get("trust_whitelisted_origins", True))
+
     def require_token(
+        request: Request,
         x_bridge_token: str | None = Header(default=None, alias="X-Bridge-Token"),
     ) -> None:
-        if not x_bridge_token or not hmac.compare_digest(x_bridge_token, token):
-            raise HTTPException(
-                status_code=status.HTTP_401_UNAUTHORIZED,
-                detail="Invalid or missing X-Bridge-Token",
-            )
+        if x_bridge_token and hmac.compare_digest(x_bridge_token, token):
+            return
+        origin = request.headers.get("origin")
+        if trust_whitelisted_origins and origin and is_origin_allowed(origin):
+            return
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid or missing X-Bridge-Token",
+        )
 
     @app.get("/api/health")
     async def health() -> dict[str, Any]:
@@ -272,6 +279,7 @@ def create_app(
             "cli_executable": cli_health.get("executable"),
             "cli_version": cli_health.get("version"),
             "auth_required": True,
+            "trust_whitelisted_origins": trust_whitelisted_origins,
             "digest_running": bool(app.state.digest_state["running"]),
         }
 

@@ -36,6 +36,16 @@ interface FloatingSelection {
   y: number;
 }
 
+const MODULE_TOC = [
+  { id: 'mod-1', num: '01', label: '概览' },
+  { id: 'mod-2', num: '02', label: '元信息' },
+  { id: 'mod-3', num: '03', label: '动机' },
+  { id: 'mod-4', num: '04', label: '方法' },
+  { id: 'mod-5', num: '05', label: '公式' },
+  { id: 'mod-6', num: '06', label: '实验' },
+  { id: 'mod-7', num: '07', label: '局限&启发' },
+] as const;
+
 export function PaperReader({
   paper,
   paperDate,
@@ -46,6 +56,7 @@ export function PaperReader({
 }: PaperReaderProps) {
   const [activeTab, setActiveTab] = useState<'digest' | 'pdf'>('digest');
   const [abstractOpen, setAbstractOpen] = useState(false);
+  const [pseudoExpanded, setPseudoExpanded] = useState(false);
   const [copiedPseudo, setCopiedPseudo] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(initialOpenChat);
   const [selectedQuote, setSelectedQuote] = useState('');
@@ -57,12 +68,20 @@ export function PaperReader({
   useEffect(() => {
     setActiveTab('digest');
     setAbstractOpen(false);
+    setPseudoExpanded(false);
     setFloatingSel(null);
     setSelectedQuote('');
     if (initialOpenChat) {
       setDrawerOpen(true);
     }
   }, [paper.paper_uid, initialOpenChat]);
+
+  const jumpToModule = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   const checkSelection = useCallback(() => {
     const container = readerPaneRef.current;
@@ -228,6 +247,21 @@ export function PaperReader({
 
         {activeTab === 'digest' ? (
           <div className="modules-flow">
+            {/* Sticky Quick-Jump Module TOC */}
+            <nav className="module-toc-bar" aria-label="精读模块快速导航">
+              {MODULE_TOC.map((m) => (
+                <button
+                  key={m.id}
+                  type="button"
+                  className="toc-pill"
+                  onClick={() => jumpToModule(m.id)}
+                >
+                  <span className="toc-pill-num">{m.num}</span>
+                  <span>{m.label}</span>
+                </button>
+              ))}
+            </nav>
+
             {/* Module 1: TL;DR & Rating */}
             <section className="module-card" id="mod-1">
               <div className="module-head">
@@ -370,26 +404,26 @@ export function PaperReader({
               </div>
             </section>
 
-            {/* Module 4: Methodology */}
+            {/* Module 4: Methodology (single-column stacked panels for optimal CJK readability) */}
             <section className="module-card" id="mod-4">
               <div className="module-head">
                 <span className="module-idx">04</span>
                 <h2>方法 / 数据集 / Benchmark 拆解</h2>
               </div>
-              <div className="kv-grid">
-                <div className="kv-block">
+              <div className="method-stack">
+                <div className="sub-panel">
                   <span className="kv-label">方法总览</span>
                   <MathMarkdown content={methodology.overview} />
                 </div>
-                <div className="kv-block">
-                  <span className="kv-label">输入与输出定义 (I/O Spec)</span>
+                <div className="sub-panel sub-panel--io">
+                  <span className="kv-label">输入与输出契约 (I/O Spec)</span>
                   <MathMarkdown content={methodology.io_spec} />
                 </div>
-                <div className="kv-block">
+                <div className="sub-panel">
                   <span className="kv-label">训练与推理机制</span>
                   <MathMarkdown content={methodology.training_mechanism} />
                 </div>
-                <div className="kv-block">
+                <div className="sub-panel">
                   <span className="kv-label">数据规模与评测指标</span>
                   <MathMarkdown content={methodology.data_and_metrics} />
                 </div>
@@ -424,24 +458,68 @@ export function PaperReader({
                 <MathMarkdown content={formulas_and_algorithm.reward_or_loss_design} />
               </div>
 
-              {formulas_and_algorithm.pseudocode && (
-                <div className="kv-block">
-                  <div className="code-header-row">
-                    <span className="kv-label">核心伪代码</span>
-                    <button
-                      type="button"
-                      className="btn-ghost btn-xs"
-                      onClick={handleCopyPseudocode}
+              {formulas_and_algorithm.pseudocode && (() => {
+                const pseudoLines = formulas_and_algorithm.pseudocode.split('\n');
+                const isLongPseudo = pseudoLines.length > 18;
+                const displayPseudo =
+                  isLongPseudo && !pseudoExpanded
+                    ? pseudoLines.slice(0, 16).join('\n')
+                    : formulas_and_algorithm.pseudocode;
+                return (
+                  <div className="kv-block">
+                    <div className="code-header-row">
+                      <span className="kv-label">
+                        核心伪代码（{pseudoLines.length} 行）
+                      </span>
+                      <div className="code-header-actions">
+                        {isLongPseudo && (
+                          <button
+                            type="button"
+                            className="btn-ghost btn-xs"
+                            onClick={() => setPseudoExpanded((v) => !v)}
+                          >
+                            {pseudoExpanded ? (
+                              <>
+                                <ChevronUp size={12} /> 收起
+                              </>
+                            ) : (
+                              <>
+                                <ChevronDown size={12} /> 展开全部
+                              </>
+                            )}
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          className="btn-ghost btn-xs"
+                          onClick={handleCopyPseudocode}
+                        >
+                          {copiedPseudo ? <Check size={12} /> : <Copy size={12} />}
+                          {copiedPseudo ? '已复制' : '复制伪代码'}
+                        </button>
+                      </div>
+                    </div>
+                    <div
+                      className={`pseudocode-wrap ${
+                        isLongPseudo && !pseudoExpanded ? 'pseudocode-wrap--collapsed' : ''
+                      }`}
                     >
-                      {copiedPseudo ? <Check size={12} /> : <Copy size={12} />}
-                      {copiedPseudo ? '已复制' : '复制伪代码'}
-                    </button>
+                      <pre className="pseudocode-block">
+                        <code>{displayPseudo}</code>
+                      </pre>
+                      {isLongPseudo && !pseudoExpanded && (
+                        <button
+                          type="button"
+                          className="pseudocode-expand-bar"
+                          onClick={() => setPseudoExpanded(true)}
+                        >
+                          <ChevronDown size={13} /> 展开剩余 {pseudoLines.length - 16} 行伪代码
+                        </button>
+                      )}
+                    </div>
                   </div>
-                  <pre className="pseudocode-block">
-                    <code>{formulas_and_algorithm.pseudocode}</code>
-                  </pre>
-                </div>
-              )}
+                );
+              })()}
             </section>
 
             {/* Module 6: Experiments */}

@@ -84,8 +84,75 @@ function renderInlineMarkdown(raw: string): string {
   text = text.replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '<em>$1</em>');
   text = text.replace(/~~([^~]+)~~/g, '<del>$1</del>');
 
+  // 6b. Subtly mute parenthetical English glosses so Chinese reading flow stays primary
+  text = text.replace(
+    /（([A-Za-z][A-Za-z0-9\s,./+-]{2,48})）/g,
+    '<span class="en-gloss">（$1）</span>'
+  );
+  text = text.replace(
+    /\(([A-Za-z][A-Za-z0-9\s,./+-]{3,48})\)/g,
+    (m, inner: string) => {
+      if (/^(Eq\.|Fig\.|Table|Sec\.|Algorithm|Appendix)/i.test(inner.trim())) {
+        return m;
+      }
+      return `<span class="en-gloss">(${inner})</span>`;
+    }
+  );
+
   // 7. Restore tokens
   text = text.replace(/\u0000TOK(\d+)\u0000/g, (_m, i: string) => tokens[Number(i)] ?? '');
+
+  return text;
+}
+
+function autoStructureAcademicProse(src: string): string {
+  // Only transform non-block-placeholder text so code blocks & $$ math remain untouched
+  let text = src;
+
+  // 1. Break inline 【Section】 markers into separate sub-paragraphs
+  text = text.replace(/([^\n])\s*(【[^】\n]{2,40}】)/g, '$1\n\n**$2** ');
+  text = text.replace(/^(【[^】\n]{2,40}】)/gm, '**$1** ');
+
+  // 2. Split inline "输入：... 输出：..." into structured bullet points
+  text = text.replace(/(^|[。；;\n])\s*(输入|输出)\s*[：:]\s*/g, (_m, lead: string, label: string) => {
+    const prefix = lead && lead !== '\n' ? `${lead}\n` : lead;
+    return `${prefix}- **${label}**：`;
+  });
+
+  // 3. Split inline "其一，...；其二，...；其三，..." into clean bullet points
+  text = text.replace(
+    /(^|[：:。；;\n])\s*(其[一二三四五六])[，,：:]\s*/g,
+    (_m, lead: string, label: string) => {
+      const prefix = lead && lead !== '\n' ? `${lead}\n` : lead;
+      return `${prefix}- **${label}**：`;
+    }
+  );
+
+  // 4. Split inline numbered enumerations (1)/(2)/(3) or 1）/2） into clean bullets
+  text = text.replace(
+    /(^|[：:。；;\n])\s*[（(](\d{1,2})[）)]\s*/g,
+    (_m, lead: string, num: string) => {
+      const prefix = lead && lead !== '\n' ? `${lead}\n` : lead;
+      return `${prefix}- **(${num})** `;
+    }
+  );
+  text = text.replace(
+    /(^|[：:。；;\n])\s*(\d{1,2})）\s*/g,
+    (_m, lead: string, num: string) => {
+      const prefix = lead && lead !== '\n' ? `${lead}\n` : lead;
+      return `${prefix}- **(${num})** `;
+    }
+  );
+
+  // 5. Auto-bold short concept titles before "：" at the start of bullet items
+  text = text.replace(
+    /^(\s*[-*+]\s+)(?!\*\*)([^：:\n*$]{2,24})[：:]\s*(.+)$/gm,
+    '$1**$2**：$3'
+  );
+  text = text.replace(
+    /^(\s*[-*+]\s+\*\*\(\d{1,2}\)\*\*\s+)([^：:\n*$]{2,26})[：:]\s*(.+)$/gm,
+    '$1**$2**：$3'
+  );
 
   return text;
 }
@@ -125,6 +192,8 @@ export function renderMathMarkdown(markdown: string): string {
   src = src.replace(/\\\[\s*\n?([\s\S]+?)\n?\s*\\\]/g, (_m, expr: string) =>
     holdBlock(`<div class="md-math-block">${renderLatex(expr, true)}</div>`)
   );
+
+  src = autoStructureAcademicProse(src);
 
   const lines = src.split('\n');
   const out: string[] = [];
