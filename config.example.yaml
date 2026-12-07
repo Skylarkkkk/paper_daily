@@ -4,7 +4,7 @@
 cli:
   # 本地官方 CLI 提供方："auto"（自动探测，优先 agy，其次 gemini）、"agy" 或 "gemini"（纯本地 stdin->stdout 进程调用，严禁反代）
   provider: "auto"
-  # Antigravity CLI 或 Gemini CLI 可执行文件名或绝对路径（例如 C:\Users\huang\AppData\Local\agy\bin\agy.exe 或 gemini）
+  # 本地官方 CLI 可执行文件名或绝对路径（例如 "agy"、"gemini"，或 C:\Users\<username>\AppData\Local\agy\bin\agy.exe / ~/.local/bin/agy）
   executable: "agy"
   # 指定模型名称，留空表示沿用 agy CLI 默认配置
   model: ""
@@ -26,7 +26,7 @@ bridge:
   host: "127.0.0.1"
   # 本地 Bridge 服务监听端口
   port: 8765
-  # 允许跨域访问的前端 Origin 白名单（用于 GitHub Pages）
+  # 允许跨域访问的前端 Origin 白名单（Fork 后请替换为自己的 https://<your-github-username>.github.io）
   allowed_origins:
     - "https://skylarkkkk.github.io"
   # 允许本地开发服务器访问的 Origin 正则表达式
@@ -63,7 +63,7 @@ digest:
   ledger_retention_days: 365
 
 github:
-  # 目标 Git 仓库地址
+  # 目标 Git 仓库地址（Fork 后请在本地 config.yaml 中替换为自己的仓库）
   repo_url: "https://github.com/Skylarkkkk/paper_daily"
   # GitHub Pages 静态站点地址
   pages_url: "https://skylarkkkk.github.io/paper_daily/"
