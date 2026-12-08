@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T16:44:50+08:00",
+  "updated_at": "2026-12-08T09:48:30+08:00",
   "entries": [
     {
       "arxiv_id": "2612.07741",
@@ -28,6 +28,76 @@
       "normalized_title": "denoisingpredictivecoding:end-to-endgenerativeworldmodels",
       "title_en": "Denoising Predictive Coding: End-to-End Generative World Models",
       "pushed_date": "2026-12-07"
+    },
+    {
+      "arxiv_id": "2612.06199",
+      "normalized_url": "https://arxiv.org/abs/2612.06199",
+      "normalized_title": "toccata:scalingdexteroushand-objecttrackingwithphysicssimulationgradients",
+      "title_en": "Toccata: Scaling Dexterous Hand-Object Tracking with Physics Simulation Gradients",
+      "pushed_date": "2026-12-08"
+    },
+    {
+      "arxiv_id": "2612.05756",
+      "normalized_url": "https://arxiv.org/abs/2612.05756",
+      "normalized_title": "dextachil-rl:task-constrainedhumaninterventionforvisuo-tactiledexterousreinforcementlearning",
+      "title_en": "DexTacHIL-RL: Task-Constrained Human Intervention for Visuo-Tactile Dexterous Reinforcement Learning",
+      "pushed_date": "2026-12-08"
+    },
+    {
+      "arxiv_id": "2612.06306",
+      "normalized_url": "https://arxiv.org/abs/2612.06306",
+      "normalized_title": "dexndf:object-awaregeometricdexteroushandpriors",
+      "title_en": "DexNDF: Object-Aware Geometric Dexterous Hand Priors",
+      "pushed_date": "2026-12-08"
+    },
+    {
+      "arxiv_id": "2612.03374",
+      "normalized_url": "https://arxiv.org/abs/2612.03374",
+      "normalized_title": "ua-wam:unifiedactionrepresentationforworldactionmodel",
+      "title_en": "UA-WAM: Unified Action Representation For World Action Model",
+      "pushed_date": "2026-12-08"
+    },
+    {
+      "arxiv_id": "2612.07365",
+      "normalized_url": "https://arxiv.org/abs/2612.07365",
+      "normalized_title": "mt-hoi:anegocentricmotion-tactilebenchmarkforhand-objectinteraction",
+      "title_en": "MT-HOI: An Egocentric Motion-Tactile Benchmark for Hand-Object Interaction",
+      "pushed_date": "2026-12-08"
+    },
+    {
+      "arxiv_id": "2612.07435",
+      "normalized_url": "https://arxiv.org/abs/2612.07435",
+      "normalized_title": "agenthoi:apromptableagenticframeworkforrobusthumanoid-objectinteraction",
+      "title_en": "AgentHOI: A Promptable Agentic Framework for Robust Humanoid-Object Interaction",
+      "pushed_date": "2026-12-08"
+    },
+    {
+      "arxiv_id": "2612.07450",
+      "normalized_url": "https://arxiv.org/abs/2612.07450",
+      "normalized_title": "am-tec:action-relevantmultimodaltokenroutingviaexpertchoiceinvision-language-actionmodels",
+      "title_en": "AM-TEC: Action-Relevant Multimodal Token Routing via Expert Choice in Vision-Language-Action Models",
+      "pushed_date": "2026-12-08"
+    },
+    {
+      "arxiv_id": "2612.07966",
+      "normalized_url": "https://arxiv.org/abs/2612.07966",
+      "normalized_title": "asimpleworldactionmodel",
+      "title_en": "A Simple World Action Model",
+      "pushed_date": "2026-12-08"
+    },
+    {
+      "arxiv_id": "2612.07456",
+      "normalized_url": "https://arxiv.org/abs/2612.07456",
+      "normalized_title": "robotmorphologybridgestaskintentandrobot-nativeactionforembodiedintelligence",
+      "title_en": "Robot morphology bridges task intent and robot-native action for embodied intelligence",
+      "pushed_date": "2026-12-08"
+    },
+    {
+      "arxiv_id": "2612.06090",
+      "normalized_url": "https://arxiv.org/abs/2612.06090",
+      "normalized_title": "sagevla-a2:zero-shotinstructionfollowingwithunifiedautoregressivereasoning",
+      "title_en": "SageVLA-A2: Zero-Shot Instruction Following with Unified Autoregressive Reasoning",
+      "pushed_date": "2026-12-08"
     }
   ]
 }

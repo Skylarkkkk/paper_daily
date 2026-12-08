@@ -1,8 +1,19 @@
 {
-  "updated_at": "2026-12-07T23:00:36+08:00",
-  "total_days": 1,
-  "total_papers": 4,
+  "updated_at": "2026-12-08T09:48:30+08:00",
+  "total_days": 2,
+  "total_papers": 14,
   "dates": [
+    {
+      "date": "2026-12-08",
+      "edition_type": "weekday",
+      "total_papers": 10,
+      "dexterous_count": 5,
+      "expanded_count": 5,
+      "open_source_count": 0,
+      "five_star_count": 1,
+      "trend_preview": "- **灵巧手攻克富接触优化与跨手型迁移双瓶颈**：Toccata 以接触力平滑世界模型梯度替代高开销 RL，DexTacHIL-RL 在 16-DoF 真机上用一维语义路径加触觉实现 90% 成功率，DexNDF 与 UA-WAM 则分别从流形几何先验和统一动作空间打通跨...",
+      "has_weekly_spotlight": false
+    },
     {
       "date": "2026-12-07",
       "edition_type": "weekday",
