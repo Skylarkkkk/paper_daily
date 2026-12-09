@@ -1,8 +1,19 @@
 {
-  "updated_at": "2026-12-08T09:48:30+08:00",
-  "total_days": 2,
-  "total_papers": 14,
+  "updated_at": "2026-12-09T09:45:45+08:00",
+  "total_days": 3,
+  "total_papers": 24,
   "dates": [
+    {
+      "date": "2026-12-09",
+      "edition_type": "weekday",
+      "total_papers": 10,
+      "dexterous_count": 5,
+      "expanded_count": 5,
+      "open_source_count": 3,
+      "five_star_count": 2,
+      "trend_preview": "- **接触中心与物理约束成为真机突破核心**：从主动柔顺纠偏（Dex-DAgger）、关节力矩与热力学安全约束（MuscleMan）到盲态接触交互感知（The Blind Skateboarder）与可微接触世界模型（ContactForge），研究正深度回归显式物理接触...",
+      "has_weekly_spotlight": false
+    },
     {
       "date": "2026-12-08",
       "edition_type": "weekday",

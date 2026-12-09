@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T09:48:30+08:00",
+  "updated_at": "2026-12-09T09:45:45+08:00",
   "entries": [
     {
       "arxiv_id": "2612.07741",
@@ -98,6 +98,76 @@
       "normalized_title": "sagevla-a2:zero-shotinstructionfollowingwithunifiedautoregressivereasoning",
       "title_en": "SageVLA-A2: Zero-Shot Instruction Following with Unified Autoregressive Reasoning",
       "pushed_date": "2026-12-08"
+    },
+    {
+      "arxiv_id": "2612.10550",
+      "normalized_url": "https://arxiv.org/abs/2612.10550",
+      "normalized_title": "dex-dagger:correctingdexteroushandpolicieswithacompliantactiveleaderglove",
+      "title_en": "Dex-DAgger: Correcting Dexterous Hand Policies with a Compliant Active Leader Glove",
+      "pushed_date": "2026-12-09"
+    },
+    {
+      "arxiv_id": "2612.10181",
+      "normalized_url": "https://arxiv.org/abs/2612.10181",
+      "normalized_title": "muscleman:safehumanoidwhole-bodydexterousloco-manipulationofheavyobjects",
+      "title_en": "MuscleMan: Safe Humanoid Whole-Body Dexterous Loco-Manipulation of Heavy Objects",
+      "pushed_date": "2026-12-09"
+    },
+    {
+      "arxiv_id": "2612.11705",
+      "normalized_url": "https://arxiv.org/abs/2612.11705",
+      "normalized_title": "contactforge:amortizingdexterousskilllearningviaasharedcontact-centricworldmodel",
+      "title_en": "ContactForge: Amortizing Dexterous Skill Learning via a Shared Contact-Centric World Model",
+      "pushed_date": "2026-12-09"
+    },
+    {
+      "arxiv_id": "2612.10606",
+      "normalized_url": "https://arxiv.org/abs/2612.10606",
+      "normalized_title": "agentdexspan:spanningdexterousmanipulationviaagent-exploredskillbases",
+      "title_en": "AgentDexSpan: Spanning Dexterous Manipulation via Agent-Explored Skill Bases",
+      "pushed_date": "2026-12-09"
+    },
+    {
+      "arxiv_id": "2612.10186",
+      "normalized_url": "https://arxiv.org/abs/2612.10186",
+      "normalized_title": "dexwavelet:wavelet-domainactionrefinementfordexterousembodiedpolicies",
+      "title_en": "DexWavelet: Wavelet-Domain Action Refinement for Dexterous Embodied Policies",
+      "pushed_date": "2026-12-09"
+    },
+    {
+      "arxiv_id": "2612.11084",
+      "normalized_url": "https://arxiv.org/abs/2612.11084",
+      "normalized_title": "theblindskateboarder:unlockingdexterousroboticskateboardingviainteractiveperception",
+      "title_en": "The Blind Skateboarder: Unlocking Dexterous Robotic Skateboarding via Interactive Perception",
+      "pushed_date": "2026-12-09"
+    },
+    {
+      "arxiv_id": "2612.11385",
+      "normalized_url": "https://arxiv.org/abs/2612.11385",
+      "normalized_title": "fromhesitationtodecision:guidingroboticactionsthroughintrospectiveattentiondynamics",
+      "title_en": "From Hesitation to Decision: Guiding Robotic Actions through Introspective Attention Dynamics",
+      "pushed_date": "2026-12-09"
+    },
+    {
+      "arxiv_id": "2612.11178",
+      "normalized_url": "https://arxiv.org/abs/2612.11178",
+      "normalized_title": "c3-lorm:unifiedmulti-skilllocomotioncontrolforwheel-leggedrobotsviacontrastivecommand-conditionedlow-rankmodulation",
+      "title_en": "C3-LoRM: Unified Multi-Skill Locomotion Control for Wheel-Legged Robots via Contrastive Command-Conditioned Low-Rank Modulation",
+      "pushed_date": "2026-12-09"
+    },
+    {
+      "arxiv_id": "2612.11656",
+      "normalized_url": "https://arxiv.org/abs/2612.11656",
+      "normalized_title": "uniwave:unifyingworldasvideoforembodiedintelligence",
+      "title_en": "UniWAVE: Unifying World as Video for Embodied Intelligence",
+      "pushed_date": "2026-12-09"
+    },
+    {
+      "arxiv_id": "2612.11346",
+      "normalized_url": "https://arxiv.org/abs/2612.11346",
+      "normalized_title": "cd1:reinforcingcausaldiffusionlanguagemodelswithexactlikelihoodpolicyoptimizationovercontiguousparalleldecoding",
+      "title_en": "cd1: Reinforcing Causal Diffusion Language Models with Exact Likelihood Policy Optimization over Contiguous Parallel Decoding",
+      "pushed_date": "2026-12-09"
     }
   ]
 }
