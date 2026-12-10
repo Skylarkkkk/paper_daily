@@ -1,8 +1,19 @@
 {
-  "updated_at": "2026-12-09T09:45:45+08:00",
-  "total_days": 3,
-  "total_papers": 24,
+  "updated_at": "2026-12-10T09:45:54+08:00",
+  "total_days": 4,
+  "total_papers": 34,
   "dates": [
+    {
+      "date": "2026-12-10",
+      "edition_type": "weekday",
+      "total_papers": 10,
+      "dexterous_count": 5,
+      "expanded_count": 5,
+      "open_source_count": 1,
+      "five_star_count": 2,
+      "trend_preview": "- **触觉/力觉与近场几何深度闭环融入 VLA/WAM**：TouchCompass 的三时间尺度触觉闭环、CIVI 的图像空间力矩残差注入以及 dToF 阶段选择性几何门控，共同推动接触密集型操作从“纯视觉开环”走向“近场多模态精细闭环”。\n- **人手/跨手型结构先验...",
+      "has_weekly_spotlight": false
+    },
     {
       "date": "2026-12-09",
       "edition_type": "weekday",

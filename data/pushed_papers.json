@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T09:45:45+08:00",
+  "updated_at": "2026-12-10T09:45:54+08:00",
   "entries": [
     {
       "arxiv_id": "2612.07741",
@@ -168,6 +168,76 @@
       "normalized_title": "cd1:reinforcingcausaldiffusionlanguagemodelswithexactlikelihoodpolicyoptimizationovercontiguousparalleldecoding",
       "title_en": "cd1: Reinforcing Causal Diffusion Language Models with Exact Likelihood Policy Optimization over Contiguous Parallel Decoding",
       "pushed_date": "2026-12-09"
+    },
+    {
+      "arxiv_id": "2612.12561",
+      "normalized_url": "https://arxiv.org/abs/2612.12561",
+      "normalized_title": "hantoken:compactvisuomotorpoliciesforbimanualdexterousimitation",
+      "title_en": "HanToken: Compact Visuomotor Policies for Bimanual Dexterous Imitation",
+      "pushed_date": "2026-12-10"
+    },
+    {
+      "arxiv_id": "2612.12760",
+      "normalized_url": "https://arxiv.org/abs/2612.12760",
+      "normalized_title": "vitacdex:visuo-tactilepolicylearningfordexterousin-handobjectreorientation",
+      "title_en": "ViTacDex: Visuo-Tactile Policy Learning for Dexterous In-hand Object Reorientation",
+      "pushed_date": "2026-12-10"
+    },
+    {
+      "arxiv_id": "2612.12606",
+      "normalized_url": "https://arxiv.org/abs/2612.12606",
+      "normalized_title": "bridgingthenear-fieldblindspot:phase-selectivegeometricguidancefordexterousvlas",
+      "title_en": "Bridging the Near-Field Blind Spot: Phase-Selective Geometric Guidance for Dexterous VLAs",
+      "pushed_date": "2026-12-10"
+    },
+    {
+      "arxiv_id": "2612.13359",
+      "normalized_url": "https://arxiv.org/abs/2612.13359",
+      "normalized_title": "wholedex:handposeasaninterfaceforwhole-bodydexterousinteractiongenerationfromhumanvideos",
+      "title_en": "WholeDex: Hand Pose as an Interface for Whole-Body Dexterous Interaction Generation from Human Videos",
+      "pushed_date": "2026-12-10"
+    },
+    {
+      "arxiv_id": "2612.09718",
+      "normalized_url": "https://arxiv.org/abs/2612.09718",
+      "normalized_title": "dexwam:learninggeneraldexterousworldactionmodelfromegocentrichumandata",
+      "title_en": "DexWAM: Learning General Dexterous World Action Model from Egocentric Human Data",
+      "pushed_date": "2026-12-10"
+    },
+    {
+      "arxiv_id": "2612.13532",
+      "normalized_url": "https://arxiv.org/abs/2612.13532",
+      "normalized_title": "touchintheloop:hierarchicalvisuo-tactileworldactionmodelsforcontact-richmanipulation",
+      "title_en": "Touch in the Loop: Hierarchical Visuo-Tactile World Action Models for Contact-Rich Manipulation",
+      "pushed_date": "2026-12-10"
+    },
+    {
+      "arxiv_id": "2612.13510",
+      "normalized_url": "https://arxiv.org/abs/2612.13510",
+      "normalized_title": "contact-informedvisuomotorinterface:learningforce-visionfusioninimagespaceforcontact-richmanipulation",
+      "title_en": "Contact-Informed Visuomotor Interface: Learning Force-Vision Fusion in Image Space for Contact-Rich Manipulation",
+      "pushed_date": "2026-12-10"
+    },
+    {
+      "arxiv_id": "2612.13193",
+      "normalized_url": "https://arxiv.org/abs/2612.13193",
+      "normalized_title": "robota-rsi:towardunifiedharnesspre-training,consolidation,andpost-trainingforrobot-useagents",
+      "title_en": "Robota-RSI: Toward Unified Harness Pre-Training, Consolidation, and Post-Training for Robot-Use Agents",
+      "pushed_date": "2026-12-10"
+    },
+    {
+      "arxiv_id": "2612.13192",
+      "normalized_url": "https://arxiv.org/abs/2612.13192",
+      "normalized_title": "graphgit:aroboticmanipulationsystemwithscene-graphmemoryandcheckableworldmodeling",
+      "title_en": "GraphGit: A Robotic Manipulation System with Scene-Graph Memory and Checkable World Modeling",
+      "pushed_date": "2026-12-10"
+    },
+    {
+      "arxiv_id": "2612.13513",
+      "normalized_url": "https://arxiv.org/abs/2612.13513",
+      "normalized_title": "adaptivebehavioralfoundationmodels:continualtrainingfromreward-freeexperience",
+      "title_en": "Adaptive Behavioral Foundation Models: Continual Training from Reward-Free Experience",
+      "pushed_date": "2026-12-10"
     }
   ]
 }
