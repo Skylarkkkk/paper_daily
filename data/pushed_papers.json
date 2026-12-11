@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T09:45:54+08:00",
+  "updated_at": "2026-12-11T09:45:11+08:00",
   "entries": [
     {
       "arxiv_id": "2612.07741",
@@ -238,6 +238,69 @@
       "normalized_title": "adaptivebehavioralfoundationmodels:continualtrainingfromreward-freeexperience",
       "title_en": "Adaptive Behavioral Foundation Models: Continual Training from Reward-Free Experience",
       "pushed_date": "2026-12-10"
+    },
+    {
+      "arxiv_id": "2612.14378",
+      "normalized_url": "https://arxiv.org/abs/2612.14378",
+      "normalized_title": "datasetaspolicy:generalizingdexteritythroughagenticcomposition",
+      "title_en": "Dataset as Policy: Generalizing Dexterity through Agentic Composition",
+      "pushed_date": "2026-12-11"
+    },
+    {
+      "arxiv_id": "2612.14276",
+      "normalized_url": "https://arxiv.org/abs/2612.14276",
+      "normalized_title": "tact:tactileadaptivecontrolbytuninggenerativenoisefordexteroushands",
+      "title_en": "TACT: Tactile Adaptive Control by Tuning Generative Noise for Dexterous Hands",
+      "pushed_date": "2026-12-11"
+    },
+    {
+      "arxiv_id": "2612.14623",
+      "normalized_url": "https://arxiv.org/abs/2612.14623",
+      "normalized_title": "dexcore:hand-onlydexterousretargetingfromofflinehand--objectinteractions",
+      "title_en": "DexCoRe: Hand-Only Dexterous Retargeting from Offline Hand--Object Interactions",
+      "pushed_date": "2026-12-11"
+    },
+    {
+      "arxiv_id": "2612.14365",
+      "normalized_url": "https://arxiv.org/abs/2612.14365",
+      "normalized_title": "principalpolicyrefinement",
+      "title_en": "Principal Policy Refinement",
+      "pushed_date": "2026-12-11"
+    },
+    {
+      "arxiv_id": "2612.15351",
+      "normalized_url": "https://arxiv.org/abs/2612.15351",
+      "normalized_title": "efficientreal-worldrlpost-traininginoodenvironments",
+      "title_en": "Efficient Real-World RL Post-Training in OOD Environments",
+      "pushed_date": "2026-12-11"
+    },
+    {
+      "arxiv_id": "2612.15470",
+      "normalized_url": "https://arxiv.org/abs/2612.15470",
+      "normalized_title": "phycoder:physicalcodingmodelviaefficientreinforcementlearningforgeneralizableandnativerobot-use",
+      "title_en": "Phycoder: Physical Coding Model via Efficient Reinforcement Learning for Generalizable and Native Robot-Use",
+      "pushed_date": "2026-12-11"
+    },
+    {
+      "arxiv_id": "2612.15247",
+      "normalized_url": "https://arxiv.org/abs/2612.15247",
+      "normalized_title": "long:learningunifiedhumanoidlocomotion,navigation,andgaze",
+      "title_en": "LoNG: Learning Unified Humanoid Locomotion, Navigation, and Gaze",
+      "pushed_date": "2026-12-11"
+    },
+    {
+      "arxiv_id": "2612.15352",
+      "normalized_url": "https://arxiv.org/abs/2612.15352",
+      "normalized_title": "robotdailyexam:benchmarkingself-improvingrobot-useagentsindailywork",
+      "title_en": "Robot Daily Exam: Benchmarking Self-Improving Robot-Use Agents in Daily Work",
+      "pushed_date": "2026-12-11"
+    },
+    {
+      "arxiv_id": "2612.15069",
+      "normalized_url": "https://arxiv.org/abs/2612.15069",
+      "normalized_title": "lendmeyourhands:exploringegocentric-onlypretrainingofworldactionmodels",
+      "title_en": "Lend Me Your Hands: Exploring Egocentric-Only Pretraining of World Action Models",
+      "pushed_date": "2026-12-11"
     }
   ]
 }

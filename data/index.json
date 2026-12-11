@@ -1,8 +1,19 @@
 {
-  "updated_at": "2026-12-10T09:45:54+08:00",
-  "total_days": 4,
-  "total_papers": 34,
+  "updated_at": "2026-12-11T09:45:11+08:00",
+  "total_days": 5,
+  "total_papers": 43,
   "dates": [
+    {
+      "date": "2026-12-11",
+      "edition_type": "weekday",
+      "total_papers": 9,
+      "dexterous_count": 4,
+      "expanded_count": 5,
+      "open_source_count": 1,
+      "five_star_count": 1,
+      "trend_preview": "- **生成策略的可控后训练与测试时自适应**：流匹配/扩散策略正从纯模仿学习走向闭环物理适配，如在初始噪声空间绑定触觉力控轴（TACT）、测试时主奇异方向残差调节（PPR）以及复用 SFT 动力学引导 OOD 真机 RL 后训练（DEPO）。\n- **Robot-Use...",
+      "has_weekly_spotlight": false
+    },
     {
       "date": "2026-12-10",
       "edition_type": "weekday",
