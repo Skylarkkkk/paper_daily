@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T09:45:11+08:00",
+  "updated_at": "2026-12-12T09:46:01+08:00",
   "entries": [
     {
       "arxiv_id": "2612.07741",
@@ -301,6 +301,76 @@
       "normalized_title": "lendmeyourhands:exploringegocentric-onlypretrainingofworldactionmodels",
       "title_en": "Lend Me Your Hands: Exploring Egocentric-Only Pretraining of World Action Models",
       "pushed_date": "2026-12-11"
+    },
+    {
+      "arxiv_id": "2612.17334",
+      "normalized_url": "https://arxiv.org/abs/2612.17334",
+      "normalized_title": "generativeactionsynthesis:inferringrobotactionsfromkinematicdemonstrations",
+      "title_en": "Generative Action Synthesis: Inferring Robot Actions from Kinematic Demonstrations",
+      "pushed_date": "2026-12-12"
+    },
+    {
+      "arxiv_id": "2612.16866",
+      "normalized_url": "https://arxiv.org/abs/2612.16866",
+      "normalized_title": "reveal:agenticin-handmanipulationforvisualexploration",
+      "title_en": "REVEAL: Agentic In-Hand Manipulation for Visual Exploration",
+      "pushed_date": "2026-12-12"
+    },
+    {
+      "arxiv_id": "2612.16579",
+      "normalized_url": "https://arxiv.org/abs/2612.16579",
+      "normalized_title": "reuse:regraspingforuseintask-conditionedin-handmanipulation",
+      "title_en": "REUSE: REgrasping for USE in Task-Conditioned In-Hand Manipulation",
+      "pushed_date": "2026-12-12"
+    },
+    {
+      "arxiv_id": "2612.17331",
+      "normalized_url": "https://arxiv.org/abs/2612.17331",
+      "normalized_title": "dexreach:gpu-accelerated,task-drivenwhole-bodygraspandcontact-awaremotiongenerationwithonlinesafetyfiltering",
+      "title_en": "DexReach: GPU-Accelerated, Task-Driven Whole-Body Grasp and Contact-Aware Motion Generation with Online Safety Filtering",
+      "pushed_date": "2026-12-12"
+    },
+    {
+      "arxiv_id": "2612.10702",
+      "normalized_url": "https://arxiv.org/abs/2612.10702",
+      "normalized_title": "embody:fromegocentrichumandemonstrationstowhole-bodyhumanoidloco-manipulation",
+      "title_en": "EMBODY: From Egocentric Human Demonstrations to Whole-Body Humanoid Loco-Manipulation",
+      "pushed_date": "2026-12-12"
+    },
+    {
+      "arxiv_id": "2612.16912",
+      "normalized_url": "https://arxiv.org/abs/2612.16912",
+      "normalized_title": "codescaff:fromagent-writtenprogramstozero-shotmobilebimanualvisuomotorpolicies",
+      "title_en": "CodeScaff: From Agent-Written Programs to Zero-Shot Mobile Bimanual Visuomotor Policies",
+      "pushed_date": "2026-12-12"
+    },
+    {
+      "arxiv_id": "2612.17172",
+      "normalized_url": "https://arxiv.org/abs/2612.17172",
+      "normalized_title": "pyrua-coder1.0:towardsareal-timeopen-worldrobot-useagent",
+      "title_en": "PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent",
+      "pushed_date": "2026-12-12"
+    },
+    {
+      "arxiv_id": "2612.16918",
+      "normalized_url": "https://arxiv.org/abs/2612.16918",
+      "normalized_title": "midivla:pretrainingvision-language-actionmodelswithmulti-scaledecoupledlatentactionsfrominternetvideos",
+      "title_en": "MiDiVLA: Pretraining Vision-Language-Action Models with Multi-Scale Decoupled Latent Actions from Internet Videos",
+      "pushed_date": "2026-12-12"
+    },
+    {
+      "arxiv_id": "2612.17132",
+      "normalized_url": "https://arxiv.org/abs/2612.17132",
+      "normalized_title": "real-timevlaswithworldmodelforesight",
+      "title_en": "Real-Time VLAs with World Model Foresight",
+      "pushed_date": "2026-12-12"
+    },
+    {
+      "arxiv_id": "2612.17195",
+      "normalized_url": "https://arxiv.org/abs/2612.17195",
+      "normalized_title": "model-basedreinforcementlearningthroughhybridtransitions",
+      "title_en": "Model-Based Reinforcement Learning Through Hybrid Transitions",
+      "pushed_date": "2026-12-12"
     }
   ]
 }

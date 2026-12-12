@@ -1,8 +1,19 @@
 {
-  "updated_at": "2026-12-11T09:45:11+08:00",
-  "total_days": 5,
-  "total_papers": 43,
+  "updated_at": "2026-12-12T09:46:01+08:00",
+  "total_days": 6,
+  "total_papers": 53,
   "dates": [
+    {
+      "date": "2026-12-12",
+      "edition_type": "saturday",
+      "total_papers": 10,
+      "dexterous_count": 5,
+      "expanded_count": 5,
+      "open_source_count": 2,
+      "five_star_count": 2,
+      "trend_preview": "- **从“纯运动复现”迈向“接触力与物理机制显式建模”**：无论是灵巧手运动学示范的力控残差生成（GAS）、GPU 全身力旋量认证（DexReach），还是 MuJoCo MJX 接触跳变梯度修正，均在补齐接触动力学短板。\n- **Agent 化决策与闭环控制深度耦合**...",
+      "has_weekly_spotlight": false
+    },
     {
       "date": "2026-12-11",
       "edition_type": "weekday",
