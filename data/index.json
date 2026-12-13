@@ -1,8 +1,19 @@
 {
-  "updated_at": "2026-12-12T09:46:01+08:00",
-  "total_days": 6,
-  "total_papers": 53,
+  "updated_at": "2026-12-13T09:47:00+08:00",
+  "total_days": 7,
+  "total_papers": 63,
   "dates": [
+    {
+      "date": "2026-12-13",
+      "edition_type": "sunday",
+      "total_papers": 10,
+      "dexterous_count": 5,
+      "expanded_count": 5,
+      "open_source_count": 1,
+      "five_star_count": 1,
+      "trend_preview": "- **物理接触表征从“精确力仿真”转向“可行域与事件锚定”**：本周多篇工作（如 6D 摩擦锥力矩可行域 RL、16-DoF 同构力觉手套闭环以及交互事件驱动的 TouchMeter 奖励模型）绕开脆弱的原始力标定，通过尺度不变的物理约束与接触关键帧打通触觉 Sim2Re...",
+      "has_weekly_spotlight": true
+    },
     {
       "date": "2026-12-12",
       "edition_type": "saturday",

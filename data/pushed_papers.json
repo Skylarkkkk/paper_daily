@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T09:46:01+08:00",
+  "updated_at": "2026-12-13T09:47:00+08:00",
   "entries": [
     {
       "arxiv_id": "2612.07741",
@@ -371,6 +371,76 @@
       "normalized_title": "model-basedreinforcementlearningthroughhybridtransitions",
       "title_en": "Model-Based Reinforcement Learning Through Hybrid Transitions",
       "pushed_date": "2026-12-12"
+    },
+    {
+      "arxiv_id": "2612.10615",
+      "normalized_url": "https://arxiv.org/abs/2612.10615",
+      "normalized_title": "feasibilityoverforce:afriction-conewrenchrepresentationfortactiledexterousmanipulation",
+      "title_en": "Feasibility Over Force: A Friction-Cone Wrench Representation for Tactile Dexterous Manipulation",
+      "pushed_date": "2026-12-13"
+    },
+    {
+      "arxiv_id": "2612.10136",
+      "normalized_url": "https://arxiv.org/abs/2612.10136",
+      "normalized_title": "dexfit:forceinformedtransferfordexterousmanipulationusingkinematicallyisomorphictactileglove",
+      "title_en": "DexFIT: Force Informed Transfer for Dexterous Manipulation using Kinematically Isomorphic Tactile Glove",
+      "pushed_date": "2026-12-13"
+    },
+    {
+      "arxiv_id": "2612.09664",
+      "normalized_url": "https://arxiv.org/abs/2612.09664",
+      "normalized_title": "sparsetobody:automatedloco-manipulationgenerationviaagenticsparsewhole-bodycontrol",
+      "title_en": "SParseToBody: Automated Loco-Manipulation Generation via Agentic Sparse Whole-Body Control",
+      "pushed_date": "2026-12-13"
+    },
+    {
+      "arxiv_id": "2612.11989",
+      "normalized_url": "https://arxiv.org/abs/2612.11989",
+      "normalized_title": "humanoiddojo:acomprehensivehumanoidloco-manipulationbenchmarkforwhole-bodycoordinationandlong-horizontasks",
+      "title_en": "HumanoidDojo: A Comprehensive Humanoid Loco-Manipulation Benchmark for Whole-Body Coordination and Long-Horizon Tasks",
+      "pushed_date": "2026-12-13"
+    },
+    {
+      "arxiv_id": "2612.11498",
+      "normalized_url": "https://arxiv.org/abs/2612.11498",
+      "normalized_title": "humanoidworld:acomprehensivebenchmarkforhumanoidloco-manipulationfromsimulationtotherealworld",
+      "title_en": "Humanoid World: A Comprehensive Benchmark for Humanoid Loco-Manipulation from Simulation to the Real World",
+      "pushed_date": "2026-12-13"
+    },
+    {
+      "arxiv_id": "2612.17166",
+      "normalized_url": "https://arxiv.org/abs/2612.17166",
+      "normalized_title": "whatcanmyrobotdo?revealingpolicymodesthroughguideddiffusionforsharedautonomy",
+      "title_en": "What Can My Robot Do? Revealing Policy Modes through Guided Diffusion for Shared Autonomy",
+      "pushed_date": "2026-12-13"
+    },
+    {
+      "arxiv_id": "2612.17072",
+      "normalized_url": "https://arxiv.org/abs/2612.17072",
+      "normalized_title": "frommyrobottoyours:turninglocalexperienceintotransferablerobotskills",
+      "title_en": "From My Robot to Yours: Turning Local Experience into Transferable Robot Skills",
+      "pushed_date": "2026-12-13"
+    },
+    {
+      "arxiv_id": "2612.17163",
+      "normalized_url": "https://arxiv.org/abs/2612.17163",
+      "normalized_title": "touchmeter:groundingroboticrewardmodelsinphysicalinteractionevents",
+      "title_en": "TouchMeter: Grounding Robotic Reward Models in Physical Interaction Events",
+      "pushed_date": "2026-12-13"
+    },
+    {
+      "arxiv_id": "2612.16706",
+      "normalized_url": "https://arxiv.org/abs/2612.16706",
+      "normalized_title": "learn,thenedit:llm-agentweight-spaceprogrammingforcontinualvlalearning",
+      "title_en": "Learn, Then Edit: LLM-Agent Weight-Space Programming for Continual VLA Learning",
+      "pushed_date": "2026-12-13"
+    },
+    {
+      "arxiv_id": "2612.16783",
+      "normalized_url": "https://arxiv.org/abs/2612.16783",
+      "normalized_title": "care-opd:calibratedrewardextrapolationformulti-teacheron-policydistillationofflow-matchingmodels",
+      "title_en": "CARE-OPD: CAlibrated Reward Extrapolation for Multi-Teacher On-Policy Distillation of Flow-Matching Models",
+      "pushed_date": "2026-12-13"
     }
   ]
 }
