@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T09:47:00+08:00",
+  "updated_at": "2026-12-14T09:41:36+08:00",
   "entries": [
     {
       "arxiv_id": "2612.07741",
@@ -441,6 +441,55 @@
       "normalized_title": "care-opd:calibratedrewardextrapolationformulti-teacheron-policydistillationofflow-matchingmodels",
       "title_en": "CARE-OPD: CAlibrated Reward Extrapolation for Multi-Teacher On-Policy Distillation of Flow-Matching Models",
       "pushed_date": "2026-12-13"
+    },
+    {
+      "arxiv_id": "2612.16065",
+      "normalized_url": "https://arxiv.org/abs/2612.16065",
+      "normalized_title": "holdwithaplate,actwithtwodigits:anasymmetrichandforsupporteddexterity",
+      "title_en": "Hold with a Plate, Act with Two Digits: An Asymmetric Hand for Supported Dexterity",
+      "pushed_date": "2026-12-14"
+    },
+    {
+      "arxiv_id": "2612.14616",
+      "normalized_url": "https://arxiv.org/abs/2612.14616",
+      "normalized_title": "unifiedgraspplanning:feasibility-awarerefinementfordexterousgrasping",
+      "title_en": "Unified Grasp Planning: Feasibility-Aware Refinement for Dexterous Grasping",
+      "pushed_date": "2026-12-14"
+    },
+    {
+      "arxiv_id": "2612.16675",
+      "normalized_url": "https://arxiv.org/abs/2612.16675",
+      "normalized_title": "shear:shapingcontact-richassemblypolicieswith1-dofcompressiveforcefeedbackatdemonstrationtime",
+      "title_en": "SHEAR: Shaping Contact-Rich Assembly Policies with 1-DOF Compressive Force Feedback at Demonstration Time",
+      "pushed_date": "2026-12-14"
+    },
+    {
+      "arxiv_id": "2612.16936",
+      "normalized_url": "https://arxiv.org/abs/2612.16936",
+      "normalized_title": "miracle:abenchmarkforrobotimitationfromactionlessdemonstrationsunderembodimentshift",
+      "title_en": "MIRACLE: A Benchmark for Robot Imitation from Actionless Demonstrations under Embodiment Shift",
+      "pushed_date": "2026-12-14"
+    },
+    {
+      "arxiv_id": "2612.17052",
+      "normalized_url": "https://arxiv.org/abs/2612.17052",
+      "normalized_title": "diagnosebeforeyoudistill:few-stepworld-actionmodelswithouttraining",
+      "title_en": "Diagnose Before You Distill: Few-Step World-Action Models Without Training",
+      "pushed_date": "2026-12-14"
+    },
+    {
+      "arxiv_id": "2612.17317",
+      "normalized_url": "https://arxiv.org/abs/2612.17317",
+      "normalized_title": "canonmimic:acanonicalinterfaceforzero-shotmotiontrackingonunseenhumanoids",
+      "title_en": "CanonMimic: A Canonical Interface for Zero-Shot Motion Tracking on Unseen Humanoids",
+      "pushed_date": "2026-12-14"
+    },
+    {
+      "arxiv_id": "2612.17223",
+      "normalized_url": "https://arxiv.org/abs/2612.17223",
+      "normalized_title": "thevasetest:whenhonestworkfailsthecheckinrobot-useagents",
+      "title_en": "The Vase Test: When Honest Work Fails the Check in Robot-Use Agents",
+      "pushed_date": "2026-12-14"
     }
   ]
 }

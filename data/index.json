@@ -1,8 +1,19 @@
 {
-  "updated_at": "2026-12-13T09:47:00+08:00",
-  "total_days": 7,
-  "total_papers": 63,
+  "updated_at": "2026-12-14T09:41:36+08:00",
+  "total_days": 8,
+  "total_papers": 70,
   "dates": [
+    {
+      "date": "2026-12-14",
+      "edition_type": "weekday",
+      "total_papers": 7,
+      "dexterous_count": 2,
+      "expanded_count": 5,
+      "open_source_count": 2,
+      "five_star_count": 0,
+      "trend_preview": "- **物理接口规范化与跨本体解耦**：CanonMimic 与 MIRACLE 共同聚焦本体差异与交互迁移瓶颈，强调剥离非物理接口约定并直面接触交互中的 Sim2Real 落差。\n- **接触丰富操作的“感知-示教-部署”提效**：SHEAR 以低成本 1-DOF 力反馈...",
+      "has_weekly_spotlight": false
+    },
     {
       "date": "2026-12-13",
       "edition_type": "sunday",
