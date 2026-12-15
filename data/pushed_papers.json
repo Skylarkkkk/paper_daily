@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T09:41:36+08:00",
+  "updated_at": "2026-12-15T09:44:39+08:00",
   "entries": [
     {
       "arxiv_id": "2612.07741",
@@ -490,6 +490,69 @@
       "normalized_title": "thevasetest:whenhonestworkfailsthecheckinrobot-useagents",
       "title_en": "The Vase Test: When Honest Work Fails the Check in Robot-Use Agents",
       "pushed_date": "2026-12-14"
+    },
+    {
+      "arxiv_id": "2612.18396",
+      "normalized_url": "https://arxiv.org/abs/2612.18396",
+      "normalized_title": "$σ$-0:learninghumanoiddexterouswhole-bodymanipulationfromanydemonstration",
+      "title_en": "$Σ$-0: Learning Humanoid Dexterous Whole-Body Manipulation from Any Demonstration",
+      "pushed_date": "2026-12-15"
+    },
+    {
+      "arxiv_id": "2612.18819",
+      "normalized_url": "https://arxiv.org/abs/2612.18819",
+      "normalized_title": "dexanchor:relation-spaceretargetingforbody-referencedgeometryondexteroushumanoids",
+      "title_en": "DexAnchor: Relation-Space Retargeting for Body-Referenced Geometry on Dexterous Humanoids",
+      "pushed_date": "2026-12-15"
+    },
+    {
+      "arxiv_id": "2612.18062",
+      "normalized_url": "https://arxiv.org/abs/2612.18062",
+      "normalized_title": "dexgs:learningdynamicdexterousgraspingvialarge-scalereversetrajectorypre-training",
+      "title_en": "DexGS: Learning Dynamic Dexterous Grasping via Large-Scale Reverse Trajectory Pre-Training",
+      "pushed_date": "2026-12-15"
+    },
+    {
+      "arxiv_id": "2612.17795",
+      "normalized_url": "https://arxiv.org/abs/2612.17795",
+      "normalized_title": "hide,erase,orreplace?anempiricalstudyofcross-gripperpolicytransfer",
+      "title_en": "Hide, Erase, or Replace? An Empirical Study of Cross-Gripper Policy Transfer",
+      "pushed_date": "2026-12-15"
+    },
+    {
+      "arxiv_id": "2612.18627",
+      "normalized_url": "https://arxiv.org/abs/2612.18627",
+      "normalized_title": "lento1.0:unlockingreal-timegeneralistrobot-useagentsviaminimal-completeinterfaces",
+      "title_en": "Lento 1.0: Unlocking Real-time Generalist Robot-Use Agents via Minimal-Complete Interfaces",
+      "pushed_date": "2026-12-15"
+    },
+    {
+      "arxiv_id": "2612.17766",
+      "normalized_url": "https://arxiv.org/abs/2612.17766",
+      "normalized_title": "rethinkingexplorationinonlinerlwithdiffusion-basedrobotpolicies",
+      "title_en": "Rethinking Exploration in Online RL with Diffusion-Based Robot Policies",
+      "pushed_date": "2026-12-15"
+    },
+    {
+      "arxiv_id": "2612.19034",
+      "normalized_url": "https://arxiv.org/abs/2612.19034",
+      "normalized_title": "plami:efficientrobotagentsforlong-horizonmanipulation",
+      "title_en": "PLAMI: Efficient Robot Agents for Long-Horizon Manipulation",
+      "pushed_date": "2026-12-15"
+    },
+    {
+      "arxiv_id": "2612.19032",
+      "normalized_url": "https://arxiv.org/abs/2612.19032",
+      "normalized_title": "visualthoughtactionmodel:groundingvideofoundationmodelsforgeneralizablerobotmanipulation",
+      "title_en": "Visual Thought Action Model: Grounding Video Foundation Models for Generalizable Robot Manipulation",
+      "pushed_date": "2026-12-15"
+    },
+    {
+      "arxiv_id": "2612.18291",
+      "normalized_url": "https://arxiv.org/abs/2612.18291",
+      "normalized_title": "stochasticroundingenablesend-to-endlow-precisionasynchronousrl",
+      "title_en": "Stochastic Rounding Enables End-to-End Low-Precision Asynchronous RL",
+      "pushed_date": "2026-12-15"
     }
   ]
 }

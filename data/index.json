@@ -1,8 +1,19 @@
 {
-  "updated_at": "2026-12-14T09:41:36+08:00",
-  "total_days": 8,
-  "total_papers": 70,
+  "updated_at": "2026-12-15T09:44:39+08:00",
+  "total_days": 9,
+  "total_papers": 79,
   "dates": [
+    {
+      "date": "2026-12-15",
+      "edition_type": "weekday",
+      "total_papers": 9,
+      "dexterous_count": 4,
+      "expanded_count": 5,
+      "open_source_count": 1,
+      "five_star_count": 2,
+      "trend_preview": "- **跨本体接口去绑定化**：无论灵巧手操作（Σ-0 的达成几何、DexAnchor 的表面锚点关系空间）还是具身智能体（Lento 1.0 的 Min ARI），均在用紧凑几何/语义接口取代与特定硬件强耦合的冗余动作与视觉编辑。\n- **高层 Agent / 视频先验与...",
+      "has_weekly_spotlight": false
+    },
     {
       "date": "2026-12-14",
       "edition_type": "weekday",
