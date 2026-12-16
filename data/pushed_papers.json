@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T09:44:39+08:00",
+  "updated_at": "2026-12-16T09:45:59+08:00",
   "entries": [
     {
       "arxiv_id": "2612.07741",
@@ -553,6 +553,69 @@
       "normalized_title": "stochasticroundingenablesend-to-endlow-precisionasynchronousrl",
       "title_en": "Stochastic Rounding Enables End-to-End Low-Precision Asynchronous RL",
       "pushed_date": "2026-12-15"
+    },
+    {
+      "arxiv_id": "2612.22931",
+      "normalized_url": "https://arxiv.org/abs/2612.22931",
+      "normalized_title": "impress:imitationlearningfromvrhumandemonstrationsviacontactpressure-guidedretargeting",
+      "title_en": "ImPress: Imitation Learning from VR Human Demonstrations via Contact Pressure-Guided Retargeting",
+      "pushed_date": "2026-12-16"
+    },
+    {
+      "arxiv_id": "2612.22349",
+      "normalized_url": "https://arxiv.org/abs/2612.22349",
+      "normalized_title": "superdexgen:generatingdexterousmanipulationdemonstrationsfromegocentrichumanvideosviahand-objecttrackingandcontact-guidedcurriculumlearning",
+      "title_en": "SuperDexGen: Generating Dexterous Manipulation Demonstrations from Egocentric Human Videos via Hand-Object Tracking and Contact-Guided Curriculum Learning",
+      "pushed_date": "2026-12-16"
+    },
+    {
+      "arxiv_id": "2612.22294",
+      "normalized_url": "https://arxiv.org/abs/2612.22294",
+      "normalized_title": "comar:collectingcontactmaprepresentationforcross-embodimentdexterousmanipulation",
+      "title_en": "CoMaR: Collecting Contact Map Representation for Cross-Embodiment Dexterous Manipulation",
+      "pushed_date": "2026-12-16"
+    },
+    {
+      "arxiv_id": "2612.21537",
+      "normalized_url": "https://arxiv.org/abs/2612.21537",
+      "normalized_title": "dexmem:poweringdexteritywithvisualandtactilememory",
+      "title_en": "DexMem: Powering Dexterity with Visual and Tactile Memory",
+      "pushed_date": "2026-12-16"
+    },
+    {
+      "arxiv_id": "2612.22941",
+      "normalized_url": "https://arxiv.org/abs/2612.22941",
+      "normalized_title": "scalingnativerobotcontrolinfoundationmodelsfrompre-trainingtoreal-timedeployment",
+      "title_en": "Scaling Native Robot Control in Foundation Models from Pre-Training to Real-Time Deployment",
+      "pushed_date": "2026-12-16"
+    },
+    {
+      "arxiv_id": "2612.22650",
+      "normalized_url": "https://arxiv.org/abs/2612.22650",
+      "normalized_title": "windowworld0:theinterfacebetweenvideopredictionandrobotcontrol",
+      "title_en": "WindowWorld0: The Interface Between Video Prediction and Robot Control",
+      "pushed_date": "2026-12-16"
+    },
+    {
+      "arxiv_id": "2612.22658",
+      "normalized_url": "https://arxiv.org/abs/2612.22658",
+      "normalized_title": "scalemore:scalingobjectmotionrepresentationsforroboticmanipulation",
+      "title_en": "ScaleMore: Scaling Object Motion Representations for Robotic Manipulation",
+      "pushed_date": "2026-12-16"
+    },
+    {
+      "arxiv_id": "2612.22962",
+      "normalized_url": "https://arxiv.org/abs/2612.22962",
+      "normalized_title": "supersafe:safehumanoidwhole-bodycontrolviaconstrainedreinforcementlearning",
+      "title_en": "SuperSafe: Safe Humanoid Whole-Body Control via Constrained Reinforcement Learning",
+      "pushed_date": "2026-12-16"
+    },
+    {
+      "arxiv_id": "2612.22333",
+      "normalized_url": "https://arxiv.org/abs/2612.22333",
+      "normalized_title": "moretasks,lesssignal:generalizinginteractionfeedbackforsuccesstrackinginadaptivecurricula",
+      "title_en": "More Tasks, Less Signal: Generalizing Interaction Feedback for Success Tracking in Adaptive Curricula",
+      "pushed_date": "2026-12-16"
     }
   ]
 }

@@ -1,8 +1,19 @@
 {
-  "updated_at": "2026-12-15T09:44:39+08:00",
-  "total_days": 9,
-  "total_papers": 79,
+  "updated_at": "2026-12-16T09:45:59+08:00",
+  "total_days": 10,
+  "total_papers": 88,
   "dates": [
+    {
+      "date": "2026-12-16",
+      "edition_type": "weekday",
+      "total_papers": 9,
+      "dexterous_count": 4,
+      "expanded_count": 5,
+      "open_source_count": 2,
+      "five_star_count": 1,
+      "trend_preview": "- **接触中心表示驱动跨本体灵巧迁移**：今日灵巧手工作（ImPress、CoMaR、SuperDexGen）集中抛弃脆弱的关节/指尖运动学映射，转向以 3D 接触压力场、力-法向接触图和接触分段课程作为人手到多指机械手及 VLA 策略的通用桥梁。\n- **世界-动作模型...",
+      "has_weekly_spotlight": false
+    },
     {
       "date": "2026-12-15",
       "edition_type": "weekday",
