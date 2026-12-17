@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T09:45:59+08:00",
+  "updated_at": "2026-12-17T09:45:56+08:00",
   "entries": [
     {
       "arxiv_id": "2612.07741",
@@ -616,6 +616,76 @@
       "normalized_title": "moretasks,lesssignal:generalizinginteractionfeedbackforsuccesstrackinginadaptivecurricula",
       "title_en": "More Tasks, Less Signal: Generalizing Interaction Feedback for Success Tracking in Adaptive Curricula",
       "pushed_date": "2026-12-16"
+    },
+    {
+      "arxiv_id": "2612.24998",
+      "normalized_url": "https://arxiv.org/abs/2612.24998",
+      "normalized_title": "groundingdexterousworldactionmodelsinphysicalrepresentations",
+      "title_en": "Grounding Dexterous World Action Models in Physical Representations",
+      "pushed_date": "2026-12-17"
+    },
+    {
+      "arxiv_id": "2612.23888",
+      "normalized_url": "https://arxiv.org/abs/2612.23888",
+      "normalized_title": "invar:randomization-invariantvisualrepresentationsforzero-shotsim-to-real",
+      "title_en": "INVAR: Randomization-Invariant Visual Representations for Zero-Shot Sim-to-Real",
+      "pushed_date": "2026-12-17"
+    },
+    {
+      "arxiv_id": "2612.23841",
+      "normalized_url": "https://arxiv.org/abs/2612.23841",
+      "normalized_title": "cr-grasp:dexterousgraspoptimizationviadifferentiablecontactrefinement",
+      "title_en": "CR-Grasp: Dexterous Grasp Optimization via Differentiable Contact Refinement",
+      "pushed_date": "2026-12-17"
+    },
+    {
+      "arxiv_id": "2612.23722",
+      "normalized_url": "https://arxiv.org/abs/2612.23722",
+      "normalized_title": "envdex:learningdexterousmanipulationwithenvironmentalcontactsfromoneobjecttrajectoryandscenegeometry",
+      "title_en": "EnvDex: Learning Dexterous Manipulation with Environmental Contacts from One Object Trajectory and Scene Geometry",
+      "pushed_date": "2026-12-17"
+    },
+    {
+      "arxiv_id": "2612.24835",
+      "normalized_url": "https://arxiv.org/abs/2612.24835",
+      "normalized_title": "anneal:handpose,cameratrajectory,andactionlanguagefromasingleworldmodelforegocentricvideo",
+      "title_en": "Anneal: Hand Pose, Camera Trajectory, and Action Language from a Single World Model for Egocentric Video",
+      "pushed_date": "2026-12-17"
+    },
+    {
+      "arxiv_id": "2612.24864",
+      "normalized_url": "https://arxiv.org/abs/2612.24864",
+      "normalized_title": "cameraisallyouneed:teachingvlacontact-richmanipulationwithoutforcesensors",
+      "title_en": "Camera is All You Need: Teaching VLA Contact-rich Manipulation without Force Sensors",
+      "pushed_date": "2026-12-17"
+    },
+    {
+      "arxiv_id": "2612.24933",
+      "normalized_url": "https://arxiv.org/abs/2612.24933",
+      "normalized_title": "hwm-0technicalreport:scalingrobotlearningthroughunifiedworldmodeling",
+      "title_en": "HWM-0 Technical Report: Scaling Robot Learning through Unified World Modeling",
+      "pushed_date": "2026-12-17"
+    },
+    {
+      "arxiv_id": "2612.24804",
+      "normalized_url": "https://arxiv.org/abs/2612.24804",
+      "normalized_title": "identifyingembodimentgapsascontextforcross-embodimentroboticpolicylearning",
+      "title_en": "Identifying Embodiment Gaps as Context for Cross-Embodiment Robotic Policy Learning",
+      "pushed_date": "2026-12-17"
+    },
+    {
+      "arxiv_id": "2612.24602",
+      "normalized_url": "https://arxiv.org/abs/2612.24602",
+      "normalized_title": "underpressure:characterizingthereliabilityoflearnedrewardsinreal-worldrobotreinforcementlearning",
+      "title_en": "Under Pressure: Characterizing the Reliability of Learned Rewards in Real-World Robot Reinforcement Learning",
+      "pushed_date": "2026-12-17"
+    },
+    {
+      "arxiv_id": "2612.24607",
+      "normalized_url": "https://arxiv.org/abs/2612.24607",
+      "normalized_title": "doneorgonewrong,ataglance:anonlinejudgeforclosed-loopembodiedagents",
+      "title_en": "Done or Gone Wrong, at a Glance: An Online Judge for Closed-Loop Embodied Agents",
+      "pushed_date": "2026-12-17"
     }
   ]
 }
