@@ -1,8 +1,19 @@
 {
-  "updated_at": "2026-12-17T09:45:56+08:00",
-  "total_days": 11,
-  "total_papers": 98,
+  "updated_at": "2026-12-18T09:45:34+08:00",
+  "total_days": 12,
+  "total_papers": 107,
   "dates": [
+    {
+      "date": "2026-12-18",
+      "edition_type": "weekday",
+      "total_papers": 9,
+      "dexterous_count": 4,
+      "expanded_count": 5,
+      "open_source_count": 2,
+      "five_star_count": 0,
+      "trend_preview": "- **VLA 与世界动作模型全面迈向 RL 在线后训练与自适应计算**：GigaBrain-R0、ReOPD 与 Cardea 同步探索在冻结或轻量微调基础策略之上结合在线 RL、同策略蒸馏及状态门控，以更低推理与人工成本突破纯模仿学习上限。\n- **高动态闭环与实时流式...",
+      "has_weekly_spotlight": false
+    },
     {
       "date": "2026-12-17",
       "edition_type": "weekday",

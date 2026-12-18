@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T09:45:56+08:00",
+  "updated_at": "2026-12-18T09:45:34+08:00",
   "entries": [
     {
       "arxiv_id": "2612.07741",
@@ -686,6 +686,69 @@
       "normalized_title": "doneorgonewrong,ataglance:anonlinejudgeforclosed-loopembodiedagents",
       "title_en": "Done or Gone Wrong, at a Glance: An Online Judge for Closed-Loop Embodied Agents",
       "pushed_date": "2026-12-17"
+    },
+    {
+      "arxiv_id": "2612.26945",
+      "normalized_url": "https://arxiv.org/abs/2612.26945",
+      "normalized_title": "monocatch:learningtointerceptandsecurethrownobjectswithadexteroushand",
+      "title_en": "MonoCatch: Learning to Intercept and Secure Thrown Objects with a Dexterous Hand",
+      "pushed_date": "2026-12-18"
+    },
+    {
+      "arxiv_id": "2612.25982",
+      "normalized_url": "https://arxiv.org/abs/2612.25982",
+      "normalized_title": "dextraverse:aunifiedplatformfortactile-richbimanualdexterousmanipulation",
+      "title_en": "DextraVerse: A Unified Platform for Tactile-Rich Bimanual Dexterous Manipulation",
+      "pushed_date": "2026-12-18"
+    },
+    {
+      "arxiv_id": "2612.25986",
+      "normalized_url": "https://arxiv.org/abs/2612.25986",
+      "normalized_title": "effectvla:groundingactionrepresentationsthrougheffectprediction",
+      "title_en": "EffectVLA: Grounding Action Representations through Effect Prediction",
+      "pushed_date": "2026-12-18"
+    },
+    {
+      "arxiv_id": "2612.26550",
+      "normalized_url": "https://arxiv.org/abs/2612.26550",
+      "normalized_title": "tls:transitionallimitsurfacetheoryformodelingfrictionalcontactduringincipientslip",
+      "title_en": "TLS: Transitional Limit Surface Theory for Modeling Frictional Contact during Incipient Slip",
+      "pushed_date": "2026-12-18"
+    },
+    {
+      "arxiv_id": "2612.26856",
+      "normalized_url": "https://arxiv.org/abs/2612.26856",
+      "normalized_title": "gigabrain-r0:recursiveself-improvement-empoweredonlinerlforpreciseroboticmanipulation",
+      "title_en": "GigaBrain-R0: Recursive Self-Improvement-Empowered Online RL for Precise Robotic Manipulation",
+      "pushed_date": "2026-12-18"
+    },
+    {
+      "arxiv_id": "2612.27229",
+      "normalized_url": "https://arxiv.org/abs/2612.27229",
+      "normalized_title": "cardea:learninghowmuchrobotpoliciesshouldrelyonimagination",
+      "title_en": "Cardea: Learning How Much Robot Policies Should Rely on Imagination",
+      "pushed_date": "2026-12-18"
+    },
+    {
+      "arxiv_id": "2612.26675",
+      "normalized_url": "https://arxiv.org/abs/2612.26675",
+      "normalized_title": "leapingbeyondtheteacherviareinforcedon-policydistillationforroboticmanipulation",
+      "title_en": "Leaping Beyond the Teacher via Reinforced On-Policy Distillation for Robotic Manipulation",
+      "pushed_date": "2026-12-18"
+    },
+    {
+      "arxiv_id": "2612.25745",
+      "normalized_url": "https://arxiv.org/abs/2612.25745",
+      "normalized_title": "web-vla:pretraininggeneralistvision-language-actionmodelsonin-the-wildinternetvideos",
+      "title_en": "Web-VLA: Pretraining Generalist Vision-Language-Action Models on In-the-Wild Internet Videos",
+      "pushed_date": "2026-12-18"
+    },
+    {
+      "arxiv_id": "2612.26902",
+      "normalized_url": "https://arxiv.org/abs/2612.26902",
+      "normalized_title": "streamrua:full-duplexstreamingrobot-useagents",
+      "title_en": "StreamRUA: Full-Duplex Streaming Robot-Use Agents",
+      "pushed_date": "2026-12-18"
     }
   ]
 }

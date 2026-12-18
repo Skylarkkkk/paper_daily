@@ -1,0 +1,1235 @@
+{
+  "date": "2026-12-18",
+  "timezone": "Asia/Shanghai",
+  "edition_type": "weekday",
+  "generated_at": "2026-12-18T09:45:34+08:00",
+  "trend_summary": "- **VLA 与世界动作模型全面迈向 RL 在线后训练与自适应计算**：GigaBrain-R0、ReOPD 与 Cardea 同步探索在冻结或轻量微调基础策略之上结合在线 RL、同策略蒸馏及状态门控，以更低推理与人工成本突破纯模仿学习上限。\n- **高动态闭环与实时流式执行成为灵巧操作与 Agent 落地焦点**：MonoCatch 通过单目拦截预测与臂-手 MARL 打通高动态真机灵巧接物，StreamRUA 则在 RUA 架构中解决推理与物理执行的时间尺度错配。\n- **大规模人类手部先验与统一触觉/物理接口加速灵巧手数据闭环**：Web-VLA 借 3D 手部运动估计释放 8.5 万小时互联网视频潜能，DextraVerse 与 TLS 分别从双臂触觉采数平台和初滑接触力学补齐灵巧操作底层短板。",
+  "section_notes": {
+    "dexterous_hands": "今日入选 4 篇 48 小时内发布的灵巧手核心工作，覆盖动态接物零样本真机迁移（MonoCatch）、触觉双臂统一平台（DextraVerse）、面向高自由度双臂灵巧操作的 VLA 效应预测（EffectVLA）以及柔顺指尖初滑摩擦力学建模（TLS），在动态控制、系统基建与接触物理三个维度均有扎实进展。",
+    "expanded_embodied": "今日入选 5 篇代表性拓展具身论文，涵盖开源真机在线 RL 自我进化（GigaBrain-R0）、世界动作模型动态想象门控（Cardea）、策略蒸馏与强化学习融合后训练（ReOPD）、8.5 万小时互联网手部视频 VLA 预训练（Web-VLA）以及全双工流式 Robot-Use Agent（StreamRUA），均对灵巧手策略的在线优化、实时控制与跨本体数据扩展具有高迁移价值。"
+  },
+  "weekly_spotlight": null,
+  "papers": [
+    {
+      "paper_uid": "2026-12-18-2612.26945",
+      "index_in_day": 1,
+      "arxiv_id": "2612.26945",
+      "section": "dexterous_hands",
+      "sub_category": "灵巧手RL与动态接物",
+      "tags": [
+        "灵巧手动态接物",
+        "单目RGB视觉",
+        "多智能体强化学习",
+        "碰撞缓冲",
+        "Sim2Real系统辨识",
+        "稀疏光线追踪"
+      ],
+      "is_backfill": false,
+      "key_figures": [
+        {
+          "figure_id": "Figure 2",
+          "role": "pipeline",
+          "url": "https://arxiv.org/html/2612.26945v1/fig_overview.png",
+          "caption": "Fig. 2: MonoCatch overview. (a) We obtain a short 2D track from sparse rays in simulation or a single RGB camera on the robot. A learned depth prior guides a gravity-based fit to the observed flight path (solid curve). The dashed curve extends the fit to the predicted intercept…"
+        },
+        {
+          "figure_id": "Figure 1",
+          "role": "teaser",
+          "url": "https://arxiv.org/html/2612.26945v1/monocatch-teaser-aligned.png",
+          "caption": "Fig. 1: MonoCatch on the real robot. The same hand catches a toy duck and tosses it into the basket (top). Circles mark the nine rigid objects and diamonds mark the three sandbags (bottom left). In the RGB view (bottom right), the predicted time to the catch plane is 270 ms."
+        }
+      ],
+      "tldr_and_rating": {
+        "tldr": "MonoCatch 仅凭单目 RGB 预测抛物拦截点，通过臂手协同 MARL 与稀疏光追仿真，实现灵巧手零样本接物与投篮。",
+        "stars": 4,
+        "rating_reason": "融合深度先验抛物拟合、接触前缓冲与臂动作条件化 MARL，配合单卡稀疏光追仿真与系统辨识，完成 12 类物体真机零样本接投验证。"
+      },
+      "metadata": {
+        "title_en": "MonoCatch: Learning to Intercept and Secure Thrown Objects with a Dexterous Hand",
+        "title_zh": "MonoCatch：基于单目视觉的灵巧手动态拦截与稳健接物学习",
+        "authors": [
+          "Xiyue Dong",
+          "Ke Zhang",
+          "Jie Tan",
+          "Lixin Xu",
+          "Jiaju Yin",
+          "Menghao Yin",
+          "Senming Tan",
+          "Renjing Xu"
+        ],
+        "affiliations": [
+          "The Hong Kong University of Science and Technology (Guangzhou)",
+          "BrainCo"
+        ],
+        "published_date": "2026-12-16",
+        "source_type": "arxiv_html",
+        "links": {
+          "arxiv_abs": "https://arxiv.org/abs/2612.26945",
+          "arxiv_html": "https://arxiv.org/html/2612.26945",
+          "arxiv_pdf": "https://arxiv.org/pdf/2612.26945",
+          "project": "https://richadoxy.github.io/monocatch/",
+          "code": null,
+          "weights": null
+        },
+        "open_source": {
+          "has_code": false,
+          "has_weights": false,
+          "has_project": true,
+          "status_note": "已提供项目主页，未披露开源代码与模型权重"
+        }
+      },
+      "motivation": {
+        "pain_points": [
+          "**近距单目深度缺失**：物体中途入画时前几帧缺乏深度线索，等待更长轨迹又会压缩机械臂拦截响应时间。",
+          "**刚体撞击极易反弹**：即使手掌准时到达，刚性物体碰撞掌心仍易在手指闭合前弹飞，且手指包裹会遮挡视觉。",
+          "**全图视觉仿真受限**：并行渲染整帧图像显存开销极大，而简化中心投影无法刻画机械臂与手指的动态遮挡。",
+          "**高速接触迁移鸿沟**：仿真若与真机的关节延迟、掌面恢复系数或摩擦存在偏差，策略实机接物极易脱手。"
+        ],
+        "core_insight": "通过学习深度先验加权引导重力抛物线在线拟合，使机械臂在极短单目轨迹下即可获知带不确定性的拦截时空目标；同时让手部策略实时条件化于当前机械臂动作并引入接触前缓冲奖励，实现随动减震、精准合指与甩投连贯控制。"
+      },
+      "methodology": {
+        "overview": "- **单目拦截时空预测**：融合循环网络集成深度先验与重力轨迹拟合，在线更新物体穿越拦截平面的位置、剩余时间及不确定性。\n- **臂手条件化协同控制**：机械臂先基于拦截点逆解参考输出动作，灵巧手据此实时规划合指时机，实现接触前随动缓冲与稳健握持。\n- **稀疏光追遮挡仿真**：在 Isaac Lab 中用 NVIDIA Warp 对投影球域发射稀疏射线，免全图渲染即可在单卡支持 25,000 环境。\n- **真机到仿真系统辨识**：标定臂手关节动力学、掌面碰撞恢复与静摩擦及视觉总延迟，并部署一致的关节力矩安全滤波器。",
+        "io_spec": "- **输入**：单目固定 RGB 相机跟踪的 2D 边界框历史与质心序列、篮筐几何、正运动学掌心位姿、预测拦截点与不确定性、落篮预测及本体关节状态；手部额外输入当前 7 维机械臂动作。\n- **输出**：机械臂拦截阶段输出叠加在逆运动学参考上的增量指令、投篮阶段直接输出关节运动指令；灵巧手输出各指关节目标位置。\n- **动作空间/频率**：7-DOF 机械臂与 21-DOF 灵巧手协同控制，策略控制频率 30 Hz、物理仿真 120 Hz，检测框输入 30 Hz、拦截预测质心输入最高 60 Hz。",
+        "training_mechanism": "- **顺序多智能体更新**：采用 MAPPO 结合 HAPPO 顺序更新，每步先更新机械臂策略，再计入臂动作分布变化更新灵巧手策略。\n- **非对称特权评价器**：训练期评价网络引入物体真实运动与接触力特权信息，部署期策略仅依赖单目视觉观测、本体状态与当前臂动作。\n- **多维系统辨识与力矩限幅**：利用 CEM 并行拟合关节动力学与延迟，结合跌落与倾角实验标定接触参数，并以 Pinocchio 在真机执行力矩限幅。",
+        "data_and_metrics": "- **CatchObjects50 数据集**：涵盖球体、圆角方块、细杆、平板与动物模型 5 类共 50 种物体，每类 8 个用于训练、2 个用于未见测试。\n- **仿真接投判定标准**：连续 20 步手接触且距掌心 8 cm 内、相对速度低于 0.30 m/s 算接住；甩投须飞超 0.12 s、跨 25 cm 且稳停篮内 2 s。\n- **真机零样本评测协议**：涵盖 9 种刚体与 3 种沙包共 12 类物体、每类手抛 10 次；稳抓至挥臂起摆记为接住，甩出并留停篮内记为接投成功。"
+      },
+      "formulas_and_algorithm": {
+        "key_formulas": [
+          {
+            "name": "带深度先验的重力轨迹拟合",
+            "latex": "\\hat{\\boldsymbol{\\theta}}=\\arg\\min_{\\boldsymbol{\\theta}}\\left[\\mathcal{L}_{\\rm reproj}+\\mathcal{R}_{\\rm init}+w_{Z}(T)\\,\\mathcal{L}_{\\rm depth}\\right],\\quad w_{Z}(T)=\\frac{\\gamma}{\\sigma_{Z}^{2}}\\exp\\!\\left[-\\left(\\frac{T}{\\tau_{a}}\\right)^{2}\\right]",
+            "explanation": "通过最小化像素重投影 Huber 损失、初始状态高斯正则与深度先验项，在线求解物体初始三维位置与速度。深度权重随观测时长指数衰减且与预测方差成反比，既保障初期快速定深又避免后期干扰几何拟合。"
+          },
+          {
+            "name": "臂手顺序条件化动作分解",
+            "latex": "a_{t}^{\\mathrm{arm}} \\sim \\pi_{\\mathrm{arm}}(\\cdot \\mid o_{t}^{\\mathrm{arm}}),\\quad a_{t}^{\\mathrm{hand}} \\sim \\pi_{\\mathrm{hand}}(\\cdot \\mid o_{t}^{\\mathrm{hand}}, a_{t}^{\\mathrm{arm}})",
+            "explanation": "在每个控制步先采样机械臂动作，再将其直接输入灵巧手策略以决定手指目标。这使得灵巧手能在臂部运动反映到关节传感器之前预判掌心位移，精准对齐合指与投篮释放时机。"
+          },
+          {
+            "name": "掌面接触恢复与静摩擦标定",
+            "latex": "e = \\sqrt{h_{\\rm rebound}/h_{\\rm drop}},\\quad \\mu_{s} = \\tan\\theta_{\\rm slip}",
+            "explanation": "通过 58 mm PLA 骰子掌面自由落体回弹高度与手腕缓倾起滑角，直接测算真实掌面的碰撞恢复系数与静摩擦系数，为仿真接触参数校准与域随机化提供物理基准。"
+          }
+        ],
+        "reward_or_loss_design": "- **拦截趋近与接触前缓冲（仅臂策略）**：先引导掌心靠近预测拦截点，临近接触切换为缓冲奖励，驱使掌心随物体同向随动以卸力。\n- **低速接触与持续握持奖励**：双策略共同获得掌心附近低相对速度接触奖励及持续握持加成，提升合指包裹稳定性。\n- **反弹逐帧惩罚**：物体触掌后若发生弹离则每步施加惩罚，抑制刚性物体碰撞弹飞导致的漏接。\n- **入篮落点与速度奖励**：基于正运动学掌心位姿与速度预估当前释放落点，鼓励物体以适中下坠速度落向篮筐中心防弹出。",
+        "pseudocode": ""
+      },
+      "experiments": {
+        "simulators": [
+          "Isaac Lab (NVIDIA Warp)"
+        ],
+        "real_world_platforms": [
+          "Flexiv Rizon 4 (7-DOF)"
+        ],
+        "hand_models": [
+          "BrainCo Revo 3 (21-DOF)"
+        ],
+        "baselines_comparison": [],
+        "key_quantitative_results": "| 场景/平台 | 本文方法 | 最强基线 | 关键提升 |\n| :--- | :--- | :--- | :--- |\n| 仿真已见物体（40类）接住率 | 79.10±1.48% | 56.05±0.67%（Pixel2Catch-style） | +23.05% |\n| 仿真已见物体（40类）接投率 | 67.07±1.52% | 44.34±0.84%（Pixel2Catch-style） | +22.73% |\n| 仿真未见物体（10类）接住率 | 79.55±0.57% | 57.26±0.54%（Pixel2Catch-style） | +22.29% |\n| 仿真未见物体（10类）接投率 | 66.42±0.83% | 44.05±0.70%（Pixel2Catch-style） | +22.37% |\n| 单卡 RTX 5090 仿真吞吐 | 92,929 步/秒（25,000 环境，20.9 GB） | 297 步/秒（128 环境全图渲染，27.7 GB） | 313× 加速 |\n| 真机零样本（12类，120次） | 接住 88/120（73.3%），接投 78/120（65.0%） | 无真机基线对比 | 刚体 62/90，沙包 26/30 |\n\n- **拦截预测与光追一致性**：抛掷后中位 67 ms 产出首次有效预测，随后 100 ms 内未见物体位置与时间误差由 12.82 cm / 49.31 ms 降至 7.04 cm / 6.25 ms；稀疏光追与全图渲染可见性一致率达 99.0%，检测框平均 IoU 为 0.956。\n- **系统辨识与实机泛化**：校准后留出轨迹掌心 RMSE 从 31.94 mm 降至 5.62 mm，视觉总延迟 36.5 ms、手部响应延迟 50.4 ms；仿真未见与已见物体接住率持平，真机沙包接住后投篮转化率达 100%（26/26）。",
+        "ablation_findings": [
+          "**拦截预测最关键**：移除后未见物体接住率跌 17.03% 至 62.52%，且尺寸高估 70% 时降幅由 0.85% 扩至 9.07%。",
+          "**接触前缓冲降速减弹**：移除后掌心随动速度由 0.20 降至 0.13 m/s，未见物体接住率降 6.15%，软木杆暴跌 20.8%。",
+          "**臂动作条件化稳投篮**：屏蔽臂动作使接住率降 9.17%、接投率跌 19.82%，接投转化率从 82.08% 降至 60.86%。"
+        ]
+      },
+      "limitations_and_takeaways": {
+        "limitations": [
+          "**抛掷来向覆盖单一**：训练抛掷均局限于机器人正前方有限区域，尚未验证多方位及侧向高速来物的拦截泛化能力。",
+          "**刚体稳抓仍有滑脱**：真机刚性物体接住率（62/90）与投篮率（52/90）仍明显低于沙包（26/30），高速撞击易致指间脱手。",
+          "**时变尺寸畸变敏感**：尽管恒定尺度偏差可在相对尺寸比中抵消，但物体飞行翻滚引发的时变掩码畸变仍会扰动深度先验。",
+          "**依赖离线硬件辨识**：零样本迁移依赖臂手动力学、掌面跌落倾角与相机延迟标定，切换灵巧手或物体材质需重测参数。"
+        ],
+        "dexterous_hand_takeaways": [
+          "**动作前馈同步合指**：将当前机械臂指令直接喂给灵巧手策略，绕过关节传感延迟，是高速臂手协同对齐合指与释放的利器。",
+          "**先随动卸力再闭合**：针对刚性物体高速接取，接触前引导掌心同向随动缓冲比单纯提升闭指速度更能有效抑制碰撞反弹。",
+          "**轻量遮挡视觉仿真**：用稀疏光线追踪替代完整图像渲染，兼顾臂指遮挡建模与 25,000 环境单卡并行，极适合视觉灵巧手 RL。",
+          "**接触物理与延迟对齐**：Sim2Real 除辨识电机动力学外，对掌面恢复系数、静摩擦与视觉管线延迟的实测标定同样决定成败。"
+        ],
+        "abstract_en": "At close range, a robot has little time to intercept a thrown object. Even if the palm arrives in time, a rigid object can rebound before the fingers close. Using the first few frames from one fixed RGB camera, MonoCatch predicts where and when to intercept the object. Its intercept prediction module combines a learned depth prior with a gravity-based trajectory fit. We train the arm and hand with multi-agent reinforcement learning. The palm moves with the object to cushion impact. The hand uses the current arm action to time finger closure. A toss into a basket tests whether the grasp holds through the swing. Sparse ray tracing models occlusion in 25,000 parallel environments on one GPU. Trained on 40 objects, MonoCatch achieves a mean catch rate of 79.55% on ten unseen objects. The catch rate falls to 62.52% without intercept prediction, 73.40% without the pre-contact cushioning reward, and 70.38\\% without arm-action conditioning. We calibrate joint dynamics, object-palm contact, and visual delay through real-to-sim system identification. Without further training, the real robot catches 88 of 120 throws across 12 objects and completes the catch and toss in 78 trials."
+      }
+    },
+    {
+      "paper_uid": "2026-12-18-2612.25982",
+      "index_in_day": 2,
+      "arxiv_id": "2612.25982",
+      "section": "dexterous_hands",
+      "sub_category": "触觉双臂灵巧操作平台与Benchmark",
+      "tags": [
+        "双臂灵巧操作",
+        "触觉表征",
+        "IL/RL融合",
+        "遥操作平台",
+        "Sharpa Hand",
+        "AI辅助开发"
+      ],
+      "is_backfill": false,
+      "key_figures": [
+        {
+          "figure_id": "Figure 2",
+          "role": "pipeline",
+          "url": "https://arxiv.org/html/2612.25982v1/dextraverse_pipeline_three_layers.png",
+          "caption": "Figure 2: Overview of DextraVerse’s three-stage workflow: control interface, robot execution, and policy learning. Shared interfaces connect teleoperation and policy control with real and simulated robots, supporting multimodal data collection, imitation learning, and reinforcem…"
+        },
+        {
+          "figure_id": "Figure 1",
+          "role": "teaser",
+          "url": "https://arxiv.org/html/2612.25982v1/firstpage_v2.png",
+          "caption": "Figure 1: Overview of DextraVerse. DextraVerse unifies (a) control interfaces, (b) multimodal manipulation in simulation and the real world, and (c) teleoperation, IL, and RL through shared interfaces, with support for AI-agent co-development."
+        }
+      ],
+      "tldr_and_rating": {
+        "tldr": "面向 58-DoF 高触觉双臂灵巧手的统一研究平台，打通遥操作、IL/RL 训练与真机部署，并系统评测触觉表征与组件组合。",
+        "stars": 4,
+        "rating_reason": "通过共享控制与数据接口统一 58-DoF 触觉双臂仿实栈，完成跨 IL/RL 触觉基准、RL 辅助真机采数与 AI 检索图谱的系统验证。"
+      },
+      "metadata": {
+        "title_en": "DextraVerse: A Unified Platform for Tactile-Rich Bimanual Dexterous Manipulation",
+        "title_zh": "DextraVerse：面向高触觉双臂灵巧操作的统一研究平台",
+        "authors": [
+          "Xiangyu Chen",
+          "Chuhao Zhou",
+          "Jiaxiao Shi",
+          "Yuxuan Hu",
+          "Yue Yang",
+          "Jianfei Yang"
+        ],
+        "affiliations": [
+          "MARS Lab, Nanyang Technological University"
+        ],
+        "published_date": "2026-12-16",
+        "source_type": "arxiv_html",
+        "links": {
+          "arxiv_abs": "https://arxiv.org/abs/2612.25982",
+          "arxiv_html": "https://arxiv.org/html/2612.25982",
+          "arxiv_pdf": "https://arxiv.org/pdf/2612.25982",
+          "project": null,
+          "code": null,
+          "weights": null
+        },
+        "open_source": {
+          "has_code": false,
+          "has_weights": false,
+          "has_project": false,
+          "status_note": "已公开项目主页与 HuggingFace 数据集（ntumars/DextraVerse），承诺开源代码但暂未发布 GitHub 仓库"
+        }
+      },
+      "motivation": {
+        "pain_points": [
+          "**硬件与算法栈割裂**：现有灵巧手遥操作、仿真、触觉与 IL/RL 各自独立，难以横向对比或跨范式复用组件。",
+          "**触觉表征缺乏共识**：力幅值、力方向与空间形变图在 IL 与 RL 中的收益及稳定性尚未在统一协议下系统验证。",
+          "**灵巧采数门槛高昂**：传统手套加追踪器方案成本高达 1.1 万美元，且高自由度双臂精细手指遥操作学习成本高。"
+        ],
+        "core_insight": "以共享观测-动作与数据接口为核心，将腕部与手部控制解耦并贯通 Isaac Lab 仿真与 58-DoF 触觉双臂真机。借此既能跨 IL/RL 控制变量剖析触觉表征规律，又能自由组合仿真 RL 手部技能、低成本遥操作与触觉奖励构建新工作流。"
+      },
+      "methodology": {
+        "overview": "- **三层统一平台架构**：分为控制接口、仿真/真机执行与策略学习三层，以共享数据结构打通遥操作、IL、RL 与部署闭环。\n- **腕手解耦双臂硬件**：基于 58-DoF Dexmate Vega 与双 22-DoF Sharpa 触觉灵巧手，独立组合 Vive Tracker/SpaceMouse 腕控与 VR/手套/RL 手控。\n- **统一 IL/RL 策略层**：集成 DP、FM、ACT、MeanFlow、A2A 等 IL 算法，以及模块化奖励与共享灵巧技能库的 PPO/Asymmetric PPO。\n- **AI 友好开发设计**：提供仓库检索图谱（RRM）、严格接口规范与自动化校验，辅助编码智能体跨模块定位与扩展。",
+        "io_spec": "- **输入**：多视角 RGB 图像、双臂与灵巧手本体感觉、末端位姿，以及可配置的指尖触觉（力幅值、力方向与 24×24 形变图）。\n- **输出**：经统一控制规范对齐的双臂与双灵巧手关节目标指令，供仿真或真机直接执行。\n- **动作空间/频率**：面向双 7-DoF 机械臂与双 22-DoF 灵巧手的 58-DoF 关节目标空间；腕部 6-DoF 目标经 IK 解算，正文未披露具体控制频率。",
+        "training_mechanism": "- **模仿学习训练**：在统一接口采集的遥操作演示上训练观测条件策略（如 FM 训练 1,000 轮），形变图经 ResNet 编码后与其他模态拼接输入。\n- **强化学习训练**：在 Isaac Lab 中采用 PPO（8,192 并行环境，3 亿步）或 Asymmetric PPO（4,096–6,144 环境，3 亿至 50 亿步）学习可复用技能。\n- **RL 辅助 IL 工作流**：将仿真训练好的 RL 手部抓取/释放技能接入真机遥操作，结合 SpaceMouse 腕控与语音触发高效采数，再训练下游 DP 策略。",
+        "data_and_metrics": "- **任务与演示规模**：仿真 IL 包含锤子拾放、双臂交接与方块堆叠（各 30 条演示）；真机方块入篮采集 264 条演示并保留 261 条（98.9%）。\n- **RL 评测协议**：涵盖方块抓取、手内旋转、双臂抬杆与多阶段工具使用，在 256 个环境、600 步滚动中评估成功率、保持/抬举比例与目标达成数。\n- **稳定性与效率指标**：以末 2 亿步平均回报与峰值比值衡量长时训练稳定度（低于 0.35 判定坍塌），并用调用次数、Token 消耗与耗时评估 RRM。"
+      },
+      "formulas_and_algorithm": {
+        "key_formulas": [
+          {
+            "name": "指尖多模态触觉表征张量",
+            "latex": "\\mathbf{m}^{(i)} \\in \\mathbb{R}^{T \\times 1}, \\quad \\mathbf{d}^{(i)} \\in \\mathbb{R}^{T \\times 3}, \\quad \\mathbf{M}^{(i)} \\in \\mathbb{R}^{T \\times 24 \\times 24}",
+            "explanation": "定义第 i 根指尖在时间步长 T 内的三类触觉观测：接触力幅值、三维力方向与 24×24 空间形变图。在 Isaac Lab 中形变图由接触几何代理计算，供 IL 与 RL 策略按 T0–T5 组合灵活调用。"
+          }
+        ],
+        "reward_or_loss_design": "- **模块化三元组奖励**：每个 RL 奖励项由语义标识、奖励角色（引导型、终止型或惩罚型）及可复用数学核构成，便于系统消融与组合。\n- **五指包络接触奖励**：基于仿真触觉接触信号鼓励拇指与其余四指同时接触物体，显著提升多指协同参与度与包络抓握姿态。\n- **IL 生成式策略目标**：统一支持 DP、FM、ACT、MeanFlow 与 A2A 等模仿学习范式，正文未额外提出新的专用损失函数。",
+        "pseudocode": ""
+      },
+      "experiments": {
+        "simulators": [
+          "Isaac Lab"
+        ],
+        "real_world_platforms": [
+          "Dexmate Vega（双 7-DoF 机械臂）"
+        ],
+        "hand_models": [
+          "Sharpa 22-DoF 触觉灵巧手（双臂共 58-DoF）"
+        ],
+        "baselines_comparison": [],
+        "key_quantitative_results": "| 场景/平台 | 本文方法 | 最强基线 | 关键提升 |\n| --- | --- | --- | --- |\n| 仿真 IL 触觉消融（3 任务均排） | T2 力幅值+方向（均值排名 2.67） | T0 无触觉（均值排名 4.00） | 三项任务均超越无触觉基线，交接达 18.9% |\n| 仿真单阶段 RL（3 任务均排） | T2 力幅值+方向（均值排名 1.67） | T0 无触觉（均值排名 4.67） | 抓取 92.9%、旋转 93.6%，显存仅增 ≤1% |\n| 仿真工具使用 RL（50 亿步） | T5 峰值 / T3 终态（目标 2.50 / 0.94） | T0 无触觉（目标 0.50 / 0.61） | 峰值翻 5 倍；T3 稳定保留 89–91% 回报 |\n| 五指接触奖励（方块抓取） | +Full-cage（四指接触 94.4%，成功 84.4%） | Baseline（四指接触 36.8%，成功 79.7%） | 四指参与 +57.6%，成功率 +4.7% |\n| 仿真 IL 算法对比（3 任务均值） | DP（均值 29.3%，拾放 67.8%） | ACT（21.5%）/ FM（18.2%） | 算法排名具任务依赖，ACT 堆叠最高 4.4% |\n| 真机 RL 辅助遥操作与部署 | SpaceMouse+RL 技能（75 条/小时，200 美元） | 手套+追踪器方案（约 1.1 万美元） | 成本骤降，下游 DP 真机成功率 25%（5/20） |\n| AI 编码检索效率（7 模型 336 轮） | 启用 RRM（成功率 161/168） | 无 RRM（成功率 146/168） | 调用 -51.3%，Token -25.2%，耗时 -35.4% |\n\n- **跨范式触觉规律**：紧凑的力幅值加方向（T2）在 IL 与单阶段 RL 中均稳定优于无触觉基线，且几乎不增加显存开销。\n- **形变图收益与代价**：高维空间形变图在工具使用峰值与拾放/堆叠中潜力突出，但显存增幅达 13–33% 且长时训练易现性能回落。",
+        "ablation_findings": [
+          "**紧凑力信号最稳健**：T2（力幅值+方向）在全部 3 项 IL 与 3 项单阶段 RL 任务上均超越 T0，显存变化不超过 1%。",
+          "**形变图存在稳定隐患**：T5 在工具使用峰值目标达 2.50，但 3 个种子中有 2 个于 36–40 亿步坍塌，终态跌至 0.48。",
+          "**触觉奖励重塑抓握**：加入五指接触奖励使小指弯曲偏差从 +0.525 降至 -0.018，接触起始离散度由 13.0 步缩至 10.5 步。"
+        ]
+      },
+      "limitations_and_takeaways": {
+        "limitations": [
+          "**真机策略可靠度有限**：RL 辅助采数后训练的真机 DP 策略仅获 25%（5/20）成功率，距离高可靠物理部署仍有较大差距。",
+          "**高维触觉融合不充分**：当前形变图仅用 ResNet 编码后直接拼接，导致部分任务表现低于基线且长时 RL 易发生策略坍塌。",
+          "**部分实证样本偏窄**：真机采数效率仅测单名操作员而缺对照基准，五指触觉奖励仅在单种子（seed 42）仿真中完成验证。",
+          "**触觉仿真存在近似**：仿真形变图仅基于接触几何代理生成，与物理视触觉传感器的真实形变响应之间仍存在 Sim2Real 鸿沟。"
+        ],
+        "dexterous_hand_takeaways": [
+          "**优先接入低维接触力**：工程落地中应先集成指尖力幅值与方向（T2），可在几乎零显存增量下稳定增益 IL 与 RL 策略。",
+          "**腕手解耦降采数门槛**：用仿真 RL 技能托管 22-DoF 手指抓取、人工仅用 SpaceMouse 控腕，可将遥操硬件成本压至 200 美元。",
+          "**用触觉奖励纠偏姿态**：将多指同步接触纳入 RL 奖励，能有效解决策略偷懒漏指问题，诱导更自然的多指包络抓握。",
+          "**以检索图谱加速协同**：为大型机器人代码库维护结构化 RRM 与接口契约，不仅省 51% 检索调用，还能杜绝智能体越界访问。"
+        ],
+        "abstract_en": "Diverse hardware, sensing modalities, and learning algorithms offer complementary capabilities for dexterous manipulation, but fragmented implementations hinder their systematic investigation and integration. We present DextraVerse, a unified and versatile research platform that addresses this fragmentation through shared control and data interfaces connecting teleoperation, multimodal sensing, imitation learning (IL), reinforcement learning (RL), and execution in simulation and on real robots. These interfaces support two complementary capabilities: identifying common patterns across learning paradigms and combining platform components into new manipulation workflows. Tactile representation benchmarks across IL and RL reveal that compact force-based inputs can improve task performance, while deformation maps offer substantial benefits in selected evaluations but remain challenging to exploit consistently. To demonstrate component integration, we use simulation-trained RL hand skills to assist real-world demonstration collection for downstream IL, enabling a single operator to collect approximately 75 demonstrations per hour. Tactile-informed rewards provide another example of component integration, using contact information to guide finger participation and grasp configuration. To support further extension of these workflows, DextraVerse provides Repository Retrieval Maps for AI-assisted development. A seven-agent study reports average reductions of 51.3% in repository-inspection calls and 25.2% in token usage with these maps across the full sample. Together, these studies demonstrate DextraVerse's utility as a reusable experimental foundation for investigating sensing and learning choices and integrating complementary components for multifingered dexterous manipulation."
+      }
+    },
+    {
+      "paper_uid": "2026-12-18-2612.25986",
+      "index_in_day": 3,
+      "arxiv_id": "2612.25986",
+      "section": "dexterous_hands",
+      "sub_category": "灵巧手VLA与模仿学习",
+      "tags": [
+        "VLA",
+        "灵巧手",
+        "双臂操作",
+        "Flow Matching",
+        "动作表征学习",
+        "DINOv2"
+      ],
+      "is_backfill": false,
+      "key_figures": [
+        {
+          "figure_id": "Figure 2",
+          "role": "pipeline",
+          "url": "https://arxiv.org/html/2612.25986v1/figure2.png",
+          "caption": "Figure 2 : Overview of structured bimanual action modeling and Paired Action Refinement (PAR). Each hand’s 22-dimensional actions are zero-padded to 32 dimensions and arranged as interleaved tokens with hand-identity embeddings. A shared action expert jointly processes both hand…"
+        },
+        {
+          "figure_id": "Figure 1",
+          "role": "teaser",
+          "url": "https://arxiv.org/html/2612.25986v1/figure1.png",
+          "caption": "Figure 1 : Overview of EffectVLA. The VLA policy generates action chunks through a flow-based action expert. During training, intermediate action-expert representations are mapped to spatial visual-effect predictions, supervised by the differences between current and post-action…"
+        }
+      ],
+      "tldr_and_rating": {
+        "tldr": "训练期用 DINOv2 特征差分监督动作专家中间层，结合双臂残差精炼 PAR，零额外开销提升 VLA 泛化与灵巧手控制。",
+        "stars": 4,
+        "rating_reason": "提出零推理开销的动作效果差分监督与双臂 PAR 精炼机制，在 LIBERO、LIBERO-Plus 及 DexJoCo 仿真基准上全面超越强基线。"
+      },
+      "metadata": {
+        "title_en": "EffectVLA: Grounding Action Representations through Effect Prediction",
+        "title_zh": "EffectVLA：通过动作效果预测锚定动作表征",
+        "authors": [
+          "Menglin Zou",
+          "Zhirui Sun",
+          "Qin Wan",
+          "Xuetao Xing",
+          "Huaxia Xia"
+        ],
+        "affiliations": [
+          "Linkerbot",
+          "清华大学"
+        ],
+        "published_date": "2026-12-16",
+        "source_type": "arxiv_html",
+        "links": {
+          "arxiv_abs": "https://arxiv.org/abs/2612.25986",
+          "arxiv_html": "https://arxiv.org/html/2612.25986",
+          "arxiv_pdf": "https://arxiv.org/pdf/2612.25986",
+          "project": null,
+          "code": null,
+          "weights": null
+        },
+        "open_source": {
+          "has_code": false,
+          "has_weights": false,
+          "has_project": false,
+          "status_note": "未披露开源代码"
+        }
+      },
+      "motivation": {
+        "pain_points": [
+          "**动作表征缺乏因果锚定**：传统模仿学习仅拟合示范轨迹，未显式约束动作专家编码动作引起的环境变化。",
+          "**未来预测开销与噪声大**：从视觉语言特征直接预测未来观测易混入静态背景，且往往增加推理负担。",
+          "**高维双臂协同建模困难**：将高自由度双臂灵巧手动作拼接为单向量易割裂跨手依赖，且破坏预训练接口。"
+        ],
+        "core_insight": "核心在于将效果预测直接施加于动作专家中间层隐状态，以冻结 DINOv2 特征差分与正负动作排序损失在训练期锚定因果后果，保持推理零开销。面向双臂灵巧操作，采用左右手交错词元与成对动作残差精炼 PAR，在复用预训练动作接口的同时显式耦合双手动作。"
+      },
+      "methodology": {
+        "overview": "- **流匹配 VLA 骨干**：基于 $\\pi_{0.5}$ 构建，结合 PaliGemma 多模态骨干与独立 Gemma 动作专家，经条件 Flow Matching 生成连续动作块。\n- **潜空间视觉效果预测**：训练期增设空间查询解码器，从动作专家中间层预测动作前后冻结 DINOv2 的 $8\\times 8\\times 768$ 特征差分，推理期完全移除。\n- **动作判别排序监督**：引入同上下文下的错配示范动作作为负样本，通过边界排序损失迫使效果预测对具体动作敏感，避免退化为纯场景相关性。\n- **双臂交错建模与 PAR**：将双臂每手 22 维动作零填充至 32 维并交错排列，加入手部身份嵌入，再由 PAR 联合双手隐状态与初预测流速度输出残差修正。",
+        "io_spec": "- **输入**：当前多视角 RGB 图像 $I_t$（DINOv2 目标侧分辨率 $224\\times 224$）、自然语言指令 $\\ell$ 及可选本体状态 $\\mathbf{s}_t$。\n- **输出**：连续动作块 $\\mathbf{A}_t \\in \\mathbb{R}^{H\\times d_a}$；训练期额外输出 $8\\times 8\\times 768$ 空间特征差分预测 $\\widehat{\\Delta\\mathbf{Z}}_t$，推理期不执行。\n- **动作空间/频率**：LIBERO 系列为 32 维、步长 $H=10$；DexJoCo 单臂 22 维、双臂 44 维绝对目标位置（60 交错词元，$H=30$）；未披露控制频率。",
+        "training_mechanism": "- **端到端初始化微调**：从预训练 $\\pi_{0.5}$ 权重初始化并端到端微调，联合优化流匹配主损失、效果预测损失（权重 0.3）与动作排序损失。\n- **低噪声梯度隔离通路**：效果分支采样低噪声时间步 $\\tau_e \\sim \\mathcal{U}(0, 0.25)$ 并对前缀 KV 缓存阻断梯度，仅更新动作专家中间层与效果头，不干扰 VLM 骨干。\n- **双臂残差渐进学习**：PAR 网络末层线性权重采用零初始化以保持初始流速度不变，仅由流匹配损失反向传播更新，并在推理采样全过程保持激活。",
+        "data_and_metrics": "- **多维仿真基准**：覆盖 LIBERO（40 任务共 2,000 回合）、LIBERO-Plus（7 类偏移共 10,030 实例，含 SFT 与零样本）及 DexJoCo（11 项单双臂灵巧手任务）。\n- **鲁棒性评估协议**：DexJoCo 在对象/桌面高度随机化（rand-obj）及全视觉随机化（rand-full）下各测 3 种子 × 50 回合，统一以平均成功率（%）为指标。"
+      },
+      "formulas_and_algorithm": {
+        "key_formulas": [
+          {
+            "name": "潜空间视觉效果差分与预测",
+            "latex": "\\Delta\\mathbf{Z}_t = \\mathbf{Z}_{t+H} - \\mathbf{Z}_t, \\quad \\widehat{\\Delta\\mathbf{Z}}_t = g_\\phi(\\mathbf{h}_t^{(k)})",
+            "explanation": "利用冻结 DINOv2 提取动作执行前后的空间特征差分作为监督目标以滤除静态背景，迫使动作专家第 k 层隐状态直接编码动作引起的局部视觉变化。"
+          },
+          {
+            "name": "效果预测与动作判别排序损失",
+            "latex": "\\mathcal{L}_{\\mathrm{effect},t} = \\frac{\\alpha}{N}\\left\\|\\widehat{\\Delta\\mathbf{Z}}_t - \\Delta\\mathbf{Z}_t\\right\\|_F^2 + \\beta\\left(1 - \\operatorname{CosSim}(\\widehat{\\Delta\\mathbf{Z}}_t, \\Delta\\mathbf{Z}_t)\\right), \\quad \\mathcal{L}_{\\mathrm{rank}} = \\mathbb{E}\\left[\\max(0, \\gamma + d_t^+ - d_t^-)\\right]",
+            "explanation": "效果损失联合约束特征差分的幅值与方向一致性；排序损失要求匹配动作的预测误差至少比错配负动作小边界值，强化表征对具体动作的敏感度。"
+          },
+          {
+            "name": "成对动作残差精炼（PAR）与联合总损失",
+            "latex": "\\mathbf{v}_t^s = \\mathbf{m}\\odot\\left(\\widetilde{\\mathbf{v}}_t^s + \\Delta\\mathbf{v}_t^s\\right),\\; s\\in\\{R,L\\}, \\quad \\mathcal{L} = \\mathcal{L}_{\\mathrm{FM}} + \\lambda_e\\mathcal{L}_{\\mathrm{effect}} + \\lambda_r\\mathcal{L}_{\\mathrm{rank}}",
+            "explanation": "PAR 在各物理时间步融合左右手隐状态与初步流速度生成残差修正，并经有效维度掩码还原；总损失联合优化流匹配动作生成与两项辅助效果目标。"
+          }
+        ],
+        "reward_or_loss_design": "- **流匹配主损失 $\\mathcal{L}_{\\mathrm{FM}}$**：监督动作专家与双臂 PAR 模块预测从高斯噪声到示范动作块的条件速度场，承担核心连续动作生成任务。\n- **视觉效果损失 $\\mathcal{L}_{\\mathrm{effect}}$**：结合空间词元均方欧氏距离与余弦距离（总权重 $\\lambda_e=0.3$），锚定动作专家中间表征对环境变化的感知。\n- **动作判别排序损失 $\\mathcal{L}_{\\mathrm{rank}}$**：在相同场景上下文下对比真实动作与错配示范动作的效果预测误差，防止效果头仅依赖视觉与语言捷径。",
+        "pseudocode": ""
+      },
+      "experiments": {
+        "simulators": [
+          "MuJoCo (DexJoCo)",
+          "LIBERO / LIBERO-Plus"
+        ],
+        "real_world_platforms": [
+          "无（纯仿真验证）"
+        ],
+        "hand_models": [
+          "Allegro Hand（搭配 Franka Panda 单/双臂）"
+        ],
+        "baselines_comparison": [],
+        "key_quantitative_results": "| 场景/平台 | 本文方法 | 最强基线 | 关键提升 |\n| :--- | :--- | :--- | :--- |\n| LIBERO（4 套件均值） | 97.8% | VLA-JEPA 97.2% / $\\pi_{0.5}$ 96.9% | +0.6% / +0.9% |\n| LIBERO-Plus（SFT 7 类均值） | 88.2% | $\\pi_{0.5}$ 82.1% | +6.1%（视角 +22.3%，初始状态 +29.1%） |\n| LIBERO-Plus（零样本 7 类均值） | 86.6% | $\\pi_{0.5}$ 84.2% / Cosmos-Policy 83.0% | +2.4% / +3.6% |\n| DexJoCo 单臂（rand-obj / rand-full） | 75.6% / 52.5% | $\\pi_{0.5}$ 69.7% / 47.3% | +5.9% / +5.2% |\n| DexJoCo 双臂（rand-obj / rand-full） | 42.8% / 34.3% | $\\pi_{0.5}$ 35.3% / 31.9% | +7.5% / +2.4% |\n\n- **分布偏移泛化显著**：LIBERO-Plus 零样本与微调均全面领先，其中视角与机器人初始状态偏移下增益突出，验证了动作效果锚定对环境鲁棒性的提升。\n- **灵巧手控制全面占优**：在 DexJoCo 单双臂 11 项任务中均取得最高平均成功率，显著领先 Diffusion Policy、ACT 与 GR00T N1.5。",
+        "ablation_findings": [
+          "**中间层监督最优**：动作专家中间层在 LIBERO 达 97.8%、LIBERO-Plus 达 86.6%，均优于首层、末层 L18 与 VLM 末层。",
+          "**PAR 增强双臂抗扰**：较 44 维扁平动作，交错词元加 PAR 使 DexJoCo 双臂 rand-full 由 29.9% 升至 34.3%。",
+          "**效果监督零开销增益**：较同源 $\\pi_{0.5}$，训练期效果监督在 LIBERO-Plus 微调与零样本分别提点 6.1% 与 2.4%。"
+        ]
+      },
+      "limitations_and_takeaways": {
+        "limitations": [
+          "**缺乏真机灵巧手验证**：全部实验仅在 LIBERO 与 DexJoCo 仿真完成，尚未在物理机器人或真实多指灵巧手上验证迁移效果。",
+          "**视觉差分易受噪声干扰**：DINOv2 特征差分易混入相机抖动、遮挡或无关场景变化，且难以表征灵巧操作中的细粒度接触力信息。",
+          "**双臂缺少显式物理约束**：PAR 仅在隐空间学习残差修正，缺乏碰撞与接触约束，高难度双臂装配任务成功率仍仅 2.0%–7.3%。",
+          "**局部消融与超参不完整**：未单独消融排序损失与效果损失、交错词元与 PAR 的各自贡献，且未披露具体中间层号及部分损失权重。"
+        ],
+        "dexterous_hand_takeaways": [
+          "**零推理开销的动作锚定**：用冻结视觉特征差分在训练期监督动作专家中间层，可在不拖慢灵巧手高频推理的前提下显著提升泛化。",
+          "**预训练接口无损扩展双臂**：将双臂每手高维动作填充至预训练维度并交错排列，是快速复用单臂 VLA 预训练权重的实用工程范式。",
+          "**零初始化残差精炼跨手协同**：在流匹配速度场末端拼接双手特征做零初始化残差修正，能低风险注入双臂协同并保持微调初期稳定。"
+        ],
+        "abstract_en": "Recent vision-language-action (VLA) models leverage future prediction to enhance robotic manipulation. However, many existing approaches predict future observations from vision-language representations, leaving the relationship between actions and the resulting environmental changes largely implicit. We introduce EffectVLA, a framework that grounds action representations through action-conditioned effect prediction. Rather than directly predicting future observations, EffectVLA predicts action-induced changes in latent visual space from the internal representations of the action expert, explicitly connecting action generation with its observable consequences. This auxiliary objective requires no additional computation during inference. We further extend EffectVLA to high-dimensional dexterous manipulation through structured bimanual action representations and paired action refinement. Experiments on LIBERO, LIBERO-Plus, and DexJoCo demonstrate competitive performance, with improvements across multiple generalization and dexterous manipulation settings."
+      }
+    },
+    {
+      "paper_uid": "2026-12-18-2612.26550",
+      "index_in_day": 4,
+      "arxiv_id": "2612.26550",
+      "section": "dexterous_hands",
+      "sub_category": "手内操作与灵巧抓取接触建模",
+      "tags": [
+        "过渡极限面",
+        "初始滑移",
+        "接触建模",
+        "视触觉感知",
+        "摩擦极限预测",
+        "Tac3D"
+      ],
+      "is_backfill": false,
+      "key_figures": [
+        {
+          "figure_id": "Figure 2",
+          "role": "pipeline",
+          "url": "data/figures/2026-12-18/2612.26550_fig2.webp",
+          "caption": "Fig. 2. (a) Limit curve in the limit surface theory. LS curve represents the friction limit boundary in the tangential force–torque space. (b) Schematic of the incipient slip process. With the increase of tangential load, the slip region gradually expands from the outside to the…"
+        },
+        {
+          "figure_id": "Figure 1",
+          "role": "teaser",
+          "url": "data/figures/2026-12-18/2612.26550_fig1.webp",
+          "caption": "Fig. 1. TLS and classical LS in a common coordinate system. The red curve bounds the admissible wrenches in the LS plane and is the β = 0 section of the TLS. The partial-slip state 𝑃𝑃 lies on the TLS and projects to 𝑃𝑃′ inside the LS."
+        }
+      ],
+      "tldr_and_rating": {
+        "tldr": "提出面向柔性指尖初始滑移的过渡极限面理论 TLS，以黏着半径比参数化力旋量包络，实现早期摩擦极限预测与滑移度估计。",
+        "stars": 4,
+        "rating_reason": "首次将经典 LS 推广为黏着度连续参数化的 TLS 族，构建了半解析求解与毫秒级 PTLS 在线拟合，并完成 Abaqus 仿真及 Franka+Tac3D 真机验证。"
+      },
+      "metadata": {
+        "title_en": "TLS: Transitional Limit Surface Theory for Modeling Frictional Contact during Incipient Slip",
+        "title_zh": "TLS：面向初始滑移阶段摩擦接触建模的过渡极限面理论",
+        "authors": [
+          "Mingxuan Li",
+          "Tiemin Li",
+          "Yao Jiang"
+        ],
+        "affiliations": [
+          "未披露"
+        ],
+        "published_date": "2026-12-16",
+        "source_type": "arxiv_pdf",
+        "links": {
+          "arxiv_abs": "https://arxiv.org/abs/2612.26550",
+          "arxiv_html": "https://arxiv.org/html/2612.26550",
+          "arxiv_pdf": "https://arxiv.org/pdf/2612.26550",
+          "project": null,
+          "code": null,
+          "weights": null
+        },
+        "open_source": {
+          "has_code": false,
+          "has_weights": false,
+          "has_project": false,
+          "status_note": "未披露开源代码、权重与项目主页"
+        }
+      },
+      "motivation": {
+        "pain_points": [
+          "**经典 LS 缺失内部滑移信息**：经典 LS 仅刻画宏观滑移边界，无法由内部力旋量推断局部黏着比例，且未知摩擦系数时难以提前评估余量。",
+          "**耦合载荷缺乏闭式解析解**：切向力与扭矩同时作用时黏着区偏心畸变，传统解析式失效，而有限元求解难以满足在线控制。",
+          "**实时性与高精度难以兼得**：基于径向基函数的理论拟合更新耗时达秒级，难以直接部署到高频触觉感知与早期防滑控制闭环中。"
+        ],
+        "core_insight": "在 Hertzian 弹性接触下，经纯切向与纯扭转解析缩放函数归一化后，不同初始滑移度 β 对应的力旋量包络保持与经典 LS 同构的函数形态。据此将经典 LS 推广为由黏着半径比 β 连续参数化的高维过渡极限面 TLS，并通过离线半解析采样与低维代数曲面拟合实现亚毫秒级双向在线推理。"
+      },
+      "methodology": {
+        "overview": "- **TLS 理论建模**：以黏着半径比 β 为新增维度扩展经典 LS，在力-力矩-滑移度空间构造连续包络族，当 β 趋零时自然收敛到经典 LS。\n- **半解析 APG-FFT 求解**：基于 Cerruti 弹性核将耦合接触转化为严格凸余势能优化，借助零填充 2D FFT 与加速投影梯度法高效生成理论样本。\n- **轻量化 PTLS 拟合**：在归一化状态空间离线拟合 3 参数椭球面与 15 参数齐次四次曲面，分别侧重高噪声稳健求逆与非椭球肩部高精度还原。\n- **双向在线物理推理**：已知摩擦时由实测力旋量反推当前黏着度 β；未知摩擦时结合触觉 β 在宏观滑移发生前提前预测极限摩擦力与扭矩。",
+        "io_spec": "- **输入**：Tac3D 视触觉传感器测得的法向力 F_n、切向力 F_t、法向扭矩 M_n 与接触半径 r_a；未知摩擦模式下额外输入触觉黏着半径比 β。\n- **输出**：已知摩擦模式下输出当前初始滑移度估计 β；未知摩擦模式下输出预测的宏观滑移极限切向力 F_{t,max}^0、极限扭矩 M_{n,max}^0 及摩擦系数 μ。\n- **动作空间/频率**：本文聚焦接触状态估计与极限预测，未接入闭环动作控制；Tac3D 采样频率为 30 Hz，椭球与四次 PTLS 在线单步推理耗时分别为 0.025 ms 与 0.073 ms。",
+        "training_mechanism": "- **离线采样与回归拟合**：在 100×100 无量纲位移-转角网格求解 10,000 组收敛状态，通过薄 QR 最小二乘与四次多项式回归离线标定 PTLS 固定系数。\n- **序贯在线自适应更新**：TTLS 通过重拟合 n=2 的 12 参数 RBF 适应新接触分布，PTLS 亦可基于历史抓取轨迹在线微调系数以降低分布偏移误差。\n- **非标准加载等效映射**：面对法向与切向载荷同步变化的实用扰动，通过匹配黏着区切向牵引力数值求解等效滑移度 β*，将其映射回标准加载参考域。",
+        "data_and_metrics": "- **仿真与真机验证规模**：涵盖 10,000 组半解析接触状态、16 组耦合载荷 Abaqus 有限元轨迹、31,082 帧标定滑移观测，以及 4 类日用品的 4,950 帧未知摩擦早期滑移观测。\n- **核心评估指标**：滑移度估计采用 RMSE、MAE 与归一化缩放曲线距离；未知摩擦极限预测采用相对误差中位数与 ±20% 误差带内命中率。"
+      },
+      "formulas_and_algorithm": {
+        "key_formulas": [
+          {
+            "name": "过渡极限面归一化包络方程",
+            "latex": "\\psi_\\beta\\left(\\frac{\\tilde{F}_t^\\beta}{g_1(\\beta)},\\ \\frac{\\tilde{M}_n^\\beta}{g_2(\\beta)}\\right) = 0,\\quad g_1(\\beta)=1-\\beta^3,\\quad g_2(\\beta)=(1-\\beta^2)\\left[1+\\left(\\frac{16}{3\\pi}-1\\right)\\beta^2\\right]",
+            "explanation": "以纯切向缩放函数 g_1(β) 与纯扭转缩放函数 g_2(β) 归一化力旋量后，任意初始滑移度 β 对应的参考包络均保持与经典 LS 同构的形态，且 β=0 时严格退化为经典 LS。"
+          },
+          {
+            "name": "耦合接触离散余势能凸优化",
+            "latex": "\\min_{\\mathbf{f}\\in\\mathcal{C}}\\ \\frac{1}{2}\\mathbf{f}^\\top\\boldsymbol{\\Theta}\\mathbf{f}-\\mathbf{u}_{\\mathrm{rigid}}^\\top\\mathbf{f},\\quad \\mathcal{C}=\\prod_{k=1}^{N}\\left\\{\\|\\mathbf{f}_k\\|\\le\\mu f_{z,k}\\right\\}",
+            "explanation": "该严格凸离散余势能最小化问题的 KKT 条件等价于黏着区零相对滑移与滑移区库仑摩擦反向约束，保证给定黏着区刚体位移时切向牵引力场存在唯一解。"
+          },
+          {
+            "name": "实用过渡极限面 PTLS 代数模型",
+            "latex": "\\chi_3^{\\mathrm{ell}}(\\tilde{\\mathbf{x}})=\\tilde{\\mathbf{x}}^\\top\\mathbf{A}_e\\tilde{\\mathbf{x}}=1,\\qquad \\chi_3^{\\mathrm{quar}}(\\tilde{\\mathbf{x}})=\\boldsymbol{\\phi}_q(\\tilde{\\mathbf{x}})^\\top\\mathbf{a}_q=1",
+            "explanation": "在归一化状态向量 (F̃_t^β, M̃_n^β, β) 空间分别构造 3 参数正定椭球面与 15 参数齐次四次曲面，替代复杂的径向基函数求解以实现亚毫秒级在线双向推理。"
+          }
+        ],
+        "reward_or_loss_design": "- **接触物理求解目标**：半解析 APG 求解器以严格凸离散余势能为优化目标，采用归一化 KKT 投影梯度残差与力旋量相对变化双容差作为收敛判据。\n- **PTLS 最小二乘损失**：椭球 PTLS 固定单位对角截距，最小化交叉项二次残差 1/2‖Φ_e a_e - y_e‖²；四次 PTLS 在 15 维齐次基上最小化点态曲面残差 |χ_3 - 1|。\n- **无强化学习奖励**：本文属于接触力学建模与解析-数值曲面拟合框架，不涉及策略学习或奖励函数设计。",
+        "pseudocode": ""
+      },
+      "experiments": {
+        "simulators": [
+          "Abaqus 有限元仿真"
+        ],
+        "real_world_platforms": [
+          "Franka Emika 机械臂",
+          "Tac3D 视触觉传感器",
+          "四轴静态标定台架与六维力/力矩传感器"
+        ],
+        "hand_models": [
+          "DexHand 二指平行夹爪"
+        ],
+        "baselines_comparison": [],
+        "key_quantitative_results": "| 场景/平台 | 本文方法 | 最强基线 | 关键提升 |\n| --- | --- | --- | --- |\n| 未知摩擦极限预测（真机 4 类日用品，4,950 帧） | 椭球 PTLS：相对误差中位数 10.3%，70.1% 落于 ±20% 内 | 经典 LS：相对误差中位数 28.6% | 相对误差中位数降低 18.3 个百分点（降幅 64.0%），68/80 序列收敛向参考真值 |\n| 标定摩擦 β 估计（真机多载荷/材质，31,082 帧） | 四次 PTLS：RMSE 0.0912 / MAE 0.0691 | 椭球 PTLS：RMSE 0.1127 | RMSE 降低 19.1%，平均绝对黏着半径偏差仅占接触半径 6.9% |\n| 耦合载荷仿真（Abaqus Case 7） | 四次 PTLS：力 0.194 N / 矩 0.485 N·mm / β 0.0155 | 椭球 PTLS（约 4 倍误差） | 四次曲面在非椭球肩部将预测误差较椭球近似降低 4 倍 |\n| 留一序贯在线更新（65 次抓取，14,912 帧） | 自适应 PTLS：β RMSE 0.0728–0.0797，更新 1.60–4.97 ms | 自适应 TTLS：曲线距离 0.0684，β RMSE 0.1581，更新 10.4 s | PTLS 避免早期过拟合并将更新提速超 2000 倍，单步推理 0.025–0.073 ms |\n\n- **静态台架标定验证**：在硅胶（μ≈0.72）与菱纹橡胶（μ≈0.31）表面，实测极限扭矩与极限切向力-半径乘积的经验斜率高度吻合 Hertzian 理论系数 3π/16≈0.589，盲测 PTLS 预测大多落在 ±20% 误差带内。\n- **对比基线数据说明**：提供正文在第七节 E 末尾仅提及另外两类对比基线名称（Cattaneo–Mindlin/Jäger 叠加与纯滑移检测），未包含对应定量表，上表严格仅汇总正文已给实测数值。",
+        "ablation_findings": [
+          "**PTLS 阶次权衡**：四次模型拟合精度更高且 β 估计 RMSE 低 19.1%，但椭球模型在高 β 噪声与未知摩擦反演时更稳健且求逆更快。",
+          "**几何与刚度边界**：球面、圆柱面及 5–10 MPa 较硬物体贴合良好；多连通环形面与 1 MPa 等模量软体会因违背 Hertz 假设偏差增大。",
+          "**压力分布敏感性**：均匀、Hertzian 与 k=4 超弹性分布均适配统一椭球形态，但交叉耦合项随压力分布改变，非赫兹接触需重辨识参数。"
+        ]
+      },
+      "limitations_and_takeaways": {
+        "limitations": [
+          "**强依赖类圆准静态假设**：推导基于单连通近圆轴对称接触与准静态假设，面对多连通异形接触、动态惯性及极软物体时存在明显误差。",
+          "**依赖高精度触觉滑移测量**：未知摩擦极限预测需实时分割黏着区以获取 β 与接触半径，当前强依赖 Tac3D 等视触觉传感器的标定质量。",
+          "**缺少多指灵巧手闭环验证**：真机仅在二指平行夹爪的准静态偏心提拉中验证估计精度，尚未在多指灵巧手防滑或手内操作闭环中验证。"
+        ],
+        "dexterous_hand_takeaways": [
+          "**防滑控制前置到初始滑移**：以 β 下界包络替代宏观 LS 边界定义抓取安全裕度，可在物体整体滑脱前提前调整握力与力旋量方向。",
+          "**按任务选型椭球与四次模型**：已知摩擦的滑移度监测宜用四次 PTLS，未知材质早期摩擦极限预测与高噪声工况宜选 3 参数椭球 PTLS。",
+          "**轻量化物理先验赋能策略**：亚毫秒级 PTLS 可作为解析接触层嵌入灵巧手力控或 RL 观测空间，提升视触觉策略跨材质与跨载荷泛化。"
+        ],
+        "abstract_en": "Robotic grasping and in-hand manipulation with compliant fingertips typically enter an incipient-slip regime before macro slip, where part of the contact sticks while the remainder slips. The classical limit surface (LS) bounds the admissible frictional wrenches before macro slip but does not specify the extent of partial slip at an interior wrench. This article proposes the transitional limit surface (TLS) for compliant contacts with near-circular contact regions and axisymmetric pressure distributions. TLS represents a continuous family of frictional wrench envelopes parameterized by the incipient slip degree. As the stick region vanishes, TLS converges to the classical LS. We derive a semi-analytical model for Hertzian elastic contact under coupled tangential-torsional loading, compute theoretical TLS samples with an accelerated projected-gradient solver, and fit practical ellipsoidal and quartic models for online use. Finite-element simulations and robot experiments evaluate the model. The predicted force limit of ellipsoidal TLS was within 20% of its calibrated reference at 70.1% of the 4,950 partial-slip observations. The median relative error was 10.3% for TLS and 28.6% for classical LS. Results show that TLS can estimate the macro-slip friction limit from partial-slip observations or estimate the incipient slip degree from the measured wrench."
+      }
+    },
+    {
+      "paper_uid": "2026-12-18-2612.26856",
+      "index_in_day": 5,
+      "arxiv_id": "2612.26856",
+      "section": "expanded_embodied",
+      "sub_category": "机器人在线RL与自进化操作",
+      "tags": [
+        "Online RL",
+        "VLA",
+        "Recursive Self-Improvement",
+        "Training-time RTC",
+        "Agent-in-the-Loop",
+        "Precise Manipulation"
+      ],
+      "is_backfill": false,
+      "key_figures": [
+        {
+          "figure_id": "Figure 2",
+          "role": "pipeline",
+          "url": "https://arxiv.org/html/2612.26856v1/01_flow_chart.png",
+          "caption": "Figure 2: The workflow of GigaBrain-R0. Interaction produces successful and unsuccessful experience for online policy improvement. Progress features support learning within an attempt, while outcome assessment and reset decisions organize subsequent attempts. Robot execution and…"
+        },
+        {
+          "figure_id": "Figure 1",
+          "role": "teaser",
+          "url": "https://arxiv.org/html/2612.26856v1/02_framework.png",
+          "caption": "Figure 1: Architecture of GigaBrain-R0. The VLA and progress branch are prepared offline and frozen during online adaptation. Progress features support a lightweight actor and twin critics, while progress estimates monitor task advancement. A separate frozen gate classifier sele…"
+        }
+      ],
+      "tldr_and_rating": {
+        "tldr": "GigaBrain-R0结合冻结VLA残差在线RL、进度特征复用、训练期RTC与大模型监督，实现跨三款真机的精密操作自进化。",
+        "stars": 4,
+        "rating_reason": "融合进度特征复用、门控残差在线RL、训练期RTC与AIL自主闭环，在三款真机五项精密装配任务中验证了高样本效率与98%均值成功率。"
+      },
+      "metadata": {
+        "title_en": "GigaBrain-R0: Recursive Self-Improvement-Empowered Online RL for Precise Robotic Manipulation",
+        "title_zh": "GigaBrain-R0：面向精密机器人操作的递归自进化在线强化学习框架",
+        "authors": [
+          "GigaBrain Team",
+          "Angen Ye",
+          "Guan Huang",
+          "Hengyu Zhong",
+          "Kai Liu",
+          "Lv Feng",
+          "Pengfei Yi",
+          "Weijie Ke",
+          "Xiaofeng Wang",
+          "Xinze Chen",
+          "Yang Wang",
+          "Yifei Nie",
+          "Yun Ye",
+          "Zheng Zhu"
+        ],
+        "affiliations": [
+          "GigaBrain Team"
+        ],
+        "published_date": "2026-12-16",
+        "source_type": "arxiv_html",
+        "links": {
+          "arxiv_abs": "https://arxiv.org/abs/2612.26856",
+          "arxiv_html": "https://arxiv.org/html/2612.26856",
+          "arxiv_pdf": "https://arxiv.org/pdf/2612.26856",
+          "project": "https://gigaai.cc/blog/gigabrain-r0",
+          "code": "https://github.com/open-gigaai/giga-brain-r0",
+          "weights": null
+        },
+        "open_source": {
+          "has_code": true,
+          "has_weights": false,
+          "has_project": true,
+          "status_note": "已提供 GitHub 仓库与项目主页，训练代码声明待开源，未披露权重开源计划。"
+        }
+      },
+      "motivation": {
+        "pain_points": [
+          "**部署试错难以自主闭环**：物理真机反复练习依赖人工判定成败、重置场景与处理异常，制约持续自进化。",
+          "**真机交互样本反馈稀疏**：精密插装成败信号滞后，缺乏接近、对准、接触等中间阶段特征支撑高效学习。",
+          "**异步推理与残差执行脱节**：VLA推理延迟导致动作块停顿，在线残差修正难以与已提交执行指令保持连贯。"
+        ],
+        "core_insight": "离线联合训练前缀条件动作预测与256桶任务进度估计，在线冻结VLA与进度分支并复用其池化特征训练轻量门控残差Actor-Critic，同时借助训练期RTC把残差修正后的已提交指令作为后续动作块前缀。在此基础上，以人工或固定GPT-6 Astra在试验层级统筹结果评估、场景重置与异常恢复，从而在动作块与回合双尺度贯通真机在线RL的递归自进化闭环。"
+      },
+      "methodology": {
+        "overview": "- **离线先验与进度联合学习**：在成功示教上微调GigaBrain-0.7并联合训练256桶任务进度头，随后冻结两者并基于池化特征训练独立的二值激活门控分类器。\n- **冻结骨干的门控残差在线RL**：在线冻结VLA、进度分支与门控，复用进度注意力池化特征训练轻量残差Actor与双Critic，仅在关键阶段对基础动作窗口施加残差微调。\n- **训练期RTC异步无缝衔接**：离线按随机前缀长度训练前缀条件流匹配，在线推理时将含残差修正的待执行已提交指令作为下一动作块前缀，实现推理与执行重叠。\n- **HIL与AIL双模式试验管理**：支持人工或固定GPT-6 Astra担任试验级监督器，负责细粒度结果判别、按场景状态选择重置程序与规则回零，以及两阶段异常停机与恢复。",
+        "io_spec": "- **输入**：语言指令、多视角相机图像与机器人本体状态；在线阶段轻量Actor与双Critic额外接收冻结进度分支池化特征、当前基础动作窗口及待执行已提交前缀。\n- **输出**：冻结VLA输出长度为H的基础动作块，进度分支输出256桶任务进度分布，门控轻量Actor输出残差修正并合成最终执行的动作块。\n- **动作空间/频率**：面向选定关节的归一化连续动作块空间（保留已提交前缀并仅修正后续可调窗口）；论文未披露具体控制频率与动作块长度H。",
+        "training_mechanism": "- **离策略TD3风格稳定优化**：采用双Critic与延迟Actor更新，结合多步实测回报与基础VLA参考窗口上的目标Critic自举，不引入目标Actor或二次门控决策。\n- **异步快照同步与经验流转**：单次回合内使用固定Actor参数快照执行残差修正，回合结束经结果确认后写入经验池，并将合格的新参数快照同步至下一回合执行。\n- **无梯度外部监督自进化**：AIL模式下GPT-6 Astra参数与提示词全程冻结，不参与策略梯度更新，仅通过组织连续试错、重置与异常恢复驱动Actor-Critic递归演化。",
+        "data_and_metrics": "- **离线与热启动数据**：离线阶段仅采用成功人类示教训练VLA与进度分支，并利用人工标注及传播的激活区间训练门控；在线阶段先采集少量成败轨迹初始化经验池。\n- **HIL评测协议**：在三款真机五项精密操作任务上与五种主流基线对比，每项任务关闭学习后独立测试10次，按物理完工标准统计单任务与五任务均值成功率。\n- **AIL监督评测指标**：分别度量GPT-6 Astra的奖励判定准确率、假阳性成功率与p95决策延迟，以及场景重置的首次成功率、预算内成功率、平均重试次数与平均耗时。"
+      },
+      "formulas_and_algorithm": {
+        "key_formulas": [
+          {
+            "name": "离线动作与进度联合监督损失",
+            "latex": "\\mathcal{L}_{\\mathrm{offline}}=\\mathcal{L}_{\\mathrm{action}}+\\lambda_{p}\\mathcal{L}_{\\mathrm{progress}},\\quad \\mathcal{L}_{\\mathrm{progress}}=-\\frac{1}{N}\\sum_{n=1}^{N}\\sum_{b=1}^{256}y_{n,b}\\log q_{n,b}",
+            "explanation": "离线阶段同时优化前缀条件动作流匹配损失与任务进度交叉熵损失，其中进度目标将归一化帧位置线性软分配至256个均匀区间，既建立操作先验又产出可供在线RL复用的阶段表征。"
+          },
+          {
+            "name": "门控残差动作执行合成",
+            "latex": "A_{t}^{\\mathrm{exec}}=(1-c_{t})A_{t}^{0}+c_{t}\\widetilde{A}_{t},\\qquad c_{t}\\in\\{0,1\\}",
+            "explanation": "在执行接口处利用在线冻结的二值门控变量选择基础VLA动作提案或轻量Actor残差修正提案，两者均保留已提交执行的前缀指令，确保关键阶段精准介入且非关键阶段稳定无扰。"
+          },
+          {
+            "name": "训练期RTC前缀条件流匹配损失",
+            "latex": "\\mathcal{L}_{\\mathrm{action}}=\\mathcal{L}_{\\mathrm{RTC}}=\\mathbb{E}\\!\\left[\\operatorname{MSE}_{j\\geq d,\\,\\mathrm{valid}}\\left(v_{\\theta,j}(X^{\\tau},o,\\ell,\\bm{\\tau}),\\epsilon_{j}-A_{j}\\right)\\right]",
+            "explanation": "训练期RTC保持前d步已提交前缀纯净并对后缀施加流匹配插值噪声，仅在有效后缀维度计算速度场均方误差，使VLA在线异步推理时能连贯续写经残差修正后的已提交动作。"
+          }
+        ],
+        "reward_or_loss_design": "- **前缀条件动作损失**：采用数据到噪声的流匹配参数化，以干净动作前缀为条件预测后缀速度场，支撑离线先验学习与在线异步无缝续接。\n- **离散进度分布损失**：剔除人工干预帧后，对成功示教的归一化进度构建256桶软标签并最小化交叉熵，驱动进度分支提炼对准、接触等阶段语义特征。\n- **回合结果与多步回报**：不以进度阈值判定成败，而是由人工或GPT-6 Astra依据物理验收标准输出细粒度结果类别并映射为数值奖励，结合多步回报构建Critic目标。\n- **门控TD3正则化更新**：使用双Critic与延迟Actor更新，基于基础VLA参考指令窗口做自举并加入动作正则项；门控关闭样本仅更新Critic而不回传Actor梯度。",
+        "pseudocode": ""
+      },
+      "experiments": {
+        "simulators": [
+          "无（纯真机验证）"
+        ],
+        "real_world_platforms": [
+          "AgileX PiPER",
+          "AgileX PiPER-X",
+          "Maker H01"
+        ],
+        "hand_models": [
+          "未披露（真机夹爪）"
+        ],
+        "baselines_comparison": [],
+        "key_quantitative_results": "| 场景/平台 | 本文方法 | 最强基线 | 关键提升 |\n| :--- | :---: | :---: | :---: |\n| 插头插入 / AgileX PiPER | 100% | RL Token (100%) | 持平最强基线，较DAgger与DSRL高+10% |\n| 盒装打包 / AgileX PiPER-X | 100% | RL Token (90%) | 较最强基线高+10%，较DSRL高+20% |\n| 扎带穿孔 / AgileX PiPER-X | 90% | RL Token (90%) | 持平最强基线，较DSRL高+10% |\n| 吸管插入 / AgileX PiPER-X | 100% | RL Token / DAgger / DSRL (90%) | 较三项并列最强基线均高+10% |\n| 轴承装配 / Maker H01 | 100% | DSRL (90%) | 较最强基线高+10%，较RL Token高+20% |\n| 五任务非加权均值 | **98.0%** | RL Token (90.0%) | **+8.0%**（DSRL 86%，DAgger 80%，HIL-SERL 14%） |\n\n- **真机在线收敛速度**：五项任务在HIL在线学习中均于第27至49回合首次达成最近10回合连续成功（插头27、轴承37、吸管41、打包46、扎带49）。\n- **AIL自主监督表现**：GPT-6 Astra在六项任务上的奖励判定准确率达97.75%–100.00%（假阳性率0.00%–2.50%，p95延迟12–16秒），预算内重置成功率达90%–95%（平均耗时225–429秒）。",
+        "ablation_findings": [
+          "**训练期RTC异步收益**：相比同步阻塞执行，训练期RTC将五任务均值成功率从80.0%提至98.0%，提升18.0个百分点。",
+          "**柔性多阶段增益显著**：在盒装打包与扎带穿孔两项长程精密任务上，训练期RTC分别带来25.0个百分点的绝对成功率提升。",
+          "**进度估计的边界特征**：进度分支在成功装配中稳步上升且在失败回退时下降，但仅成功样本监督使其面对未见失败模式仍可能虚高。"
+        ]
+      },
+      "limitations_and_takeaways": {
+        "limitations": [
+          "**AIL监督与重置耗时高**：GPT-6 Astra单次奖励判定超10秒、单次场景重置耗时225至429秒，远慢于人工辅助。",
+          "**异常恢复与误判风险**：轴承装配奖励误判率达2.50%，且复杂异常场景仍存在超长重试或无法自主恢复的边界。",
+          "**评测样本与消融偏少**：最终策略对比每任务仅测10次，且尚未定量拆解门控、进度特征及端到端训练成本的独立贡献。"
+        ],
+        "dexterous_hand_takeaways": [
+          "**高维动作的冻结残差范式**：冻结VLA并仅对关键接触阶段启用门控轻量残差，可直接迁移至高自由度灵巧手在线微调。",
+          "**进度特征替代稠密塑形**：用离线256桶进度分支池化表征支撑在线Critic学习，避免灵巧操作中脆弱的手工接触奖励设计。",
+          "**异步RTC保障接触连续性**：将残差修正后的已提交指令回喂下一动作块前缀，对高敏接触的灵巧手闭环控制极具参考价值。"
+        ],
+        "abstract_en": "Precise robotic manipulation requires adapting learned skills to the poses, contacts, and execution errors encountered in deployment. We present GigaBrain-R0, a flexible and effective online reinforcement learning framework for precise robotic manipulation that supports both Human-in-the-Loop (HIL) and Agent-in-the-Loop (AIL), with AIL enabling Recursive Self-Improvement (RSI). For robotic RSI, we use a fixed GPT-6 Astra supervisor to assess task outcomes, reset the scene and robot arm, and handle unexpected states, enabling continuous experience collection and autonomous evolution. GigaBrain-R0 consists of two stages: offline preparation and online learning. During offline preparation, joint action and task-progress supervision establishes a manipulation prior, reusable task features, and progress estimates. Online learning freezes the VLA and progress branch and updates a lightweight actor-critic from new interaction. Training-time real-time chunking (RTC) conditions subsequent action generation on committed commands after online adjustment, allowing inference and execution to overlap. Experiments cover five precise manipulation tasks across multiple robot platforms, including the AgileX PiPER, AgileX PiPER-X, and Maker H01. All reported online runs reach a trailing window of 10 successful attempts, first attained between episodes 27 and 49. As a demonstration of performance, we performed at least 10 consecutive trials for each task, achieving a success rate close to 100% across all tasks. Recorded RSI sequences further demonstrate repeated practice, scene-dependent resets, and exception handling. The results demonstrate that the proposed framework can improve precise robotic manipulation through continuous interaction under both human supervision and autonomous supervision. Training code will be released."
+      }
+    },
+    {
+      "paper_uid": "2026-12-18-2612.27229",
+      "index_in_day": 6,
+      "arxiv_id": "2612.27229",
+      "section": "expanded_embodied",
+      "sub_category": "通用操作与世界动作模型",
+      "tags": [
+        "World Action Model",
+        "自适应想象门控",
+        "MoT",
+        "GRPO",
+        "Flow Matching",
+        "双臂操作",
+        "Real-to-Sim-to-Real"
+      ],
+      "is_backfill": false,
+      "key_figures": [
+        {
+          "figure_id": "Figure 3",
+          "role": "figure",
+          "url": "https://arxiv.org/html/2612.27229v1/pipeline_slide28.png",
+          "caption": "Figure 3 : Illustration of Cardea. The imagination gate adds log ⁡ γ \\log\\gamma to the attention logits from action tokens 𝒜 \\mathcal{A} to future tokens ℱ \\mathcal{F} , and thus its two ends recover exactly the joint-modeling and video-free policies. Endpoint training supervise…"
+        },
+        {
+          "figure_id": "Figure 4",
+          "role": "figure",
+          "url": "https://arxiv.org/html/2612.27229v1/gamma_axis_slide15.png",
+          "caption": "Figure 4 : Probing the imagination gate between its two ends. We use 100 demonstration states from all 50 RoboTwin tasks, and fixed noise. (a) Share of attention on future tokens, which follows Eq. 5 . (b) Progress of each action from its γ = 0 \\gamma{=}0 to its γ = 1 \\gamma{=}1…"
+        }
+      ],
+      "tldr_and_rating": {
+        "tldr": "提出连续注意力想象门控 Cardea，在冻结世界动作模型上用 GRPO 按状态动态调节未来视频依赖度，仿真与真机均超固定策略。",
+        "stars": 4,
+        "rating_reason": "以零参数注意力偏置统一两类固定策略并经 GRPO 学习状态自适应依赖，在 RoboTwin 2.0 与 RealMan 双臂真机均显著领先。"
+      },
+      "metadata": {
+        "title_en": "Cardea: Learning How Much Robot Policies Should Rely on Imagination",
+        "title_zh": "Cardea：学习机器人策略对未来想象的依赖程度",
+        "authors": [
+          "Xiuyu Yang",
+          "Haoyu Zhen",
+          "Yuncong Yang",
+          "Junyi Cao",
+          "Xueyang Yu",
+          "Chuang Gan"
+        ],
+        "affiliations": [
+          "University of Massachusetts Amherst"
+        ],
+        "published_date": "2026-12-16",
+        "source_type": "arxiv_html",
+        "links": {
+          "arxiv_abs": "https://arxiv.org/abs/2612.27229",
+          "arxiv_html": "https://arxiv.org/html/2612.27229",
+          "arxiv_pdf": "https://arxiv.org/pdf/2612.27229",
+          "project": "https://orangesodahub.github.io/Cardea/",
+          "code": "https://github.com/UMass-Embodied-AGI/Cardea",
+          "weights": null
+        },
+        "open_source": {
+          "has_code": true,
+          "has_weights": false,
+          "has_project": true,
+          "status_note": "已公布项目页与 GitHub 仓库，论文声明代码与模型将开源"
+        }
+      },
+      "motivation": {
+        "pain_points": [
+          "**固定想象依赖难以通吃**：全依赖与零依赖策略均值接近但单任务差距高达 38%，且同一轨迹内不同阶段最优依赖也在变化。",
+          "**推理期引导成本高且受限**：无分类器引导与 Temporal Ratio 需手工规则且每步双倍前向推理，无法直接优化任务成功率。",
+          "**直接更新动作专家效率偏低**：同等算力下对世界动作模型微调或施加 Flow RL 更新动作参数，提升有限甚至性能倒退。"
+        ],
+        "core_insight": "在 MoT 架构的世界动作模型中，未来想象仅通过动作到未来这一单一注意力通路影响动作。在注意力 logits 注入共享标量偏置 $\\log\\gamma$ 并仅于两端点训练，即可由单套权重平滑插值全谱策略，进而在冻结主干上直接依据任务成败学习状态自适应门控。"
+      },
+      "methodology": {
+        "overview": "- **零参数注意力想象门控**：基于 Fast-WAM 的 MoT 架构，在所有层的动作到未来自注意力 logits 中注入共享标量偏置 $\\log\\gamma$，在不改变未来视频生成的前提下连续调节依赖占比。\n- **双端点条件丢弃训练**：训练主干时仅以 0.5 概率在 $\\gamma\\in\\{0,1\\}$ 间随机采样，使单套权重精确兼顾两类固定策略并在未见过的中间门控值上自然插值出合理动作。\n- **层次化轻量门控策略**：冻结主干模型后，构建参数小于 100M 的 3D 卷积加 3 层 Transformer 网络，以任务级全局标量与块级局部偏置相乘生成每块动态门控 $\\gamma_k$。\n- **稳定化约束与在线优化**：对每步局部输出做均值中心化与标准差截断（$\\mathrm{std}(u_k)\\le 4$），结合双层高斯探索与 GRPO 从稀疏任务成败中直接学习最优状态门控。",
+        "io_spec": "- **输入**：所有相机视角的当前单帧观测潜变量 $\\mathbf{c}_k$ 与语言指令 $\\ell$；门控策略直接复用同一观测潜变量 $\\mathbf{c}_k$，无需额外视觉编码器。\n- **输出**：未来 2 帧视频潜变量 $\\mathbf{f}$、32 步动作块 $\\mathbf{a}$（经 10 步 Euler 流匹配去噪），以及门控策略为每块生成的标量权重 $\\gamma_k\\in[0,1]$。\n- **动作空间/频率**：面向 Aloha-AgileX 与 RealMan 双臂平台的 32 步连续动作块；原文未披露具体控制频率与底层关节维度细节。",
+        "training_mechanism": "- **主干端点预训练**：视频专家初始化自 Wan2.2-TI2V-5B，主干在 4 张 B200 GPU 上以 $p=0.5$ 端点采样训练 5 个 epoch，单步训练开销与 Fast-WAM 持平。\n- **轻量门控 GRPO 后训练**：冻结主干后，每个任务在 2 张 B200 GPU 上采集 32 场景（每场景 $G=8$ 条同噪声轨迹）的在线交互数据，使用 Adam 更新最多 250 步；初始全局门控设为 0.5，探索噪声 $\\sigma_\\xi=1.5,\\sigma=0.5$。\n- **测试期确定性推理**：部署时关闭探索噪声，直接取 $\\xi=b$ 与 $u_k=h_\\phi(\\mathbf{c}_k)$，每个动作块仅增加一次轻量网络前向计算。",
+        "data_and_metrics": "- **仿真训练与评估数据**：在 RoboTwin 2.0 全部 50 个双臂任务的干净示教数据上联合训练主干；按任务在 32 个训练场景池上做门控在线交互，在 64 个验证场景选权重并在 100 个留出场景评测三随机种子均值。\n- **真机评测流程**：针对 RealMan 双臂平台的 Adapter Packing 任务，利用代码智能体从真实 RGB 图像重建仿真工作空间，以 50 条仿真轨迹训练并零样本迁移至真机评测 20 次。\n- **核心评估指标**：主指标为任务成功率（%），辅以块间与场景间门控标准差、全局 sigmoid 斜率及方向单调稳定性以衡量动态调节与收敛质量。"
+      },
+      "formulas_and_algorithm": {
+        "key_formulas": [
+          {
+            "name": "注意力想象门控偏置",
+            "latex": "\\mathrm{Attn}(\\mathbf{Q},\\mathbf{K},\\mathbf{V})=\\mathrm{softmax}\\Big(\\frac{\\mathbf{Q}\\mathbf{K}^{\\top}}{\\sqrt{d}}+\\mathbf{M}+\\mathbf{B}_{\\gamma}\\Big)\\mathbf{V}",
+            "explanation": "在联合自注意力 logits 上注入门控偏置 $\\mathbf{B}_\\gamma$（动作到未来位置为 $\\log\\gamma$，其余为 0）。当 $\\gamma=1$ 或 $0$ 时分别精确退化为联合建模与无视频策略，且视频 token 不关注动作从而保持未来预测不变。"
+          },
+          {
+            "name": "未来注意力占比解析式",
+            "latex": "m(\\gamma)=\\frac{\\gamma\\,Z^{\\mathcal{F}}}{Z^{\\mathcal{C}}+\\gamma\\,Z^{\\mathcal{F}}+Z^{\\mathcal{A}}}=\\frac{\\gamma\\,m(1)}{1-(1-\\gamma)\\,m(1)}",
+            "explanation": "定量刻画标量门控 $\\gamma$ 对动作分配给未来潜变量注意力占比 $m(\\gamma)$ 的单调映射关系，随 $\\gamma$ 从 0 增至 1 平滑上升并在小 $\\gamma$ 区间变化最陡。"
+          },
+          {
+            "name": "层次化乘法门控分解",
+            "latex": "\\log\\gamma_{k}=\\log\\mathrm{sigmoid}(\\xi)+\\min(0,u_{k}),\\quad u_{k}=h_{\\phi}(\\mathbf{c}_{k})",
+            "explanation": "将第 $k$ 个动作块的门控拆解为任务级全局标量 $\\xi$ 与状态条件局部偏移 $u_k=h_\\phi(\\mathbf{c}_k)$ 的乘积形式。对数空间相加使 $\\xi$ 的梯度独立于 $u_k$，避免加法 sigmoid 导致的梯度饱和并保证 $\\gamma_k\\in[0,1]$。"
+          }
+        ],
+        "reward_or_loss_design": "- **端点流匹配损失**：在 $\\gamma\\sim\\mathrm{Bernoulli}(0.5)$ 下最小化视频与动作联合速度预测均方误差 $\\mathcal{L}(\\theta)=\\mathbb{E}[\\|v_\\theta^{\\mathcal{F}}-(\\boldsymbol{\\epsilon}^{\\mathcal{F}}-\\mathbf{f})\\|^2+\\lambda\\|v_\\theta^{\\mathcal{A}}-(\\boldsymbol{\\epsilon}^{\\mathcal{A}}-\\mathbf{a})\\|^2]$，视频项不受 $\\gamma$ 影响。\n- **双层探索 GRPO 目标**：以轨迹二值成功信号 $R(\\tau)\\in\\{0,1\\}$ 为稀疏奖励，对每条轨迹采样全局扰动 $\\xi\\sim\\mathcal{N}(b,\\sigma_\\xi^2)$ 与每块局部扰动 $u_k\\sim\\mathcal{N}(h_\\phi(\\mathbf{c}_k),\\sigma^2)$ 进行策略优化。\n- **组内对比过滤机制**：同一初始场景并行采样 $G=8$ 条共享主干初始噪声的轨迹进行组内归一化，仅保留成功数在 2 至 $G-2$ 之间的场景，消除全成或全败带来的无效梯度。",
+        "pseudocode": ""
+      },
+      "experiments": {
+        "simulators": [
+          "RoboTwin 2.0（Aloha-AgileX 双臂）"
+        ],
+        "real_world_platforms": [
+          "RealMan 双臂机器人"
+        ],
+        "hand_models": [
+          "未涉及灵巧手（双臂平行夹爪）"
+        ],
+        "baselines_comparison": [],
+        "key_quantitative_results": "| 场景/平台 | 本文方法 | 最强基线 | 关键提升 |\n| :--- | :--- | :--- | :--- |\n| RoboTwin 2.0（7 项高难任务均值） | **63.8%**（峰值 66.2%） | Oracle 固定门控 61.3% / 联合建模端点 59.7% / $\\pi_{0.5}$ 56.7% | 较 Oracle +2.5%，较最优端点 +4.1% |\n| RoboTwin 2.0（全部 50 任务均值） | **81.5%**（峰值 82.5%） | Oracle 固定门控 80.1% / 联合建模端点 78.3% / Fast-WAM 77.8% | 无具身预训练下较最优端点 +3.2% |\n| 推理期引导对比（7 项高难任务） | **63.8%**（每步 1 次前向） | Temporal Ratio 61.9% / 固定 CFG 60.0%（均每步 2 次前向） | 性能 +1.9% 且推理前向次数减半 |\n| 等算力后训练对比（7 项高难任务） | **63.8%**（仅训门控头） | Flow RL (LoRA) 62.1% / SFT 微调 58.6% | 同等 GPU 时长下较 Flow RL +1.7% |\n| RealMan 双臂真机（Adapter Packing，20 次） | **45.0%**（9/20） | 联合建模端点 30.0%（6/20）/ 无视频端点与 Fast-WAM 25.0%（5/20） | 真机成功率绝对提升 +15.0% |\n\n- **超越单任务固定最优上限**：Cardea 在 7 项高难任务中有 6 项超越测试集手动网格搜索得到的 Oracle 固定门控，证实轨迹内动态调整依赖度的必要性。\n- **涌现阶段与场景语义规律**：无任何阶段标注下，学得的门控 $\\gamma_k$ 在放置物体阶段升高、伸手抓取阶段降低（块间标准差 0.17、场景间标准差 0.07）。",
+        "ablation_findings": [
+          "**端点采样消除分布鸿沟**：仅在 0/1 端点训练均分 57.4%，均匀采样在零依赖端崩塌至 2.0%，单端训练在另一端跌至 4.9%。",
+          "**状态条件门控带来净增益**：加入块级局部项相对仅学任务级全局常数门控，7 项高难任务均值从 61.1% 升至 64.5%（+3.4%）。",
+          "**乘法组合避免梯度饱和**：乘法门控块间标准差达 0.17、成功率 64.5%，加法形式因饱和使标准差仅 0.01、降至 62.1%。"
+        ]
+      },
+      "limitations_and_takeaways": {
+        "limitations": [
+          "**在线试错与迁移落差**：门控训练需在线交互，真机借助 Real-to-Sim-to-Real 后仍存在仿真 52% 至真机 45% 的落差。",
+          "**推理计算开销未显著降低**：除完全关闭外，测试时仍需生成未来视频潜变量，整体推理耗时几乎与全联合建模策略相同。",
+          "**需按任务独立训练门控**：当前每个任务需单独在场景池上用 GRPO 训练专属门控头，跨任务泛化与统一门控尚未验证。",
+          "**未融合部分去噪加速机制**：尚未与异步或部分去噪方法结合，在低依赖状态下难以动态跳过冗余的视频去噪步骤。"
+        ],
+        "dexterous_hand_takeaways": [
+          "**接触精调阶段动态降权**：灵巧手抓取后的接触微调对视觉幻觉敏感，可借状态门控降低未来视频依赖以保障指尖稳态控制。",
+          "**零参数改造多模态基座**：向 MoT 动作至未来注意力注入标量偏置即可连续调节行为，适合低成本适配高维灵巧手世界模型。",
+          "**轻量门控后训练更省算力**：冻结大模型仅用成败稀疏回报优化轻量门控头，比全量微调或动作 LoRA 更利于灵巧手强化学习后训练。"
+        ],
+        "abstract_en": "Joint video-action models, or world action models, generate an imagined future with each action chunk, which their actions attend to. The joint-modeling policy always fully relies on it and the video-free policy never does, yet neither is best on every task. We present Cardea, which learns how much to rely on the imagined future in each state. An imagination gate scales the attention from action tokens to the imagined future and leaves the future itself unchanged. Its two ends recover the two fixed policies exactly, and training only at these ends yields plausible actions at every gate in between. A lightweight gate policy, learned from task success on top of the frozen model, then sets the gate before each action chunk. On RoboTwin 2.0, Cardea reaches a success rate of 63.8% on seven hard tasks, outperforming the best endpoint policies (59.7%) and best-of-three fixed gate oracle (61.3%). On a real robot, Cardea (45%) also outperforms both fixed policies (25.0% and 30.0%). Moreover, the learned gates reveal how the reliance on the imagined future changes as the state evolves. Code and models will be released at https://orangesodahub.github.io/Cardea/"
+      }
+    },
+    {
+      "paper_uid": "2026-12-18-2612.26675",
+      "index_in_day": 7,
+      "arxiv_id": "2612.26675",
+      "section": "expanded_embodied",
+      "sub_category": "机器人RL与流策略后训练",
+      "tags": [
+        "VLA后训练",
+        "在线策略蒸馏",
+        "强化学习",
+        "流匹配",
+        "人机协同HIL",
+        "双臂操作"
+      ],
+      "is_backfill": false,
+      "key_figures": [
+        {
+          "figure_id": "Figure 2",
+          "role": "pipeline",
+          "url": "https://arxiv.org/html/2612.26675v1/method.png",
+          "caption": "Figure 2 : The Framework of ReOPD. (a) During post-training, the student policy collects action bins or flow transitions from closed-loop rollouts and is updated with teacher credits and environmental feedback fused by a stage-adaptive leader-follower mechanism. (b) The shared p…"
+        },
+        {
+          "figure_id": "Figure 3",
+          "role": "figure",
+          "url": "https://arxiv.org/html/2612.26675v1/main_real_world.png",
+          "caption": "Figure 3 : Visualization of Real-World Generalization Settings for the First Task and Execution Process for the Other Three Tasks."
+        }
+      ],
+      "tldr_and_rating": {
+        "tldr": "提出 ReOPD 阶段自适应主从共识框架，融合教师蒸馏与环境 RL，使 1B 学生 VLA 反超 4B 教师并提速 2.1 倍。",
+        "stars": 4,
+        "rating_reason": "创新提出主从冲突过滤机制统一离散与流匹配 VLA 后训练，并在两大仿真与两套双臂真机验证 1B 学生反超 4B 教师。"
+      },
+      "metadata": {
+        "title_en": "Leaping Beyond the Teacher via Reinforced On-Policy Distillation for Robotic Manipulation",
+        "title_zh": "强化在线策略蒸馏：令紧凑型机器人操作策略超越教师模型",
+        "authors": [
+          "Zhonghao Yan",
+          "Hao Chen",
+          "Nuowei Han",
+          "Di Wu",
+          "Xuheng Zhang",
+          "Odin Zhang",
+          "Peng Jia",
+          "Pheng-Ann Heng"
+        ],
+        "affiliations": [
+          "The Chinese University of Hong Kong",
+          "Peking University",
+          "Simplexity Robotics",
+          "Tongji University"
+        ],
+        "published_date": "2026-12-16",
+        "source_type": "arxiv_html",
+        "links": {
+          "arxiv_abs": "https://arxiv.org/abs/2612.26675",
+          "arxiv_html": "https://arxiv.org/html/2612.26675",
+          "arxiv_pdf": "https://arxiv.org/pdf/2612.26675",
+          "project": "https://zzzyzh.github.io/reopd",
+          "code": null,
+          "weights": null
+        },
+        "open_source": {
+          "has_code": false,
+          "has_weights": false,
+          "has_project": true,
+          "status_note": "已公开项目主页，未披露开源代码与模型权重"
+        }
+      },
+      "motivation": {
+        "pain_points": [
+          "**稀疏奖励误伤中间动作**：VLA 在线 RL 仅靠终端成败反馈，失败轨迹的负优势会惩罚有效中间动作，拖慢早期收敛。",
+          "**纯在线蒸馏受限于教师**：OPD 虽能提供稠密 token 级引导，但不直接优化物理任务成功率，难以突破教师性能上限。",
+          "**大模型推理慢且真机难训**：大骨干 VLA 延迟高制约实时控制，离线 SFT 易分布偏移，而真机在线 RL 面临冷启动慢与重置昂贵难题。"
+        ],
+        "core_insight": "ReOPD 通过阶段自适应主从共识机制动态协调教师蒸馏信用与环境 RL 优势，并仅保留与主导方向同号的次要信号。训练初期由教师主导护航冷启动，后期切由环境主导消除教师束缚，助 1B 剪枝学生反超 4B 教师。"
+      },
+      "methodology": {
+        "overview": "- **师生剪枝同构架构**：基于 Qwen3-VL（SigLIP2 视觉编码器+LLM 主干），4B 教师含 36 层解码器，1B 学生仅保留前 9 层解码器并共享动作空间。\n- **阶段自适应主从共识**：用平滑衰减权重将优化主导权从教师逐步移交环境，仅当次要信号与主导更新方向同号时予以保留，消除早期误罚与后期上限束缚。\n- **双范式动作策略实例化**：兼容并行离散解码 ReOPD-OFT 与 5 步流匹配连续生成 ReOPD-Flow，后者在随机两步去噪中注入高斯转移以解析计算似然比。\n- **真机人机协同扩展**：HIL-ReOPD 将遥操人工纠偏动作量化至学生离散动作空间，赋予批次最大 RL 优势并与自主轨迹联合更新，解决真机冷启动难题。",
+        "io_spec": "- **输入**：仿真为单视角第三人称 256×256 RGB 图像加语言指令（无本体状态）；真机为三视角 256×256 RGB 图像加语言指令。\n- **输出**：H 步动作块（ReOPD-OFT 输出 J=H×d_a 离散桶 logits，ReOPD-Flow 输出去噪速度场），及 4 层 MLP 价值头预测的状态价值 V(s_t)。\n- **动作空间/频率**：单臂 d_a=7（3 维平移 + 3 维旋转 + 1 维夹爪），双臂拼接为 d_a=14；真机推理延迟 37.6 ms（较 4B 教师提速 2.1×），具体控制频率未披露。",
+        "training_mechanism": "- **预训练与 SFT 热启动**：模型先在定制多机器人数据集预训练；下游任务中 4B 教师用全量演示做 SFT，1B 学生用子集（Franka 30/100 条、Tianji 50/200 条）热启动。\n- **在线迭代交替优化**：每轮由冻结快照收集闭环轨迹，固定采样、师生信用与融合优势后，通过位置解耦非对称裁剪 PPO 更新策略并回归更新价值头。\n- **固定调度与真机预算**：主从切换默认取 φ=1/4、κ=6，前 1/4 教师引导、后 3/4 环境探索；真机在线交互上限与 SFT 演示总量严格对齐（100/200 条）。",
+        "data_and_metrics": "- **仿真基准协议**：涵盖 LIBERO 4 套件共 40 项单臂 Franka Panda 任务（每任务 50 试）及 RoboTwin 2.0 的 12 项双臂 Agilex Piper 任务（每任务 128 试），均做 3 次独立运行。\n- **真机评测协议**：覆盖双臂 Franka（鞋入盒、拧瓶盖）与双臂 Tianji（拧螺丝、叠 T 恤）共 4 任务，评测原场景及物体、光照、背景 3 类泛化，每设定 3 批×10 试。\n- **核心评测指标**：统计满足全部子目标的任务完全成功率（均值±标准差），并在真机实测端到端模型推理延迟。"
+      },
+      "formulas_and_algorithm": {
+        "key_formulas": [
+          {
+            "name": "阶段自适应主从共识融合优势（Eq. 3）",
+            "latex": "\\hat{A}_{t,j}^{\\mathrm{ReOPD}} = u_{t,j} + \\mathbf{1}[u_{t,j}v_{t,j} > 0]\\,v_{t,j}, \\quad (u_{t,j}, v_{t,j}) = \\begin{cases} (\\alpha_n \\tilde{A}_{t,j}^{\\mathrm{OPD}}, (1-\\alpha_n)\\hat{A}_t^{\\mathrm{RL}}), & \\alpha_n > \\frac{1}{2} \\\\ ((1-\\alpha_n)\\hat{A}_t^{\\mathrm{RL}}, \\alpha_n \\tilde{A}_{t,j}^{\\mathrm{OPD}}), & \\alpha_n \\le \\frac{1}{2} \\end{cases}",
+            "explanation": "主导信号 u 决定动作概率更新方向，从属信号 v 仅在二者同号时叠加增益；前期教师主导过滤噪声 RL 惩罚，后期环境主导屏蔽限制探索的教师偏好。"
+          },
+          {
+            "name": "归一化双曲正切权重调度（Eq. 4）",
+            "latex": "\\alpha_n = \\frac{1}{2}\\left[1 - \\frac{\\tanh\\left(\\kappa(\\omega_n - \\tfrac{1}{2})\\right)}{\\tanh(\\kappa/2)}\\right], \\quad \\omega_n = \\frac{(1-\\phi)n}{\\phi(N-1) + (1-2\\phi)n}",
+            "explanation": "在迭代步 n 上将教师权重 α_n 从 1 平滑降至 0，其中 φ（默认 1/4）精确锚定主从切换点 α_n=1/2，κ（默认 6）控制过渡陡度。"
+          },
+          {
+            "name": "流匹配去噪转移 OPD 信用（Eq. 9）",
+            "latex": "\\hat{A}_{t,k,j}^{\\mathrm{OPD}} = \\frac{\\|\\mathbf{x}_{t,k+1,j}-\\boldsymbol{\\mu}_{\\theta_{\\mathrm{old}},j}\\|^{2}-\\|\\mathbf{x}_{t,k+1,j}-\\boldsymbol{\\mu}_{\\mathrm{tea},j}\\|^{2}}{2\\sigma_{k}^{2}}",
+            "explanation": "在随机选定的去噪步注入共享方差 σ_k^2 I 的高斯转移，将连续流匹配策略的教师蒸馏信用解析化为师生预测均值到采样转移的平方误差差值。"
+          },
+          {
+            "name": "位置解耦裁剪策略目标（Eq. 5）",
+            "latex": "\\mathcal{J}_{\\mathrm{ReOPD}}(\\theta) = \\hat{\\mathbb{E}}_{t}\\left[\\sum_{j=1}^{J} \\min\\left\\{\\rho_{t}^{(j)}(\\theta)\\hat{A}_{t,j}^{\\mathrm{ReOPD}},\\, \\operatorname{clip}(\\rho_{t}^{(j)}(\\theta), 1-\\epsilon_{-}, 1+\\epsilon_{+})\\hat{A}_{t,j}^{\\mathrm{ReOPD}}\\right\\}\\right]",
+            "explanation": "借助梯度截断构造位置解耦比率 ρ_t^(j)(θ)=ρ_{t,j}(θ)sg[ρ_t(θ)/ρ_{t,j}(θ)]，既按块级联合似然比做非对称裁剪，又保证逐 token 优势只向对应位置回传梯度。"
+          }
+        ],
+        "reward_or_loss_design": "- **稀疏环境奖励与 GAE 优势**：仅在回合结束给予任务成败奖励 r_T（中间步为 0），结合 4 层 MLP 价值头经 GAE 计算块级优势并做批次标准化，供动作块内全部 J 个位置共享。\n- **无中心 RMS 归一化 OPD 信用**：离散策略用师生对数似然差、流策略用高斯转移平方误差差给出逐位蒸馏信用，除以批次均方根 r_n 以对齐 RL 优势尺度。\n- **非对称裁剪 PPO 与价值回归**：策略损失以 ε_-=0.2、ε_+=0.28 做非对称裁剪稳定更新，价值头同步回归环境折扣回报。\n- **HIL 人工接管信用机制**：人工纠正动作块不计算教师信用、跳过共识门控，直接赋予批次最大标准化 RL 优势 max_i A_i^RL，沿用同一裁剪目标与自主采样联合优化。",
+        "pseudocode": ""
+      },
+      "experiments": {
+        "simulators": [
+          "LIBERO",
+          "RoboTwin 2.0"
+        ],
+        "real_world_platforms": [
+          "双臂 Franka",
+          "双臂 Tianji"
+        ],
+        "hand_models": [
+          "无（平行夹爪）"
+        ],
+        "baselines_comparison": [],
+        "key_quantitative_results": "| 场景/平台 | 本文方法 | 最强基线 | 关键提升 |\n| :--- | :--- | :--- | :--- |\n| RoboTwin 2.0（12 任务均值） | ReOPD-Flow 1B: **86.9 ± 2.0%** / ReOPD-OFT 1B: 84.3 ± 2.1% | SimpleVLA-RL 7B: 68.8% | **+18.1 pp**（且超 4B 教师 +12.4 pp） |\n| LIBERO（4 套件 40 任务均值） | ReOPD-Flow 1B: **98.6 ± 0.1%** / ReOPD-OFT 1B: 98.3 ± 0.2% | π_RL 3B: 98.3%（VLA-OPD 7B: 93.4%） | **+0.3 pp**（Long 95.6% 领先 +1.6 pp） |\n| 真机 4 任务域内均值（Franka + Tianji） | HIL-ReOPD 1B: **75.8 ± 5.2%** | RL-Token: 65.8 ± 10.1%（4B 教师: 56.7%） | **+10.0 pp**（较 4B 教师 +19.1 pp） |\n| 真机 4 任务跨域泛化（物体/光照/背景） | HIL-ReOPD 1B: **71.7 ± 3.8%** | RL-Token: 59.7 ± 2.9%（4B 教师: 50.8%） | **+12.0 pp**（较 4B 教师 +20.9 pp） |\n\n- **以小胜大兼顾推理提速**：1B 学生在仿真与真机均全面反超 4B SFT 教师（RoboTwin 2.0 教师为 OFT 72.1%、Flow 74.5%），真机端到端延迟降至 37.6 ms，实现 **2.1×** 加速。\n- **长程与跨域泛化突出**：ReOPD-Flow 在 LIBERO-Long 取得 95.6% 最高成功率；HIL-ReOPD 在物体、光照与背景扰动下衰减仅 4.1 pp，显著稳健于 SFT 与 RL 基线。",
+        "ablation_findings": [
+          "**调度与过滤缺一不可**：LIBERO-Long 上固定权重、无过滤混合及 OPD→RL 均弱于完整 ReOPD，两阶段过滤各有贡献。",
+          "**超越纯 RL 与 OPD**：LIBERO-Long 达 95.2%/95.6%，远胜纯 RL 的 89.2%/89.0% 并打破 OPD 瓶颈。",
+          "**优势赋权优于人工 BC**：真机消融显示无 HIL 难收敛、HIL-RL 偏慢，人工片段赋最大优势更新显著胜过直接拼接 BC。"
+        ]
+      },
+      "limitations_and_takeaways": {
+        "limitations": [
+          "**强依赖同构教师模型**：要求 4B 教师与 1B 学生共享动作表征且教师先经全量 SFT，难以直接迁移至异构或无教师场景。",
+          "**HIL 仅支持离散策略**：真机人机协同仅基于 ReOPD-OFT 离散空间实现，尚未适配 ReOPD-Flow 连续流匹配策略。",
+          "**切换调度需人工预设**：主从切换点与陡度按固定进度表设定而非随成功率自适应调节，且实验均按单任务独立后训练。",
+          "**未覆盖本体与灵巧手**：仿真未输入本体感知状态，且仿真与真机均限于平行夹爪，尚未验证高自由度多指灵巧手任务。"
+        ],
+        "dexterous_hand_takeaways": [
+          "**赋能灵巧手高频推理**：4B 到 1B 剪枝结合 ReOPD 实现 2.1 倍提速与性能反超，为高实时多指闭环控制提供落地路径。",
+          "**化解手内操作信用难题**：灵巧手长程重抓常因末步滑落误罚前序良好接触，前期教师主导与冲突过滤可直接迁移借鉴。",
+          "**流匹配多指连续控制**：ReOPD-Flow 借助局部高斯去噪转移解析计算蒸馏信用，适配连续关节角与指尖力的流策略后训练。",
+          "**高效利用遥操纠错片段**：将 VR 接管动作赋批次最大优势并裁剪更新，为灵巧手真机遥操在线纠偏提供优于 BC 的方案。"
+        ],
+        "abstract_en": "In vision-language-action (VLA) post-training, reinforcement learning (RL) with sparse rewards can penalize valid intermediate actions in failed trajectories, slowing early convergence. On-policy distillation (OPD) provides dense teacher guidance but does not directly optimize task success and can constrain later improvements. We propose Reinforced On-Policy Distillation (ReOPD), which dynamically shifts priority from teacher guidance to environmental feedback and retains secondary credits only when they favor the same policy update direction as the leading signal. This supports rapid initial learning by the student policy and continued exploration to surpass the teacher. ReOPD supports both parallel discrete and flow-matching continuous action generation, instantiated as ReOPD-OFT and ReOPD-Flow. We further introduce HIL-ReOPD, which incorporates human-corrected trajectory segments alongside autonomous rollouts for efficient real-world robot learning. On LIBERO and RoboTwin 2.0 benchmarks, both instantiations converge rapidly and outperform RL-only training, with the resulting 1B student policies ultimately surpassing their corresponding 4B teachers in task performance. Across four real-world tasks on two robot embodiments, HIL-ReOPD improves task success and generalization over supervised fine-tuning and RL baselines, while the trained student policies achieve a 2.1x inference speedup over their teachers. Project page: https://zzzyzh.github.io/reopd.github.io/"
+      }
+    },
+    {
+      "paper_uid": "2026-12-18-2612.25745",
+      "index_in_day": 8,
+      "arxiv_id": "2612.25745",
+      "section": "expanded_embodied",
+      "sub_category": "通用操作与VLA基础模型",
+      "tags": [
+        "VLA",
+        "互联网视频预训练",
+        "3D手部动作提取",
+        "跨视角跨本体迁移",
+        "灵巧手操作",
+        "扩散动作专家"
+      ],
+      "is_backfill": false,
+      "key_figures": [
+        {
+          "figure_id": "Figure 2",
+          "role": "pipeline",
+          "url": "https://arxiv.org/html/2612.25745v1/data_pipeline_v40.png",
+          "caption": "Figure 2 : Automated Internet video data preprocessing pipeline of Web-VLA. Starting from 1.5M hours of raw in-the-wild Internet videos, the pipeline sequentially performs coarse-grained manipulation clip extraction, event-level fine segmentation and 3D reconstruction, and quali…"
+        },
+        {
+          "figure_id": "Figure 3",
+          "role": "pipeline",
+          "url": "https://arxiv.org/html/2612.25745v1/stage1_dataset_overview.png",
+          "caption": "Figure 3 : Overview of the Stage 1 in-the-wild Internet manipulation dataset. (a) Action–Object Distribution : over episodes with explicit action–object tags, the inner ring denotes broad action shares, the outer ring shows dominant interacted object shares within each action, a…"
+        }
+      ],
+      "tldr_and_rating": {
+        "tldr": "从150万小时野生视频提炼8.5万小时3D手部动作数据，以统一动作空间与三阶段训练大幅提升双臂及灵巧手OOD泛化。",
+        "stars": 4,
+        "rating_reason": "以8.5万小时第三视角野生视频验证显式3D动作预训练互补增益，并获RoboTwin 2.0榜首与双臂/22-DoF灵巧手真机OOD验证。"
+      },
+      "metadata": {
+        "title_en": "Web-VLA: Pretraining Generalist Vision-Language-Action Models on In-the-Wild Internet Videos",
+        "title_zh": "Web-VLA：基于野生互联网视频的通用视觉-语言-动作模型预训练",
+        "authors": [
+          "Feng Jiang",
+          "YuAn Wang",
+          "Yuntian Wang",
+          "Yue Zhang",
+          "Shawn Xie",
+          "Yu Sun",
+          "Yifan Xie",
+          "Qian Li",
+          "Ruijun Zhang",
+          "Siyuan Ma",
+          "Xueyu Song",
+          "Yunpeng Mei",
+          "Yuanqi Yao",
+          "Jasper Lu",
+          "Zhenhao Shen",
+          "Haocheng Wang",
+          "Jinzhong Gu",
+          "Jiaqi Liang",
+          "Ruihai Wu"
+        ],
+        "affiliations": [
+          "北京大学",
+          "字节跳动",
+          "加州大学伯克利分校"
+        ],
+        "published_date": "2026-12-16",
+        "source_type": "arxiv_html",
+        "links": {
+          "arxiv_abs": "https://arxiv.org/abs/2612.25745",
+          "arxiv_html": "https://arxiv.org/html/2612.25745",
+          "arxiv_pdf": "https://arxiv.org/pdf/2612.25745",
+          "project": "https://fffstrong.github.io/Web-VLA/",
+          "code": null,
+          "weights": null
+        },
+        "open_source": {
+          "has_code": false,
+          "has_weights": false,
+          "has_project": true,
+          "status_note": "已公开项目主页，未披露开源代码、模型权重及数据集链接"
+        }
+      },
+      "motivation": {
+        "pain_points": [
+          "**机器人数据采集受限**：遥操作、手持接口及第一视角人手采集成本高、场景封闭，难以覆盖开放世界长尾物体与交互技能。",
+          "**野生视频动作提取困难**：互联网视频多为非受控第三视角且充斥无关片段，稳定提取3D手部动作监督并应对遮挡跳变极具挑战。",
+          "**跨视角与跨本体迁移难**：现有方案多舍弃第三视角或依赖视角合成与运动学重定向，易引入伪影、级联误差并损失泛化性。"
+        ],
+        "core_insight": "不依赖视角合成或显式运动学重定向，而是通过粗到细自动化流水线从海量第三视角野生视频中提炼8.5万小时3D手部动作监督；再借助互斥槽位的统一状态-动作空间与三阶段渐进训练，将开放世界手物交互先验直接迁移至第一视角与异构机器人控制。"
+      },
+      "methodology": {
+        "overview": "- **粗到细野生数据提炼**：结合TransNet V2、ActionFilter与ActionLoc+Gemini 2.5 Pro切分事件，并行以WiLoR、Depth Anything 3及BA重建3D手势与相机轨迹。\n- **双层质检与长尾重采样**：过滤轨迹跳变片段并以帧级掩码保留局部有效步，融合语义聚类与动作-物体分类体系稀有度重采样，蒸馏8.5万小时数据。\n- **统一跨本体策略架构**：基于VITRA耦合PaliGemma-2 3B与共享DiT-Base，通过互斥物理槽位、7类接口嵌入与有效性掩码兼容双臂及灵巧手。\n- **三阶段渐进训练范式**：先在野生视频预训练3D交互先验，再经异构开源数据与10%回放中期对齐，最后由Astra通过RSI自动搜索最优微调配比。",
+        "io_spec": "- **输入**：单/多视角RGB图像 $\\mathbf{o}_t$、含本体标识/任务/帧率/相机列表的结构化指令 $\\ell$、212维统一本体状态 $\\mathbf{s}_t$ 与有效性掩码，以及7类离散控制接口嵌入 $e$。\n- **输出**：由共享DiT-Base经DDIM迭代去噪生成的未来 $H$ 步连续动作块 $\\mathbf{A}_t \\in \\mathbb{R}^{H \\times 192}$。\n- **动作空间/频率**：192维互斥槽位涵盖102维人手（腕部增量+双侧15个MANO关节角）、机械臂关节/末端位姿、平行夹爪 $[128,130)$ 与灵巧手关节 $[130,174)$；阶段一视频为30 FPS，指令编码各本体原生帧率。",
+        "training_mechanism": "- **阶段一野生动作预训练**：冻结SigLIP，先训DiT再解冻语言主干差分微调；以当前相机系消除相机运动漂移，并施加视角透视与3D手部同步增强。\n- **阶段二异构中期对齐**：保持视觉冻结与渐进解冻策略，混训第一视角人手30%、真机40%、仿真20%及10%阶段一回放，激活机器人槽位并防遗忘。\n- **阶段三Astra驱动RSI后训练**：全参解冻模型，基于Qwen3-VL-Embedding-2B构建三级检索树，由Astra按验证反馈自顶向下优化多源微调配比。",
+        "data_and_metrics": "- **阶段一野生语料**：从150万小时提炼85,242.59小时（保留率5.68%），含4,187万片段，第三视角占63.5%，覆盖36类场景与6,997种动作-物体组合。\n- **阶段二多域语料**：从2万小时精选8,852.26小时开源数据，含4,952.55小时人手、3,205.12小时29个真机库与694.59小时InternData-A1仿真。\n- **基准与评测指标**：仿真测RoboTwin 2.0 50任务Clean/Random(C2R)成功率（各100次）；真机测PiPER与Sharpa三类OOD扰动平均成功率（各20次）。"
+      },
+      "formulas_and_algorithm": {
+        "key_formulas": [
+          {
+            "name": "掩码扩散去噪损失",
+            "latex": "\\mathcal{L}_{\\text{diff}}=\\mathbb{E}_{\\boldsymbol{\\epsilon},\\,k}\\!\\left[\\frac{\\left\\|\\mathbf{M}_{t}\\odot\\left(\\hat{\\boldsymbol{\\epsilon}}_{\\theta}(\\mathbf{A}_{t}^{(k)},k,\\mathbf{c}_{t})-\\boldsymbol{\\epsilon}\\right)\\right\\|_{2}^{2}}{\\|\\mathbf{M}_{t}\\|_{1}}\\right]",
+            "explanation": "在192维统一动作块上仅对有效性掩码 $\\mathbf{M}_t$ 激活的本体槽位与有效时间步计算均方去噪误差，屏蔽未激活本体、单手闲置维及瞬时遮挡帧。"
+          },
+          {
+            "name": "当前相机系手部姿态变换",
+            "latex": "{}^{C_{t}}\\mathbf{T}_{h,t+i}=\\left({}^{W}\\mathbf{T}_{C_{t}}\\right)^{-1}{}^{W}\\mathbf{T}_{C_{t+i}}\\,{}^{C_{t+i}}\\mathbf{T}_{h,t+i}",
+            "explanation": "利用BA联合优化后的逐帧相机外参将未来第 $t+i$ 帧手部3D位姿统一映射至当前观测相机坐标系 $C_t$，消除野生视频机位或手持移动引起的轨迹漂移。"
+          },
+          {
+            "name": "双分支分布重采样权重",
+            "latex": "w_{x}=0.6\\,\\frac{q_{x}}{\\bar{q}}+0.4\\,\\frac{t_{x}}{\\bar{t}}",
+            "explanation": "按语料全局均值归一化后线性融合多模态语义聚类稀有度 $q_x$ 与动作-物体层级分类稀有度 $t_x$，通过幂律降权高频日常行为以平衡长尾技能分布。"
+          }
+        ],
+        "reward_or_loss_design": "- **策略主监督（掩码扩散损失）**：仅在 $\\mathbf{M}_t=1$ 的有效本体槽位与非遮挡时间步上回归高斯噪声，并按 $\\|\\mathbf{M}_t\\|_1$ 归一化以均衡不同自由度本体的梯度尺度。\n- **数据探针辅助损失**：ActionFilter与独立视角分类器采用二元交叉熵损失；ActionLoc使用Focal Loss区分前景动作并配合1D DIoU Loss回归起止边界偏移。\n- **后训练配比优化目标**：阶段三不修改策略损失形式，由Astra以验证集任务成功反馈作为RSI外层优化信号，自顶向下更新三级检索树的多源数据混合权重。",
+        "pseudocode": ""
+      },
+      "experiments": {
+        "simulators": [
+          "RoboTwin 2.0 (Aloha-AgileX)"
+        ],
+        "real_world_platforms": [
+          "PiPER 双臂平行夹爪平台",
+          "Sharpa 双臂灵巧手平台"
+        ],
+        "hand_models": [
+          "Sharpa Wave (22-DoF)"
+        ],
+        "baselines_comparison": [],
+        "key_quantitative_results": "| 场景/平台 | 本文方法 | 最强基线 | 关键提升 |\n| --- | --- | --- | --- |\n| RoboTwin 2.0 (Clean / C2R / Avg) | 85.10% / 76.22% / 80.66% | SLA (C2R降幅-13.62%) / π0.5 (-24.66%) | C2R与均值均居榜首，C2R降幅仅-8.88% |\n| PiPER 真机5任务 OOD 均值 | 67.0% | π0.5: 53.3% | +13.7%（5任务全面提升+8.4%~+18.4%） |\n| PiPER 未见物体 / 桌面纹理 / 光照 | 70.0% / 65.0% / 66.0% | π0.5: 51.0% / 54.0% / 55.0% | +19.0% / +11.0% / +11.0% |\n| Sharpa 灵巧手3任务 OOD 均值 | 56.7% | π0.5: 38.9% | +17.8%（叠衣71.7%、喷水55.0%、拧盖43.3%） |\n| Sharpa 未见物体 / 桌面纹理 / 光照 | 56.7% / 60.0% / 53.3% | π0.5: 31.7% / 41.7% / 43.3% | +25.0% / +18.3% / +10.0% |\n\n- **灵巧手与未见物体增益最大**：22-DoF Sharpa灵巧手OOD总增益（+17.8%）高于双臂夹爪（+13.7%），未见物体维度最高提升25.0%，印证人手预训练对精细操作与物体泛化的迁移优势。\n- **抗域偏移衰减显著更低**：RoboTwin 2.0仅用Clean数据微调即达76.22% C2R成功率，较从头训练（38.80%）近乎翻倍，且Clean到Random性能衰减远小于SLA与π0.5。",
+        "ablation_findings": [
+          "**第三视角贡献超七成**：删去第三视角后C2R由65.02%降至57.06%，证实开放场景与物体多样性比视角对齐更关键。",
+          "**三阶段级联互补增益**：单阶段一54.24%略超阶段二53.76%，级联达65.02%，叠加Astra RSI后跃升至76.22%。",
+          "**中期回放抑制先验遗忘**：阶段二移除10%野生视频回放，C2R由76.22%跌至68.44%（-7.78%），凸显持续保鲜泛化先验的价值。"
+        ]
+      },
+      "limitations_and_takeaways": {
+        "limitations": [
+          "**缺乏力触觉精细监督**：纯视觉3D手部重建缺少接触力信息，拧瓶盖（43.3%）与插管（41.7%）等强接触任务成功率仍偏低。",
+          "**数据管线与闭源依赖重**：150万小时视频仅留存5.68%且依赖Gemini 2.5 Pro标注，算力成本高且尚未开源数据与权重。",
+          "**真机评测覆盖面有限**：真机仅单因素对比π0.5，尚未验证复合OOD扰动、长程技能组合及与最新灵巧手基线的横向比较。"
+        ],
+        "dexterous_hand_takeaways": [
+          "**免重定向跨本体迁移**：借互斥槽位与掩码共存MANO人手与22-DoF灵巧手关节，避开重定向误差仍获+17.8% OOD增益。",
+          "**灵巧手更受益人手先验**：22-DoF灵巧手未见物体提升25.0%高于夹爪（19.0%），证明野生3D人手数据是灵巧手预训练富矿。",
+          "**低成本数据配比范式**：无需昂贵穿戴采集，用第三视角野生预训练配10%回放与百条真机遥操，即可显著提升灵巧手泛化。"
+        ],
+        "abstract_en": "Generalist Vision-Language-Action (VLA) models remain bottlenecked by manipulation data scale and diversity: robot-aligned sources such as teleoperation, handheld interfaces, and curated egocentric recordings ease domain alignment but face high collection cost and limited scene coverage, whereas open Internet videos offer rich objects, scenes, and skills yet consist largely of uncontrolled third-person footage, challenging action supervision extraction and cross-viewpoint, cross-embodiment transfer. We present Web-VLA to systematically investigate whether third-person-rich in-the-wild Internet videos provide effective, complementary supervision for VLA action pretraining. We build an automated curation pipeline integrating coarse-to-fine manipulation clip extraction, 3D hand motion estimation, quality filtering, and distribution resampling to distill 85K hours of pretraining data with explicit action supervision from 1.5M hours of raw videos. Within a unified state-action space, Web-VLA follows a three-stage training paradigm: action pretraining on the 85K-hour Internet corpus, heterogeneous mid-training on open-source egocentric human, real-robot, and simulation trajectories to bridge toward physical robot control, and downstream adaptation via agent-guided recursive self-improvement (RSI) that optimizes multi-source fine-tuning mixtures from task feedback. Ablations show that even atop large-scale egocentric human and robot data, third-person-dominated Internet pretraining yields substantial complementary gains across domain gaps. Web-VLA achieves a 76.22% mean success rate on RoboTwin 2.0 C2R---ranking first among evaluated VLA methods---and consistently outperforms $π_{0.5}$ in real-world out-of-distribution evaluations across tabletop arm and dexterous hand platforms. Project page: https://fffstrong.github.io/Web-VLA/."
+      }
+    },
+    {
+      "paper_uid": "2026-12-18-2612.26902",
+      "index_in_day": 9,
+      "arxiv_id": "2612.26902",
+      "section": "expanded_embodied",
+      "sub_category": "具身推理与Robot-Use Agent",
+      "tags": [
+        "Robot-Use Agent",
+        "全双工流式执行",
+        "3D证据契约",
+        "双通道控制",
+        "免训练零样本",
+        "VLM与VLA协同"
+      ],
+      "is_backfill": false,
+      "key_figures": [],
+      "tldr_and_rating": {
+        "tldr": "提出全双工行流式双通道 RUA 运行时，以提交时 3D 证据契约化解时间尺度倒挂，实现免重训、无特权状态的实时动态操控。",
+        "stars": 4,
+        "rating_reason": "首创提交时 3D 证据契约与流中 SSE 抢占机制化解时间尺度倒挂，在双 MuJoCo 仿真平台 145 任务与 20 Hz 动态扰动下完成充分验证。"
+      },
+      "metadata": {
+        "title_en": "StreamRUA: Full-Duplex Streaming Robot-Use Agents",
+        "title_zh": "StreamRUA：全双工流式机器人操控智能体",
+        "authors": [
+          "Lin Yao",
+          "Jian Ma",
+          "Junbiao Zhang",
+          "Yuanzhe Lan",
+          "Nuo Sun",
+          "Rui Wang",
+          "Xiaohan Yi",
+          "Shizhao Sun"
+        ],
+        "affiliations": [
+          "上海交通大学计算机学院",
+          "中关村学院"
+        ],
+        "published_date": "2026-12-16",
+        "source_type": "arxiv_html",
+        "links": {
+          "arxiv_abs": "https://arxiv.org/abs/2612.26902",
+          "arxiv_html": "https://arxiv.org/html/2612.26902",
+          "arxiv_pdf": "https://arxiv.org/pdf/2612.26902",
+          "project": null,
+          "code": null,
+          "weights": null
+        },
+        "open_source": {
+          "has_code": false,
+          "has_weights": false,
+          "has_project": false,
+          "status_note": "已开源代码、日志与评测框架，无新增训练权重"
+        }
+      },
+      "motivation": {
+        "pain_points": [
+          "**半双工阻塞导致响应迟滞**：现有 RUA 需等待完整脚本或 JSON 队列生成后才执行，遇扰动只能整队作废，难以适应动态场景。",
+          "**物理执行引发时间尺度倒挂**：SSE 指令 0.2 s 即可传完，首行执行却需 1.5–3.5 s，排队指令在物体漂移或改道后极易失效。",
+          "**桌面流式风控难适配三维物理**：机械臂自遮挡易误触像素监控，且半空无支撑松爪不可逆，直接移植桌面端流式机制存在安全风险。"
+        ],
+        "core_insight": "将流式到达的每行 DSL 指令视为待核验的推测候选，在交付控制器的提交瞬间依据实时 3D 物体追踪与本体感知执行证据契约校验。通过区分小漂移静默重绑定、大偏移或人工改道即刻断开 SSE 抢占以及释放前净空门控，将桌面级亚秒流式范式安全适配至 3D 物理操控。"
+      },
+      "methodology": {
+        "overview": "- **版本化场景表与行流式双通道 DSL**：单异步循环并发衔接 SSE 逐行解析与 20 Hz 物理控制；事件/周期刷新的 SAM3 场景表以 `o<id>:<inc>` 追踪物体，驱动 Lane A 几何原语与 Lane B 冻结 $\\pi_{0.5}$ 技能。\n- **提交时 3D 证据契约与静默重绑定**：每条缓冲指令绑定规划轮次与场景快照，提交前核验实时 3D 追踪与本体状态；局部微漂移就地更新位姿并按 20 Hz 轮询缓存表，零次唤醒 VLM。\n- **流中抢占与释放前不可逆门控**：遇超 6.0 cm 跳变、空抓/滑脱/卡滞本体反射或人工指令改道时，50 ms 看门狗触发 `aclose()` 断开 SSE 并清空队列；释放门控拦截支撑面上方超 8.5 cm 的 `open` 并保爪。\n- **自适应双速思考与跨平台原语**：仅在首轮、故障恢复、抢占或阶段切换后开启低强度推理，平稳续行关闭思考以压低延迟；面向 RoboSuite 扩展无夹爪平面擦拭、孔柱对准与桌面暂存三类非特权几何原语。",
+        "io_spec": "- **输入**：带黄色 Set-of-Mark 标记的主视角 RGB、腕部 RGB、非特权 SAM3 RGB-D 场景表、本体状态（末端位姿、夹爪宽度与夹持标志）、近期动作回执与反馈。\n- **输出**：换行分隔的精简双通道 DSL 指令流（含几何原语、带步数上限的 VLA 技能调用及只读查询指令），单轮最多 6 行。\n- **动作空间/频率**：未修改的 7D 平行夹爪或 6D 无夹爪 OSC_POSE 控制，物理与本体更新频率 20 Hz；Lane B 以 5 步可中断块调用冻结 $\\pi_{0.5}$。",
+        "training_mechanism": "- **完全免训练运行时编排**：直接接入冻结前沿 VLM（主实验 DeepSeek-V4.1-Flash-1214，跨协议测试 GPT-6.3-Astra）、本地 SAM3 与冻结 openpi $\\pi_{0.5}$，无需策略重训或学生蒸馏。\n- **零特权状态与底层继承**：不读取仿真器真值位姿，不保留跨回合记忆；复用 FlashRUA 的本体反射、RGB-D 质心估计与偏心偏移追踪，叠加提交时证据契约控制层。\n- **跨仿真器纯几何适配**：LIBERO 系列启用几何+$\\pi_{0.5}$ 双通道；RoboSuite 1.5 关闭 VLA 通道，仅依赖深度几何拓扑与末端自由度自动激活对应原语。",
+        "data_and_metrics": "- **多场景评测基准**：覆盖 20 Hz 实时漂移/大位移/人工改道动态套件（Spatial-Swap）、80 任务 LIBERO-PRO、40 任务标准 LIBERO 与 25 任务跨仿真器 RoboSuite 1.5。\n- **六时钟延迟剖析**：沿用并扩展 Six-Clock 指标，分别计量扫描后首次运动时间 TTFM 及 `obs`、`stream`、`disp`、`phys_resp`、`exec`、`fb` 六段逐动作延迟。\n- **鲁棒性与交互指标**：记录任务成功率 SR、平均墙钟时间、VLM 调用轮数、JIT 重绑定/队列失效/流中抢占次数、改道动作延迟与安全门控拦截次数。"
+      },
+      "formulas_and_algorithm": {
+        "key_formulas": [
+          {
+            "name": "提交时逐行 3D 证据契约漂移容差",
+            "latex": "d = \\|\\mathbf{c}_{\\text{live}} - \\mathbf{c}_{\\text{plan}}\\|_2 \\le \\delta_{\\text{rebind}}(c_j)",
+            "explanation": "在提交瞬间校验目标物体当前 3D 中心与规划快照间的欧氏漂移 $d$；低于原语专属容差（抓取 3.5 cm、预放置/支撑 5.5 cm、预抓取/把手/引用技能 6.0 cm）即静默就地重绑定，超限则撤销轮次重规划。"
+          },
+          {
+            "name": "无视角偏差 RGB-D 三维质心估计",
+            "latex": "\\mathbf{c} = \\left(\\frac{1}{2}(p_{5,x} + p_{95,x}),\\; \\frac{1}{2}(p_{5,y} + p_{95,y}),\\; \\operatorname{median}(\\mathcal{P}_z)\\right)",
+            "explanation": "取反投影点云 $\\mathcal{P}$ 水平 5% 与 95% 分位中点及高度中位数作为物体 3D 中心，消除单视角深度点云的视角偏置，并支撑后续抓取偏心偏移 $\\Delta_{\\text{grasp}}$ 补偿。"
+          },
+          {
+            "name": "释放前支撑面净空安全门控",
+            "latex": "e_z - z_{\\text{top}} > h_{\\max} = 8.5\\,\\text{cm}",
+            "explanation": "当夹持物体且末端相对支撑面顶部高度超出 8.5 cm（或横向偏离超 14.0 cm）时，安全门控拦截不可逆的 open 指令并触发 hold_grasp 保爪与队列清空。"
+          }
+        ],
+        "reward_or_loss_design": "- **无神经网络训练损失与 RL 奖励**：采用冻结 VLM 与冻结 $\\pi_{0.5}$ 运行时编排架构，不涉及策略参数反向传播或强化学习奖励更新。\n- **提交时证据准入判据**：联合校验目标可见性、版本号一致、观测时效（$\\le 120$ s）与 3D 漂移容差 $\\delta_{\\text{rebind}}$，分流至静默重绑定或流中抢占。\n- **双阶段确定性安全门控**：解析时亚毫秒校验工作空间与位移边界；提交时对持物 `open` 施加 8.5 cm 高度与 14.0 cm 横向硬拦截。\n- **底层比例跟踪与轻触判定**：Lane A 以限幅比例速度 $\\mathbf{v}=\\operatorname{clip}(18(\\mathbf{p}^*-\\mathbf{p}_{\\text{eef}}),\\pm v_{\\max})$ 伺服目标，以连续 4 拍微位移判定支撑面接触就位。",
+        "pseudocode": ""
+      },
+      "experiments": {
+        "simulators": [
+          "MuJoCo (LIBERO / LIBERO-PRO)",
+          "MuJoCo (RoboSuite 1.5)"
+        ],
+        "real_world_platforms": [
+          "无真机验证（纯仿真评测）"
+        ],
+        "hand_models": [
+          "未涉及灵巧手（Franka Panda 7D 平行夹爪与 6D 无夹爪末端）"
+        ],
+        "baselines_comparison": [],
+        "key_quantitative_results": "| 场景/平台 | 本文方法 | 最强基线 | 关键提升 |\n| :--- | :--- | :--- | :--- |\n| 20 Hz 漂移 2.9 cm (N=10) | SR 50.0% / 失效 0 / 3.30 轮 | 全局失效基线 50.0% / 失效 22 / 6.60 轮 | 队列失效 22→0，规划轮数减半 |\n| 8.7 cm 大位移 (N=5) | SR 60.0% (3/5)，抢占 4 次 | 开环流式 0.0% (0/5) | SR +60.0 pp，避免过期空抓 |\n| 20 Hz 人工改道 (N=10) | 0.41 s (off) / 1.26 s (low) | 无看门狗阻塞基线 8.09 s | 改道动作延迟降 19.6×，接入 <1 ms |\n| LIBERO-PRO 80 任务 | SR 63.8% (4.36 轮 / 25.7 s) | Fast-RUA 60.0% (26.0 轮 / 460.7 s) | SR +3.8 pp 且提速 17.9×（较前作 FlashRUA 提速 7.3×） |\n| 标准 LIBERO 40 任务 | SR 62.5% (state=0 / 29.9 s) | Fast-RUA 72.5% (state=1 / 269.3 s) | 同类 RUA 交互轮数与墙钟降近一个数量级 |\n| RoboSuite 1.5 (25 任务) | SR 92.0% (纯 Lane A / 58.4 s) | Robo-Harness K1 56.0% (685.2 s) | SR +36.0 pp 且提速 11.7×，突破 Nut 与 Wipe |\n\n- **亚秒响应与精度帕累托最优**：无思考模式扫描后 TTFM 低至 290.9 ms；在 LIBERO-PRO 80 上以 25.7 s 墙钟超越 7 个外部基线，独立 $\\pi_{0.5}$ 仅 17.5%。\n- **动态归因清晰**：50 ms 看门狗将改道接入延迟由 6754.8 ms 压至 <1 ms，叠加无思考流式抢占实现 0.41 s 端到端动作切换。",
+        "ablation_findings": [
+          "**流式与自适应思考**：无思考纯流式提速 1.66×；自适应思考在保持 80% 成功率下将墙钟压缩至 9.73 s。",
+          "**视觉插件与双通道**：移除 SAM3 使成功率归零；去除 π0.5 通道使 Goal 降 15.0 pp、规划轮数增 1.48×。",
+          "**安全门控与跨协议泛化**：去提示压力测试下门控拦截 9 次半空释放；零改动切至 GPT-6.3-Astra 可端到端跑通。"
+        ]
+      },
+      "limitations_and_takeaways": {
+        "limitations": [
+          "**缺乏真实物理硬件验证**：全部实验仅在 MuJoCo 仿真中完成，尚未经受真机相机标定漂移、网络抖动与真实接触动力学考验。",
+          "**同步扫描阻塞事件循环**：SAM3 扫描与 20 Hz 休眠仍同步阻塞主循环，首轮冷扫描延迟（中位 1.41 s）未计入 TTFM。",
+          "**门控粒度与技能泛化受限**：释放门控仅校验末端而非物体底面，且不约束 π0.5 内部夹爪，Long-10 成功率止步 30.0%。",
+          "**部分基准样本与设定受限**：动态扰动（N=5–10）与跨模型测试规模较小，标准 LIBERO 外部基线初始状态与本文不一致。"
+        ],
+        "dexterous_hand_takeaways": [
+          "**多指接触态证据契约**：灵巧手操作中手指微滑与位姿微偏高频发生，可借鉴提交时核验，以触觉与编码器静默重绑定替代重规划。",
+          "**不可逆松手与力控门控**：多指抓取转换与放置阶段可引入接触力与支撑面净空门控，拦截高层 VLM 遗漏预降导致的半空脱手。",
+          "**双通道解耦规划与精操**：将长程语义决策交由流式 VLM，将手内重定位或铰接接触子技能委派给可中断底层策略块执行。"
+        ],
+        "abstract_en": "Robot-Use Agents (RUAs) generalize zero-shot across manipulation tasks but idle while generating full plans. Porting sub-second desktop command streaming to 3D robotics fails under time-scale inversion: token streaming finishes in about 0.2 s whereas Line 1 executes for 1.5-3.5 s, leaving queued commands stale whenever objects move, grasps slip, or humans redirect the goal. We present StreamRUA, a line-streaming dual-lane RUA runtime over unmodified OSC_POSE control without privileged state or policy retraining. Built on FlashRUA's perception, reflexes, and frozen pi0.5 interface, StreamRUA validates every buffered line at commit time against live 3D object tracks and proprioception: small drifts trigger silent pose re-binding, larger shifts or overrides close the SSE stream (aclose()) and replan, and a release gate blocks unsupported drops. StreamRUA reaches 290.9 ms post-scan Time-to-First-Motion without thinking, eliminates paced 20 Hz drift invalidations (22 to 0), cuts paced override latency from 8.09 s to 0.41 s, and achieves 63.8% on LIBERO-PRO (80 tasks, 25.7 s), 62.5% on standard LIBERO (40), and 92.0% on RoboSuite 1.5 (25)."
+      }
+    }
+  ]
+}
