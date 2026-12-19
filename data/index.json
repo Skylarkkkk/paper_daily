@@ -1,8 +1,19 @@
 {
-  "updated_at": "2026-12-18T09:45:34+08:00",
-  "total_days": 12,
-  "total_papers": 107,
+  "updated_at": "2026-12-19T09:45:53+08:00",
+  "total_days": 13,
+  "total_papers": 117,
   "dates": [
+    {
+      "date": "2026-12-19",
+      "edition_type": "saturday",
+      "total_papers": 10,
+      "dexterous_count": 5,
+      "expanded_count": 5,
+      "open_source_count": 2,
+      "five_star_count": 3,
+      "trend_preview": "- **具身智能体（RUA）向底层策略合成与高效 RL 后训练演进**：从 WISP 直接由 VLM 编写灵巧手神经网络权重、GrimoDex 融合触觉与物理先验实现跨本体灵巧操作，到 PEAR-Go 削减 80% RUA 后训练与推理 Token 成本，大模型操控机器人正...",
+      "has_weekly_spotlight": false
+    },
     {
       "date": "2026-12-18",
       "edition_type": "weekday",

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T09:45:34+08:00",
+  "updated_at": "2026-12-19T09:45:53+08:00",
   "entries": [
     {
       "arxiv_id": "2612.07741",
@@ -749,6 +749,76 @@
       "normalized_title": "streamrua:full-duplexstreamingrobot-useagents",
       "title_en": "StreamRUA: Full-Duplex Streaming Robot-Use Agents",
       "pushed_date": "2026-12-18"
+    },
+    {
+      "arxiv_id": "2612.29333",
+      "normalized_url": "https://arxiv.org/abs/2612.29333",
+      "normalized_title": "wisp:dexterousmanipulationpoliciesfromscratchviaweightspaceprogramming",
+      "title_en": "WISP: Dexterous Manipulation Policies from Scratch via Weight Space Programming",
+      "pushed_date": "2026-12-19"
+    },
+    {
+      "arxiv_id": "2612.28344",
+      "normalized_url": "https://arxiv.org/abs/2612.28344",
+      "normalized_title": "grimodex:howfarcanrobot-useagentsreachincross-embodimentdexterousmanipulation?",
+      "title_en": "GrimoDex: How Far Can Robot-Use Agents Reach in Cross-Embodiment Dexterous Manipulation?",
+      "pushed_date": "2026-12-19"
+    },
+    {
+      "arxiv_id": "2612.28310",
+      "normalized_url": "https://arxiv.org/abs/2612.28310",
+      "normalized_title": "pianodream:sample-efficientdexterouspianoplayingthroughdifferentiableworldmodels",
+      "title_en": "PianoDream: Sample-Efficient Dexterous Piano Playing through Differentiable World Models",
+      "pushed_date": "2026-12-19"
+    },
+    {
+      "arxiv_id": "2612.23185",
+      "normalized_url": "https://arxiv.org/abs/2612.23185",
+      "normalized_title": "human,meta-human,humanoid:onesmallsteptowardscalingwhole-bodydexteroushumanoiddatafromthird-personvideos",
+      "title_en": "Human, Meta-Human, Humanoid: One Small Step Toward Scaling Whole-Body Dexterous Humanoid Data from Third-Person Videos",
+      "pushed_date": "2026-12-19"
+    },
+    {
+      "arxiv_id": "2612.24999",
+      "normalized_url": "https://arxiv.org/abs/2612.24999",
+      "normalized_title": "hierarchicalpolicylearningfordexterousmanipulation:statusandfuture",
+      "title_en": "Hierarchical Policy Learning for Dexterous Manipulation: Status and Future",
+      "pushed_date": "2026-12-19"
+    },
+    {
+      "arxiv_id": "2612.29272",
+      "normalized_url": "https://arxiv.org/abs/2612.29272",
+      "normalized_title": "dexloop:ascalable,generalizable,asynchronouslearningsystemforreal-worldrobotpost-training",
+      "title_en": "DexLoop: A Scalable, Generalizable, Asynchronous Learning System for Real-World Robot Post-Training",
+      "pushed_date": "2026-12-19"
+    },
+    {
+      "arxiv_id": "2612.29072",
+      "normalized_url": "https://arxiv.org/abs/2612.29072",
+      "normalized_title": "pear-go:learningtouserobotsefficiently",
+      "title_en": "PEAR-Go: Learning to Use Robots Efficiently",
+      "pushed_date": "2026-12-19"
+    },
+    {
+      "arxiv_id": "2612.29037",
+      "normalized_url": "https://arxiv.org/abs/2612.29037",
+      "normalized_title": "directact:actionexpertscanjustpredicttheactionchunkwithoutdenoising",
+      "title_en": "DirectAct: Action Experts Can Just Predict the Action Chunk without Denoising",
+      "pushed_date": "2026-12-19"
+    },
+    {
+      "arxiv_id": "2612.29375",
+      "normalized_url": "https://arxiv.org/abs/2612.29375",
+      "normalized_title": "wamology:whatmattersinworldactionmodeling",
+      "title_en": "WAMology: What Matters in World Action Modeling",
+      "pushed_date": "2026-12-19"
+    },
+    {
+      "arxiv_id": "2612.29055",
+      "normalized_url": "https://arxiv.org/abs/2612.29055",
+      "normalized_title": "ura:universalreal-worldadaptationforhumanoidmotiontrackinginminutes",
+      "title_en": "URA: Universal Real-World Adaptation for Humanoid Motion Tracking in Minutes",
+      "pushed_date": "2026-12-19"
     }
   ]
 }
