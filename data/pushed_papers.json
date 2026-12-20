@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T09:45:53+08:00",
+  "updated_at": "2026-12-20T09:48:13+08:00",
   "entries": [
     {
       "arxiv_id": "2612.07741",
@@ -819,6 +819,76 @@
       "normalized_title": "ura:universalreal-worldadaptationforhumanoidmotiontrackinginminutes",
       "title_en": "URA: Universal Real-World Adaptation for Humanoid Motion Tracking in Minutes",
       "pushed_date": "2026-12-19"
+    },
+    {
+      "arxiv_id": "2612.20951",
+      "normalized_url": "https://arxiv.org/abs/2612.20951",
+      "normalized_title": "agencode:agentssynthesizegeneralizablelow-levelcodepoliciesfordexterousmanipulationandhumanoidcontrol",
+      "title_en": "AGenCode: Agents Synthesize Generalizable Low-Level Code Policies for Dexterous Manipulation and Humanoid Control",
+      "pushed_date": "2026-12-20"
+    },
+    {
+      "arxiv_id": "2612.28251",
+      "normalized_url": "https://arxiv.org/abs/2612.28251",
+      "normalized_title": "ego2robot:generatingobject-centricrobotdemonstrationsfromegocentricvideoswithastra",
+      "title_en": "Ego2Robot: Generating Object-Centric Robot Demonstrations from Egocentric Videos with Astra",
+      "pushed_date": "2026-12-20"
+    },
+    {
+      "arxiv_id": "2612.25287",
+      "normalized_url": "https://arxiv.org/abs/2612.25287",
+      "normalized_title": "ruabench:areal-timedynamicmanipulationbenchmarkforrobot-useagents",
+      "title_en": "RUABench: A Real-Time Dynamic Manipulation Benchmark for Robot-Use Agents",
+      "pushed_date": "2026-12-20"
+    },
+    {
+      "arxiv_id": "2612.22550",
+      "normalized_url": "https://arxiv.org/abs/2612.22550",
+      "normalized_title": "agenticcontrollerdesignfromquantitativeandnatural-languagefeedback",
+      "title_en": "Agentic Controller Design from Quantitative and Natural-Language Feedback",
+      "pushed_date": "2026-12-20"
+    },
+    {
+      "arxiv_id": "2612.28923",
+      "normalized_url": "https://arxiv.org/abs/2612.28923",
+      "normalized_title": "motif:alanguage-annotatedmotioncapturedatasetwithintegratedfingers",
+      "title_en": "MOTIF: A Language-Annotated Motion Capture Dataset with Integrated Fingers",
+      "pushed_date": "2026-12-20"
+    },
+    {
+      "arxiv_id": "2612.28879",
+      "normalized_url": "https://arxiv.org/abs/2612.28879",
+      "normalized_title": "native-rua:learningtouserobotsbeyondactionpolicies",
+      "title_en": "Native-RUA: Learning to Use Robots Beyond Action Policies",
+      "pushed_date": "2026-12-20"
+    },
+    {
+      "arxiv_id": "2612.29351",
+      "normalized_url": "https://arxiv.org/abs/2612.29351",
+      "normalized_title": "egocraft:arecipeforturninghumanexperienceintorobotskills",
+      "title_en": "EgoCraft: A Recipe for Turning Human Experience into Robot Skills",
+      "pushed_date": "2026-12-20"
+    },
+    {
+      "arxiv_id": "2612.29330",
+      "normalized_url": "https://arxiv.org/abs/2612.29330",
+      "normalized_title": "flowpolicyoptimizationwithsteerableediting",
+      "title_en": "Flow Policy Optimization with Steerable Editing",
+      "pushed_date": "2026-12-20"
+    },
+    {
+      "arxiv_id": "2612.29342",
+      "normalized_url": "https://arxiv.org/abs/2612.29342",
+      "normalized_title": "swiftwam:rollingmulti-horizonlatentworld-actionmodelsfromscratchforreal-timemanipulation",
+      "title_en": "SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation",
+      "pushed_date": "2026-12-20"
+    },
+    {
+      "arxiv_id": "2612.29411",
+      "normalized_url": "https://arxiv.org/abs/2612.29411",
+      "normalized_title": "whatyourpolicycannotsee:robotdatacurationviaobservabilityestimation",
+      "title_en": "What Your Policy Cannot See: Robot Data Curation via Observability Estimation",
+      "pushed_date": "2026-12-20"
     }
   ]
 }

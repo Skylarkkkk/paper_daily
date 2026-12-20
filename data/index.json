@@ -1,8 +1,19 @@
 {
-  "updated_at": "2026-12-19T09:45:53+08:00",
-  "total_days": 13,
-  "total_papers": 117,
+  "updated_at": "2026-12-20T09:48:13+08:00",
+  "total_days": 14,
+  "total_papers": 127,
   "dates": [
+    {
+      "date": "2026-12-20",
+      "edition_type": "sunday",
+      "total_papers": 10,
+      "dexterous_count": 5,
+      "expanded_count": 5,
+      "open_source_count": 2,
+      "five_star_count": 3,
+      "trend_preview": "- **Robot-Use Agent 迈向原生 RL 后训练与实时闭环评测**：从 `Native-RUA` 的在线 RL 后训练与 `AGenCode`/`ACTA` 的代码策略合成，到 `RUABench` 将推理延迟硬绑定物理时间，智能体驱动机器人正从离线提示词编排...",
+      "has_weekly_spotlight": true
+    },
     {
       "date": "2026-12-19",
       "edition_type": "saturday",
