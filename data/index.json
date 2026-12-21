@@ -1,8 +1,19 @@
 {
-  "updated_at": "2026-12-20T09:48:13+08:00",
-  "total_days": 14,
-  "total_papers": 127,
+  "updated_at": "2026-12-21T09:40:09+08:00",
+  "total_days": 15,
+  "total_papers": 133,
   "dates": [
+    {
+      "date": "2026-12-21",
+      "edition_type": "weekday",
+      "total_papers": 6,
+      "dexterous_count": 1,
+      "expanded_count": 5,
+      "open_source_count": 2,
+      "five_star_count": 0,
+      "trend_preview": "- **接触密集操作的显式物理与力觉回归**：从 ForceLab 的多步力觉 MoE 融合（GR00T N1.7 提升 23.5 pp）到 WorldRUA 的显式几何/物体状态干跑校验，具身模型正补齐精细接触与装配的物理感知短板。\n- **高速闭环训练底座成为策略迭代关...",
+      "has_weekly_spotlight": false
+    },
     {
       "date": "2026-12-20",
       "edition_type": "sunday",

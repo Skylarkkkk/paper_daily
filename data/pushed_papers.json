@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T09:48:13+08:00",
+  "updated_at": "2026-12-21T09:40:09+08:00",
   "entries": [
     {
       "arxiv_id": "2612.07741",
@@ -889,6 +889,48 @@
       "normalized_title": "whatyourpolicycannotsee:robotdatacurationviaobservabilityestimation",
       "title_en": "What Your Policy Cannot See: Robot Data Curation via Observability Estimation",
       "pushed_date": "2026-12-20"
+    },
+    {
+      "arxiv_id": "2612.24003",
+      "normalized_url": "https://arxiv.org/abs/2612.24003",
+      "normalized_title": "object-centrictactilesensingforhuman-to-robotgraspinteraction",
+      "title_en": "Object-Centric Tactile Sensing for Human-to-Robot Grasp Interaction",
+      "pushed_date": "2026-12-21"
+    },
+    {
+      "arxiv_id": "2612.29337",
+      "normalized_url": "https://arxiv.org/abs/2612.29337",
+      "normalized_title": "metamorphysics:agpuphysicsengineforreal2sim2realrobotics",
+      "title_en": "Metamorphysics: A GPU Physics Engine for Real2Sim2Real Robotics",
+      "pushed_date": "2026-12-21"
+    },
+    {
+      "arxiv_id": "2612.28978",
+      "normalized_url": "https://arxiv.org/abs/2612.28978",
+      "normalized_title": "forcelab:abenchmarkforexploringforceintegrationincontact-richmanipulation",
+      "title_en": "ForceLab: A Benchmark for Exploring Force Integration in Contact-Rich Manipulation",
+      "pushed_date": "2026-12-21"
+    },
+    {
+      "arxiv_id": "2612.29099",
+      "normalized_url": "https://arxiv.org/abs/2612.29099",
+      "normalized_title": "heron-worldrua-preview:agenticrobotsthatunderstandtheirworldinsteadofmemorizingtasks",
+      "title_en": "HERON-WorldRUA-Preview: Agentic Robots That Understand Their World Instead of Memorizing Tasks",
+      "pushed_date": "2026-12-21"
+    },
+    {
+      "arxiv_id": "2612.29249",
+      "normalized_url": "https://arxiv.org/abs/2612.29249",
+      "normalized_title": "closed-looppost-trainingofflow-matchingpoliciesforautonomousdriving",
+      "title_en": "Closed-Loop Post-Training of Flow-Matching Policies for Autonomous Driving",
+      "pushed_date": "2026-12-21"
+    },
+    {
+      "arxiv_id": "2612.28817",
+      "normalized_url": "https://arxiv.org/abs/2612.28817",
+      "normalized_title": "arc-agi-3d:benchmarkingtaskexecutionfromabstractgoalsinsimulated3denvironments",
+      "title_en": "ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments",
+      "pushed_date": "2026-12-21"
     }
   ]
 }
