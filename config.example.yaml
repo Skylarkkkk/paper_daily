@@ -15,7 +15,7 @@ cli:
   # 交互式阅读问答使用的 CLI 模式，留空表示沿用默认
   chat_mode: ""
   # 单次问答请求超时时间（秒）
-  chat_timeout_sec: 180
+  chat_timeout_sec: 300
   # 单次精读生成超时时间（秒）
   digest_timeout_sec: 600
   # 同时调用 agy CLI 子进程的最大并发数
@@ -37,6 +37,8 @@ bridge:
   max_paper_context_chars: 65000
   # 交互问答携带的历史对话轮数上限
   history_turns: 8
+  # 交互问答携带的历史对话字符总预算（保留最新 2 轮全文，较早长回复自动首尾摘要，避免上下文膨胀卡顿）
+  max_history_chars: 24000
 
 digest:
   # 日期切分与调度时区

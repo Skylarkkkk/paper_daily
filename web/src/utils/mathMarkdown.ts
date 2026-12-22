@@ -10,19 +10,36 @@ export function escapeHtml(raw: string): string {
     .replace(/'/g, '&#39;');
 }
 
+const KATEX_CACHE_LIMIT = 2000;
+const katexHtmlCache = new Map<string, string>();
+
 export function renderLatex(latex: string, displayMode = false): string {
   const cleaned = (latex || '').trim();
   if (!cleaned) return '';
+  const cacheKey = `${displayMode ? 'D' : 'I'}:${cleaned}`;
+  const cached = katexHtmlCache.get(cacheKey);
+  if (cached !== undefined) {
+    return cached;
+  }
+  let html: string;
   try {
-    return katex.renderToString(cleaned, {
+    html = katex.renderToString(cleaned, {
       displayMode,
       throwOnError: false,
       strict: 'ignore',
       trust: false,
     });
   } catch {
-    return `<code class="katex-fallback">${escapeHtml(cleaned)}</code>`;
+    html = `<code class="katex-fallback">${escapeHtml(cleaned)}</code>`;
   }
+  if (katexHtmlCache.size >= KATEX_CACHE_LIMIT) {
+    const oldestKey = katexHtmlCache.keys().next().value;
+    if (oldestKey !== undefined) {
+      katexHtmlCache.delete(oldestKey);
+    }
+  }
+  katexHtmlCache.set(cacheKey, html);
+  return html;
 }
 
 function sanitizeUrl(url: string): string | null {
@@ -312,6 +329,90 @@ export function renderMathMarkdown(markdown: string): string {
   }
 
   return out.join('\n');
+}
+
+export function splitStreamingMarkdown(
+  content: string,
+  targetChunkChars = 1500
+): { stableBlocks: string[]; activeTail: string } {
+  if (!content) {
+    return { stableBlocks: [], activeTail: '' };
+  }
+  const normalized = content.replace(/\r\n/g, '\n');
+  if (normalized.length < targetChunkChars) {
+    return { stableBlocks: [], activeTail: normalized };
+  }
+
+  const lines = normalized.split('\n');
+  let inCodeFence = false;
+  let inDollarBlock = false;
+  let inBracketBlock = false;
+
+  const safeBoundaries: number[] = [];
+  for (let i = 0; i < lines.length; i += 1) {
+    const trimmed = lines[i].trim();
+
+    if (/^```/.test(trimmed)) {
+      inCodeFence = !inCodeFence;
+      continue;
+    }
+    if (inCodeFence) continue;
+
+    if (!inBracketBlock && /^\$\$/.test(trimmed)) {
+      if (trimmed === '$$' || !/\$\$$/.test(trimmed.slice(2))) {
+        inDollarBlock = !inDollarBlock;
+      }
+      continue;
+    }
+    if (inDollarBlock && /\$\$$/.test(trimmed)) {
+      inDollarBlock = false;
+      continue;
+    }
+
+    if (!inDollarBlock && /^\\\[/.test(trimmed)) {
+      if (!/\\\]$/.test(trimmed.slice(2))) {
+        inBracketBlock = true;
+      }
+      continue;
+    }
+    if (inBracketBlock && /\\\]$/.test(trimmed)) {
+      inBracketBlock = false;
+      continue;
+    }
+
+    if (!inCodeFence && !inDollarBlock && !inBracketBlock && trimmed === '') {
+      // Do not split right inside a Markdown table block (empty lines don't occur mid-table anyway)
+      const prevTrimmed = i > 0 ? lines[i - 1].trim() : '';
+      const nextTrimmed = i + 1 < lines.length ? lines[i + 1].trim() : '';
+      if (!prevTrimmed || !nextTrimmed.startsWith('|')) {
+        safeBoundaries.push(i);
+      }
+    }
+  }
+
+  if (safeBoundaries.length === 0) {
+    return { stableBlocks: [], activeTail: normalized };
+  }
+
+  // Keep the last incomplete tail uncommitted unless there is a blank line safely separating finished sections
+  const stableBlocks: string[] = [];
+  let startLine = 0;
+  let currentChars = 0;
+
+  for (let lineIdx = 0; lineIdx < lines.length; lineIdx += 1) {
+    currentChars += lines[lineIdx].length + 1;
+    if (safeBoundaries.includes(lineIdx) && currentChars >= targetChunkChars) {
+      const chunk = lines.slice(startLine, lineIdx).join('\n').trim();
+      if (chunk) {
+        stableBlocks.push(chunk);
+      }
+      startLine = lineIdx + 1;
+      currentChars = 0;
+    }
+  }
+
+  const activeTail = lines.slice(startLine).join('\n');
+  return { stableBlocks, activeTail };
 }
 
 export function formatPaperNumber(indexInDay: number): string {

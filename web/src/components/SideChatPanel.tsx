@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import {
+  ArrowDown,
   Check,
   Copy,
   Download,
@@ -39,7 +40,7 @@ import {
   buildExportNotesMarkdown,
   buildOfflineSearchResults,
 } from '../utils/mathMarkdown';
-import { MathMarkdown } from './MathMarkdown';
+import { MathMarkdown, StreamingMathMarkdown } from './MathMarkdown';
 
 const QUICK_CHIPS = [
   '推导核心公式',
@@ -48,6 +49,76 @@ const QUICK_CHIPS = [
   '代码复现与硬件门槛',
   '总结潜在局限',
 ] as const;
+
+const STREAM_FLUSH_INTERVAL_MS = 55;
+
+interface ChatBubbleItemProps {
+  index: number;
+  role: ChatMessage['role'];
+  content: string;
+  selectedQuote?: string | null;
+  isStreamingBubble: boolean;
+  isSavedToNote: boolean;
+  onAppendToNote: (index: number) => void;
+}
+
+const ChatBubbleItem = memo(function ChatBubbleItem({
+  index,
+  role,
+  content,
+  selectedQuote,
+  isStreamingBubble,
+  isSavedToNote,
+  onAppendToNote,
+}: ChatBubbleItemProps) {
+  const completedClass =
+    !isStreamingBubble && role === 'assistant' ? 'chat-bubble--completed' : '';
+  return (
+    <div className={`chat-bubble chat-bubble--${role} ${completedClass}`.trim()}>
+      {selectedQuote && (
+        <div className="bubble-quote">
+          <span className="bubble-quote-label">引用片段</span>
+          <p>{selectedQuote}</p>
+        </div>
+      )}
+      {role === 'assistant' ? (
+        content ? (
+          <>
+            {isStreamingBubble ? (
+              <StreamingMathMarkdown content={content} />
+            ) : (
+              <MathMarkdown content={content} />
+            )}
+            {!isStreamingBubble && (
+              <div className="bubble-actions-row">
+                <button
+                  type="button"
+                  className={`bubble-note-btn ${isSavedToNote ? 'bubble-note-btn--saved' : ''}`}
+                  onClick={() => onAppendToNote(index)}
+                  title="将本轮问答追加到当前论文的个人笔记"
+                >
+                  {isSavedToNote ? (
+                    <>
+                      <Check size={12} /> 已记入个人笔记
+                    </>
+                  ) : (
+                    <>
+                      <FilePlus2 size={12} /> + 记入笔记
+                    </>
+                  )}
+                </button>
+              </div>
+            )}
+          </>
+        ) : (
+          <span className="streaming-placeholder">正在生成回答…</span>
+        )
+      ) : (
+        <div className="user-msg-text">{content}</div>
+      )}
+    </div>
+  );
+});
 
 interface SideChatPanelProps {
   paper: PaperDigestEntry;
@@ -76,6 +147,7 @@ export function SideChatPanel({
   const [streaming, setStreaming] = useState(false);
   const [streamStatus, setStreamStatus] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
+  const [showScrollBottom, setShowScrollBottom] = useState(false);
 
   // Offline degraded search state
   const [offlineHits, setOfflineHits] = useState<OfflineSearchHit[]>([]);
@@ -91,10 +163,48 @@ export function SideChatPanel({
   const abortRef = useRef<AbortController | null>(null);
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
   const chatScrollRef = useRef<HTMLDivElement | null>(null);
+  const stickToBottomRef = useRef(true);
   const noteDebounceRef = useRef<number | null>(null);
   const skipNextNoteSyncRef = useRef(true);
 
+  const messagesRef = useRef<ChatMessage[]>([]);
+  messagesRef.current = messages;
+
+  const streamAccRef = useRef('');
+  const flushTimerRef = useRef<number | null>(null);
+  const scrollRafRef = useRef<number | null>(null);
+
   const isOnline = bridgeStatus.state === 'ready';
+
+  const scrollToBottom = useCallback((smooth = false) => {
+    const el = chatScrollRef.current;
+    if (!el) return;
+    if (smooth && typeof el.scrollTo === 'function') {
+      el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
+    } else {
+      el.scrollTop = el.scrollHeight;
+    }
+    stickToBottomRef.current = true;
+    setShowScrollBottom(false);
+  }, []);
+
+  const handleChatScroll = useCallback(() => {
+    const el = chatScrollRef.current;
+    if (!el) return;
+    const distance = el.scrollHeight - el.scrollTop - el.clientHeight;
+    const nearBottom = distance <= 90;
+    stickToBottomRef.current = nearBottom;
+    setShowScrollBottom(!nearBottom && el.scrollHeight > el.clientHeight + 80);
+  }, []);
+
+  // Auto-resize composer textarea cleanly when typing/pasting multi-line prompts
+  useEffect(() => {
+    const ta = inputRef.current;
+    if (!ta) return;
+    ta.style.height = 'auto';
+    const nextH = Math.min(168, Math.max(68, ta.scrollHeight));
+    ta.style.height = `${nextH}px`;
+  }, [input, subTab]);
 
   // Focus textarea when Highlight-to-Ask injects a quote
   useEffect(() => {
@@ -109,11 +219,17 @@ export function SideChatPanel({
   // Load chat history & personal note when switching paper or bridge comes online
   useEffect(() => {
     abortRef.current?.abort();
+    if (flushTimerRef.current !== null) {
+      window.clearTimeout(flushTimerRef.current);
+      flushTimerRef.current = null;
+    }
     setStreaming(false);
     setStreamStatus('');
     setErrorMsg('');
     setOfflineHits([]);
     setLastOfflineQuery('');
+    stickToBottomRef.current = true;
+    setShowScrollBottom(false);
 
     const localMsgs = loadLocalChat(paper.arxiv_id);
     setMessages(localMsgs);
@@ -156,12 +272,34 @@ export function SideChatPanel({
     };
   }, [paper.arxiv_id, isOnline]);
 
-  // Auto scroll chat to bottom
+  // Respect user's scroll position: only scroll when pinned near bottom
   useEffect(() => {
-    if (subTab === 'chat' && chatScrollRef.current) {
-      chatScrollRef.current.scrollTop = chatScrollRef.current.scrollHeight;
+    if (subTab !== 'chat' || !chatScrollRef.current || !stickToBottomRef.current) {
+      return;
     }
+    if (scrollRafRef.current !== null) {
+      window.cancelAnimationFrame(scrollRafRef.current);
+    }
+    scrollRafRef.current = window.requestAnimationFrame(() => {
+      scrollRafRef.current = null;
+      const el = chatScrollRef.current;
+      if (el && stickToBottomRef.current) {
+        el.scrollTop = el.scrollHeight;
+      }
+    });
   }, [messages, streamStatus, offlineHits, subTab]);
+
+  // Cleanup timers on unmount
+  useEffect(() => {
+    return () => {
+      if (flushTimerRef.current !== null) {
+        window.clearTimeout(flushTimerRef.current);
+      }
+      if (scrollRafRef.current !== null) {
+        window.cancelAnimationFrame(scrollRafRef.current);
+      }
+    };
+  }, []);
 
   // Debounced note auto-save
   useEffect(() => {
@@ -192,6 +330,10 @@ export function SideChatPanel({
   }, [noteContent, paper.arxiv_id, isOnline]);
 
   const handleStopStreaming = () => {
+    if (flushTimerRef.current !== null) {
+      window.clearTimeout(flushTimerRef.current);
+      flushTimerRef.current = null;
+    }
     abortRef.current?.abort();
     abortRef.current = null;
     setStreaming(false);
@@ -204,6 +346,7 @@ export function SideChatPanel({
     setOfflineHits([]);
     setLastOfflineQuery('');
     setErrorMsg('');
+    setShowScrollBottom(false);
     clearLocalChat(paper.arxiv_id);
     if (isOnline) {
       try {
@@ -225,6 +368,43 @@ export function SideChatPanel({
       // ignore
     }
   };
+
+  const handleAppendReplyToNote = useCallback((assistantIndex: number) => {
+    const currentMsgs = messagesRef.current;
+    const assistantMsg = currentMsgs[assistantIndex];
+    if (!assistantMsg || assistantMsg.role !== 'assistant' || !assistantMsg.content.trim()) {
+      return;
+    }
+    let userMsg: ChatMessage | null = null;
+    for (let i = assistantIndex - 1; i >= 0; i -= 1) {
+      if (currentMsgs[i].role === 'user') {
+        userMsg = currentMsgs[i];
+        break;
+      }
+    }
+    const blockLines: string[] = [];
+    if (userMsg) {
+      blockLines.push(`### Q: ${userMsg.content.trim()}`);
+      if (userMsg.selected_quote) {
+        blockLines.push(`> 引用：${userMsg.selected_quote.trim().replace(/\n/g, '\n> ')}`);
+      }
+    } else {
+      blockLines.push('### Side Chat 摘录');
+    }
+    blockLines.push('', assistantMsg.content.trim());
+    const snippet = blockLines.join('\n');
+
+    setNoteContent((prev) => {
+      const trimmed = prev.trim();
+      return trimmed ? `${trimmed}\n\n---\n\n${snippet}` : snippet;
+    });
+
+    const bubbleKey = String(assistantMsg.id ?? assistantIndex);
+    setSavedBubbleMap((prev) => ({ ...prev, [bubbleKey]: true }));
+    window.setTimeout(() => {
+      setSavedBubbleMap((prev) => ({ ...prev, [bubbleKey]: false }));
+    }, 2000);
+  }, []);
 
   const handleSend = async (overrideQuestion?: string) => {
     const question = (overrideQuestion ?? input).trim();
@@ -259,6 +439,8 @@ export function SideChatPanel({
     };
 
     const nextBase = [...messages, userMsg];
+    stickToBottomRef.current = true;
+    setShowScrollBottom(false);
     setMessages([...nextBase, assistantPlaceholder]);
     saveLocalChat(paper.arxiv_id, nextBase);
     if (!overrideQuestion) setInput('');
@@ -269,7 +451,32 @@ export function SideChatPanel({
     setStreaming(true);
     setStreamStatus('正在连接本机 agy…');
 
-    let accumulated = '';
+    streamAccRef.current = '';
+    const flushAccumulated = () => {
+      flushTimerRef.current = null;
+      const latestText = streamAccRef.current;
+      setMessages((prev) => {
+        if (prev.length === 0 || prev[prev.length - 1].role !== 'assistant') {
+          return prev;
+        }
+        if (prev[prev.length - 1].content === latestText) {
+          return prev;
+        }
+        const copy = [...prev];
+        copy[copy.length - 1] = {
+          ...copy[copy.length - 1],
+          content: latestText,
+        };
+        return copy;
+      });
+    };
+
+    const scheduleFlush = () => {
+      if (flushTimerRef.current === null) {
+        flushTimerRef.current = window.setTimeout(flushAccumulated, STREAM_FLUSH_INTERVAL_MS);
+      }
+    };
+
     try {
       await streamBridgeChat(
         {
@@ -286,23 +493,20 @@ export function SideChatPanel({
             setStreamStatus(status);
           },
           onDelta: (text) => {
-            accumulated += text;
-            setStreamStatus('');
-            setMessages((prev) => {
-              const copy = [...prev];
-              if (copy.length > 0 && copy[copy.length - 1].role === 'assistant') {
-                copy[copy.length - 1] = {
-                  ...copy[copy.length - 1],
-                  content: accumulated,
-                };
-              }
-              return copy;
-            });
+            if (!streamAccRef.current) {
+              setStreamStatus('');
+            }
+            streamAccRef.current += text;
+            scheduleFlush();
           },
           onDone: (payload) => {
+            if (flushTimerRef.current !== null) {
+              window.clearTimeout(flushTimerRef.current);
+              flushTimerRef.current = null;
+            }
             const finalAssistant: ChatMessage = payload.assistant_message || {
               role: 'assistant',
-              content: accumulated,
+              content: streamAccRef.current,
               created_at: new Date().toISOString(),
             };
             const finalUser: ChatMessage = payload.user_message || userMsg;
@@ -320,59 +524,40 @@ export function SideChatPanel({
         controller.signal
       );
     } catch (err) {
+      if (flushTimerRef.current !== null) {
+        window.clearTimeout(flushTimerRef.current);
+        flushTimerRef.current = null;
+      }
       if ((err as Error).name !== 'AbortError') {
         const msg = err instanceof Error ? err.message : String(err);
         setErrorMsg(msg);
       }
+      const partial = streamAccRef.current;
       // Persist whatever was accumulated so far
       setMessages((prev) => {
-        const updated = prev.filter(
-          (m, idx) => !(idx === prev.length - 1 && m.role === 'assistant' && !m.content.trim())
+        let base = prev;
+        if (partial && base.length > 0 && base[base.length - 1].role === 'assistant') {
+          base = [...base];
+          base[base.length - 1] = {
+            ...base[base.length - 1],
+            content: partial,
+          };
+        }
+        const updated = base.filter(
+          (m, idx) => !(idx === base.length - 1 && m.role === 'assistant' && !m.content.trim())
         );
         saveLocalChat(paper.arxiv_id, updated);
         return updated;
       });
     } finally {
+      if (flushTimerRef.current !== null) {
+        window.clearTimeout(flushTimerRef.current);
+        flushTimerRef.current = null;
+      }
       abortRef.current = null;
       setStreaming(false);
       setStreamStatus('');
     }
-  };
-
-  const handleAppendReplyToNote = (assistantIndex: number) => {
-    const assistantMsg = messages[assistantIndex];
-    if (!assistantMsg || assistantMsg.role !== 'assistant' || !assistantMsg.content.trim()) {
-      return;
-    }
-    let userMsg: ChatMessage | null = null;
-    for (let i = assistantIndex - 1; i >= 0; i -= 1) {
-      if (messages[i].role === 'user') {
-        userMsg = messages[i];
-        break;
-      }
-    }
-    const blockLines: string[] = [];
-    if (userMsg) {
-      blockLines.push(`### Q: ${userMsg.content.trim()}`);
-      if (userMsg.selected_quote) {
-        blockLines.push(`> 引用：${userMsg.selected_quote.trim().replace(/\n/g, '\n> ')}`);
-      }
-    } else {
-      blockLines.push('### Side Chat 摘录');
-    }
-    blockLines.push('', assistantMsg.content.trim());
-    const snippet = blockLines.join('\n');
-
-    setNoteContent((prev) => {
-      const trimmed = prev.trim();
-      return trimmed ? `${trimmed}\n\n---\n\n${snippet}` : snippet;
-    });
-
-    const bubbleKey = String(assistantMsg.id ?? assistantIndex);
-    setSavedBubbleMap((prev) => ({ ...prev, [bubbleKey]: true }));
-    window.setTimeout(() => {
-      setSavedBubbleMap((prev) => ({ ...prev, [bubbleKey]: false }));
-    }, 2000);
   };
 
   const handleExportNotes = () => {
@@ -472,122 +657,111 @@ export function SideChatPanel({
             ))}
           </div>
 
-          <div className="chat-messages" ref={chatScrollRef}>
-            {!isOnline && (
-              <div className="offline-banner">
-                <div className="offline-banner-title">
-                  <Search size={14} /> 离线模式：本地 7 大模块速查 + Prompt 生成
-                </div>
-                <p>
-                  当前未连接本机 Bridge，输入问题或点击上方快捷芯片将即时在本文 7 大精读模块中检索相关段落，也可一键复制带论文编号与选中引文的完整提问 Prompt。
-                </p>
-                <div className="offline-banner-actions">
-                  <button
-                    type="button"
-                    className="btn-secondary btn-xs"
-                    onClick={() => handleCopyPrompt()}
-                  >
-                    {copiedPrompt ? <Check size={12} /> : <Copy size={12} />}
-                    {copiedPrompt ? '已复制完整 Prompt' : '复制提问 Prompt'}
-                  </button>
-                  <button
-                    type="button"
-                    className="btn-ghost btn-xs"
-                    onClick={onOpenBridgeSettings}
-                  >
-                    配置本机 Bridge
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {!isOnline && lastOfflineQuery && (
-              <div className="offline-results">
-                <div className="offline-results-head">
-                  <span>本地检索：「{lastOfflineQuery}」</span>
-                  <button
-                    type="button"
-                    className="btn-ghost btn-xs"
-                    onClick={() => handleCopyPrompt(lastOfflineQuery)}
-                  >
-                    <Copy size={12} /> 复制此题 Prompt
-                  </button>
-                </div>
-                {offlineHits.length > 0 ? (
-                  offlineHits.map((hit, idx) => (
-                    <div key={idx} className="offline-hit-card">
-                      <div className="offline-hit-meta">
-                        <span className="offline-hit-mod">{hit.moduleLabel}</span>
-                        <span className="offline-hit-field">{hit.fieldLabel}</span>
-                      </div>
-                      <MathMarkdown content={hit.snippet} />
-                    </div>
-                  ))
-                ) : (
-                  <p className="muted-text" style={{ fontSize: '0.84rem' }}>
-                    本地 7 大模块中未直接匹配到关键词，可点击「复制此题 Prompt」交给外部模型深挖。
-                  </p>
-                )}
-              </div>
-            )}
-
-            {messages.length === 0 && isOnline && (
-              <div className="chat-empty-state">
-                <p>已连接到本机 `agy`，可直接针对这篇论文提问，或在左侧正文划词引用追问。</p>
-                <p className="muted-text">支持 LaTeX 公式渲染、SSE 实时流式输出与按论文持久化。</p>
-              </div>
-            )}
-
-            {messages.map((msg, idx) => (
-              <div
-                key={msg.id ?? idx}
-                className={`chat-bubble chat-bubble--${msg.role}`}
-              >
-                {msg.selected_quote && (
-                  <div className="bubble-quote">
-                    <span className="bubble-quote-label">引用片段</span>
-                    <p>{msg.selected_quote}</p>
+          <div className="chat-scroll-stage">
+            <div
+              className="chat-messages"
+              ref={chatScrollRef}
+              onScroll={handleChatScroll}
+            >
+              {!isOnline && (
+                <div className="offline-banner">
+                  <div className="offline-banner-title">
+                    <Search size={14} /> 离线模式：本地 7 大模块速查 + Prompt 生成
                   </div>
-                )}
-                {msg.role === 'assistant' ? (
-                  msg.content ? (
-                    <>
-                      <MathMarkdown content={msg.content} />
-                      {!(streaming && idx === messages.length - 1) && (
-                        <div className="bubble-actions-row">
-                          <button
-                            type="button"
-                            className={`bubble-note-btn ${savedBubbleMap[String(msg.id ?? idx)] ? 'bubble-note-btn--saved' : ''}`}
-                            onClick={() => handleAppendReplyToNote(idx)}
-                            title="将本轮问答追加到当前论文的个人笔记"
-                          >
-                            {savedBubbleMap[String(msg.id ?? idx)] ? (
-                              <>
-                                <Check size={12} /> 已记入个人笔记
-                              </>
-                            ) : (
-                              <>
-                                <FilePlus2 size={12} /> + 记入笔记
-                              </>
-                            )}
-                          </button>
+                  <p>
+                    当前未连接本机 Bridge，输入问题或点击上方快捷芯片将即时在本文 7 大精读模块中检索相关段落，也可一键复制带论文编号与选中引文的完整提问 Prompt。
+                  </p>
+                  <div className="offline-banner-actions">
+                    <button
+                      type="button"
+                      className="btn-secondary btn-xs"
+                      onClick={() => handleCopyPrompt()}
+                    >
+                      {copiedPrompt ? <Check size={12} /> : <Copy size={12} />}
+                      {copiedPrompt ? '已复制完整 Prompt' : '复制提问 Prompt'}
+                    </button>
+                    <button
+                      type="button"
+                      className="btn-ghost btn-xs"
+                      onClick={onOpenBridgeSettings}
+                    >
+                      配置本机 Bridge
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {!isOnline && lastOfflineQuery && (
+                <div className="offline-results">
+                  <div className="offline-results-head">
+                    <span>本地检索：「{lastOfflineQuery}」</span>
+                    <button
+                      type="button"
+                      className="btn-ghost btn-xs"
+                      onClick={() => handleCopyPrompt(lastOfflineQuery)}
+                    >
+                      <Copy size={12} /> 复制此题 Prompt
+                    </button>
+                  </div>
+                  {offlineHits.length > 0 ? (
+                    offlineHits.map((hit, idx) => (
+                      <div key={idx} className="offline-hit-card">
+                        <div className="offline-hit-meta">
+                          <span className="offline-hit-mod">{hit.moduleLabel}</span>
+                          <span className="offline-hit-field">{hit.fieldLabel}</span>
                         </div>
-                      )}
-                    </>
+                        <MathMarkdown content={hit.snippet} />
+                      </div>
+                    ))
                   ) : (
-                    <span className="streaming-placeholder">正在生成回答…</span>
-                  )
-                ) : (
-                  <div className="user-msg-text">{msg.content}</div>
-                )}
-              </div>
-            ))}
+                    <p className="muted-text" style={{ fontSize: '0.84rem' }}>
+                      本地 7 大模块中未直接匹配到关键词，可点击「复制此题 Prompt」交给外部模型深挖。
+                    </p>
+                  )}
+                </div>
+              )}
 
-            {streamStatus && (
-              <div className="stream-status-line">{streamStatus}</div>
+              {messages.length === 0 && isOnline && (
+                <div className="chat-empty-state">
+                  <p>已连接到本机 `agy`，可直接针对这篇论文提问，或在左侧正文划词引用追问。</p>
+                  <p className="muted-text">支持 LaTeX 公式渲染、SSE 实时流式输出与按论文持久化。</p>
+                </div>
+              )}
+
+              {messages.map((msg, idx) => {
+                const keyStr = String(msg.id ?? idx);
+                const isStreamingBubble = streaming && idx === messages.length - 1;
+                return (
+                  <ChatBubbleItem
+                    key={keyStr}
+                    index={idx}
+                    role={msg.role}
+                    content={msg.content}
+                    selectedQuote={msg.selected_quote}
+                    isStreamingBubble={isStreamingBubble}
+                    isSavedToNote={Boolean(savedBubbleMap[keyStr])}
+                    onAppendToNote={handleAppendReplyToNote}
+                  />
+                );
+              })}
+
+              {streamStatus && (
+                <div className="stream-status-line">{streamStatus}</div>
+              )}
+
+              {errorMsg && <div className="chat-error-box">{errorMsg}</div>}
+            </div>
+
+            {showScrollBottom && (
+              <button
+                type="button"
+                className="chat-scroll-bottom-btn"
+                onClick={() => scrollToBottom(true)}
+                title="回到底部查看最新回答"
+              >
+                <ArrowDown size={13} /> 回到底部
+              </button>
             )}
-
-            {errorMsg && <div className="chat-error-box">{errorMsg}</div>}
           </div>
 
           <div className="chat-composer">

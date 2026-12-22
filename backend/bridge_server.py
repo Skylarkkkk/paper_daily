@@ -139,6 +139,54 @@ def _find_paper_digest(
     return None
 
 
+def _truncate_history_item(content: str, limit: int) -> str:
+    text = (content or "").strip()
+    if len(text) <= limit:
+        return text
+    if limit <= 80:
+        return text[:limit]
+    head = max(120, int(limit * 0.65))
+    tail = max(80, limit - head - 30)
+    if head + tail + 30 >= len(text):
+        return text
+    return f"{text[:head].rstrip()}\n...[历史长回答中间省略]...\n{text[-tail:].lstrip()}"
+
+
+def _budget_chat_history(
+    messages: list[dict[str, Any]],
+    max_turns: int,
+    max_chars: int = 24000,
+) -> list[dict[str, Any]]:
+    """Keep recent turns within a bounded char budget while keeping the newest 2 turns high-fidelity."""
+    if max_turns <= 0 or max_chars <= 0 or not messages:
+        return []
+    candidate = messages[-(max_turns * 2) :]
+    total_len = len(candidate)
+    selected_rev: list[dict[str, Any]] = []
+    used = 0
+
+    for offset, msg in enumerate(reversed(candidate)):
+        content = str(msg.get("content", "") or "")
+        is_recent_turn = offset < 4  # newest 2 Q&A turns
+        per_msg_cap = 8000 if is_recent_turn else 2000
+        trimmed = _truncate_history_item(content, per_msg_cap)
+        if not trimmed:
+            continue
+        remaining = max_chars - used
+        if remaining < 240 and selected_rev:
+            break
+        if len(trimmed) > remaining:
+            trimmed = _truncate_history_item(trimmed, max(240, remaining))
+        copied = dict(msg)
+        copied["content"] = trimmed
+        selected_rev.append(copied)
+        used += len(trimmed)
+        if used >= max_chars and (total_len - 1 - offset) >= 0:
+            break
+
+    return list(reversed(selected_rev))
+
+
 def _build_chat_prompt(
     *,
     arxiv_id: str,
@@ -149,7 +197,11 @@ def _build_chat_prompt(
     history: list[dict[str, Any]],
 ) -> str:
     sections: list[str] = [
-        "你是具身智能与灵巧手领域的资深学术阅读助手。请基于以下论文结构化精读与原文上下文，准确、深入、简洁地用中文回答用户问题（保留关键英文专业术语），严禁编造论文中不存在的实验数据或公式。",
+        (
+            "你是具身智能与灵巧手领域的资深学术阅读助手。请基于以下论文结构化精读与原文上下文，"
+            "准确、深入、结构清晰地用中文回答用户问题（保留关键英文专业术语），严禁编造论文中不存在的实验数据或公式。\n"
+            "注意：本论文的结构化精读卡片、全文正本与近期对话历史已完整附在下方，请直接回答，严禁调用任何工作区文件读取、终端命令行或联网检索工具。"
+        ),
         f"## 目标论文 arXiv ID\n{arxiv_id}",
     ]
 
@@ -361,11 +413,17 @@ def create_app(
         canonical = normalize_arxiv_id(req.arxiv_id) or req.arxiv_id.strip()
         max_chars = int(bridge_cfg.get("max_paper_context_chars", 65000))
         history_turns = max(0, int(bridge_cfg.get("history_turns", 8)))
+        max_history_chars = max(2000, int(bridge_cfg.get("max_history_chars", 24000)))
         chat_mode = str(cfg.get("cli", {}).get("chat_mode", "") or "") or None
-        chat_timeout = int(cfg.get("cli", {}).get("chat_timeout_sec", 180))
+        chat_timeout = int(cfg.get("cli", {}).get("chat_timeout_sec", 300))
 
         async def event_generator() -> AsyncIterator[str]:
             cli_stream: AsyncIterator[Any] | None = None
+            producer_task: asyncio.Task[None] | None = None
+            chunks: list[str] = []
+            final_conv_id: str | None = None
+            persisted = False
+
             try:
                 yield _format_sse(
                     "status",
@@ -394,12 +452,17 @@ def create_app(
                     prev_conv_id: str | None = None
                 else:
                     all_msgs = store.get_messages(canonical)
-                    history = all_msgs[-(history_turns * 2) :] if history_turns > 0 else []
+                    history = _budget_chat_history(
+                        all_msgs,
+                        max_turns=history_turns,
+                        max_chars=max_history_chars,
+                    )
                     prev_conv_id = store.get_last_conversation_id(canonical)
 
                 cli_conv_id = (
                     prev_conv_id if (req.use_cli_session and not req.reset_conversation) else None
                 )
+                final_conv_id = cli_conv_id
 
                 yield _format_sse(
                     "meta",
@@ -423,11 +486,9 @@ def create_app(
 
                 yield _format_sse(
                     "status",
-                    {"stage": "generating", "message": "正在思考并生成回答..."},
+                    {"stage": "generating", "message": "正在结合上下文深度思考并生成回答..."},
                 )
 
-                chunks: list[str] = []
-                final_conv_id = cli_conv_id
                 final_usage: dict[str, Any] | None = None
                 final_text = ""
 
@@ -438,9 +499,48 @@ def create_app(
                     timeout_sec=chat_timeout,
                 )
 
-                async for ev in cli_stream:
+                queue: asyncio.Queue[tuple[str, Any]] = asyncio.Queue()
+
+                async def _produce() -> None:
+                    assert cli_stream is not None
+                    try:
+                        async for ev in cli_stream:
+                            await queue.put(("event", ev))
+                        await queue.put(("eof", None))
+                    except BaseException as exc:
+                        await queue.put(("exc", exc))
+
+                producer_task = asyncio.create_task(_produce())
+                loop = asyncio.get_running_loop()
+                think_started_at = loop.time()
+
+                while True:
                     if await request.is_disconnected():
                         return
+                    try:
+                        kind, payload = await asyncio.wait_for(queue.get(), timeout=5.0)
+                    except asyncio.TimeoutError:
+                        elapsed = int(loop.time() - think_started_at)
+                        yield ": keep-alive\n\n"
+                        yield _format_sse(
+                            "status",
+                            {
+                                "stage": "thinking",
+                                "message": (
+                                    f"长回答持续输出中（已用时 {elapsed}s）..."
+                                    if chunks
+                                    else f"正在结合全文与对话上下文深度推理（已用时 {elapsed}s）..."
+                                ),
+                            },
+                        )
+                        continue
+
+                    if kind == "eof":
+                        break
+                    if kind == "exc":
+                        raise payload
+
+                    ev = payload
                     if ev.conversation_id:
                         final_conv_id = ev.conversation_id
                     if ev.type == "init":
@@ -480,6 +580,7 @@ def create_app(
                     selected_quote=None,
                     conversation_id=final_conv_id,
                 )
+                persisted = True
 
                 yield _format_sse(
                     "done",
@@ -493,8 +594,31 @@ def create_app(
             except asyncio.CancelledError:
                 raise
             except (CliExecutionError, Exception) as exc:
+                partial_text = "".join(chunks).strip()
+                if partial_text and not persisted:
+                    store.append_message(
+                        canonical,
+                        role="user",
+                        content=user_text,
+                        selected_quote=req.selected_quote,
+                        conversation_id=final_conv_id,
+                    )
+                    store.append_message(
+                        canonical,
+                        role="assistant",
+                        content=partial_text + "\n\n> *[提示：生成超时或中断，以上为已输出部分]*",
+                        selected_quote=None,
+                        conversation_id=final_conv_id,
+                    )
+                    persisted = True
                 yield _format_sse("error", {"error": str(exc)})
             finally:
+                if producer_task is not None and not producer_task.done():
+                    producer_task.cancel()
+                    try:
+                        await producer_task
+                    except (asyncio.CancelledError, Exception):
+                        pass
                 if cli_stream is not None and hasattr(cli_stream, "aclose"):
                     try:
                         await cli_stream.aclose()

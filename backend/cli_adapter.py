@@ -25,7 +25,7 @@ DEFAULT_APP_CONFIG: dict[str, Any] = {
         "effort": "",
         "digest_mode": "",
         "chat_mode": "",
-        "chat_timeout_sec": 180,
+        "chat_timeout_sec": 300,
         "digest_timeout_sec": 600,
         "max_concurrency": 2,
     },
@@ -37,6 +37,7 @@ DEFAULT_APP_CONFIG: dict[str, Any] = {
         "trust_whitelisted_origins": True,
         "max_paper_context_chars": 65000,
         "history_turns": 8,
+        "max_history_chars": 24000,
     },
     "digest": {
         "timezone": "Asia/Shanghai",
@@ -129,6 +130,40 @@ async def _terminate_process_tree(proc: asyncio.subprocess.Process) -> None:
         await asyncio.wait_for(proc.wait(), timeout=5.0)
     except Exception:
         pass
+
+
+async def _feed_stdin(proc: asyncio.subprocess.Process, payload: bytes) -> None:
+    """Write prompt bytes to stdin asynchronously and close without deadlocking pipes."""
+    if proc.stdin is None:
+        return
+    try:
+        proc.stdin.write(payload)
+        await proc.stdin.drain()
+        proc.stdin.close()
+        try:
+            await proc.stdin.wait_closed()
+        except Exception:
+            pass
+    except (BrokenPipeError, ConnectionResetError, OSError):
+        try:
+            proc.stdin.close()
+        except Exception:
+            pass
+
+
+async def _drain_stderr(stream: asyncio.StreamReader | None, max_chars: int = 32768) -> str:
+    """Continuously drain stderr in the background so the OS pipe buffer never fills and blocks."""
+    if stream is None:
+        return ""
+    tail = ""
+    while True:
+        chunk = await stream.read(4096)
+        if not chunk:
+            break
+        piece = chunk.decode("utf-8", errors="replace")
+        if piece:
+            tail = (tail + piece)[-max_chars:]
+    return tail.strip()
 
 
 class AgyCliAdapter:
@@ -330,6 +365,8 @@ class AgyCliAdapter:
             sem = self._get_semaphore()
             async with sem:
                 proc_g: asyncio.subprocess.Process | None = None
+                stdin_task: asyncio.Task[None] | None = None
+                stderr_task: asyncio.Task[str] | None = None
                 loop = asyncio.get_running_loop()
                 deadline = (
                     (loop.time() + float(eff_timeout)) if eff_timeout and eff_timeout > 0 else None
@@ -344,13 +381,8 @@ class AgyCliAdapter:
                         limit=16 * 1024 * 1024,
                     )
                     assert proc_g.stdin is not None and proc_g.stdout is not None and proc_g.stderr is not None
-                    proc_g.stdin.write(prompt.encode("utf-8"))
-                    await proc_g.stdin.drain()
-                    proc_g.stdin.close()
-                    try:
-                        await proc_g.stdin.wait_closed()
-                    except Exception:
-                        pass
+                    stdin_task = asyncio.create_task(_feed_stdin(proc_g, prompt.encode("utf-8")))
+                    stderr_task = asyncio.create_task(_drain_stderr(proc_g.stderr))
 
                     yield CliStreamEvent(type="init", conversation_id=conversation_id)
                     collected: list[str] = []
@@ -378,7 +410,8 @@ class AgyCliAdapter:
                             )
 
                     await proc_g.wait()
-                    stderr_text = (await proc_g.stderr.read()).decode("utf-8", errors="replace").strip()
+                    await stdin_task
+                    stderr_text = await stderr_task
                     full_text = "".join(collected).strip()
                     if proc_g.returncode != 0 and not full_text:
                         raise CliExecutionError(
@@ -392,6 +425,13 @@ class AgyCliAdapter:
                 finally:
                     if proc_g is not None and proc_g.returncode is None:
                         await _terminate_process_tree(proc_g)
+                    for bg_task in (stdin_task, stderr_task):
+                        if bg_task is not None and not bg_task.done():
+                            bg_task.cancel()
+                            try:
+                                await bg_task
+                            except (asyncio.CancelledError, Exception):
+                                pass
             return
 
         cmd = [
@@ -419,6 +459,8 @@ class AgyCliAdapter:
         sem = self._get_semaphore()
         async with sem:
             proc: asyncio.subprocess.Process | None = None
+            stdin_task: asyncio.Task[None] | None = None
+            stderr_task: asyncio.Task[str] | None = None
             loop = asyncio.get_running_loop()
             deadline = (loop.time() + float(eff_timeout)) if eff_timeout and eff_timeout > 0 else None
 
@@ -443,13 +485,8 @@ class AgyCliAdapter:
                     )
                     + "\n"
                 )
-                proc.stdin.write(payload_line.encode("utf-8"))
-                await proc.stdin.drain()
-                proc.stdin.close()
-                try:
-                    await proc.stdin.wait_closed()
-                except Exception:
-                    pass
+                stdin_task = asyncio.create_task(_feed_stdin(proc, payload_line.encode("utf-8")))
+                stderr_task = asyncio.create_task(_drain_stderr(proc.stderr))
 
                 current_conv_id = conversation_id
                 emitted_delta = False
@@ -585,8 +622,8 @@ class AgyCliAdapter:
                         f"CLI process did not exit within {eff_timeout}s"
                     ) from exc
 
-                stderr_bytes = await proc.stderr.read()
-                stderr_text = stderr_bytes.decode("utf-8", errors="replace").strip()
+                await stdin_task
+                stderr_text = await stderr_task
 
                 if not got_result:
                     if proc.returncode != 0:
@@ -599,6 +636,13 @@ class AgyCliAdapter:
             finally:
                 if proc is not None and proc.returncode is None:
                     await _terminate_process_tree(proc)
+                for bg_task in (stdin_task, stderr_task):
+                    if bg_task is not None and not bg_task.done():
+                        bg_task.cancel()
+                        try:
+                            await bg_task
+                        except (asyncio.CancelledError, Exception):
+                            pass
 
     async def run_prompt(
         self,

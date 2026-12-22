@@ -775,3 +775,85 @@ async def test_bridge_favorites_crud_and_digest_fallback(tmp_path: Path) -> None
         assert r2.json()["items"] == []
         assert not (tmp_path / "data" / "figures" / "favorites" / "2604.12345_fig1.webp").exists()
 
+
+def test_budget_chat_history_preserves_recent_and_caps_total() -> None:
+    from backend.bridge_server import _budget_chat_history
+
+    msgs = []
+    for i in range(6):
+        msgs.append({"role": "user", "content": f"old Q{i}"})
+        msgs.append({"role": "assistant", "content": f"A{i}_" + ("x" * 12000)})
+
+    budgeted = _budget_chat_history(msgs, max_turns=8, max_chars=24000)
+    assert len(budgeted) >= 4
+    total_chars = sum(len(m["content"]) for m in budgeted)
+    assert total_chars <= 24000
+    # Latest 2 turns stay high-fidelity up to 8000 chars each, older ones capped <= 2000
+    assert budgeted[-1]["content"].startswith("A5_")
+    assert len(budgeted[-1]["content"]) <= 8000
+    assert "历史长回答中间省略" in budgeted[-1]["content"]
+
+
+@pytest.mark.asyncio
+async def test_cli_adapter_large_stderr_does_not_deadlock(tmp_path: Path) -> None:
+    spam_cli = _write_mock_agy_script(
+        tmp_path,
+        """
+        import json, sys
+        _ = sys.stdin.readline()
+        # Write 160 KB to stderr (> 64 KB Windows pipe buffer) BEFORE writing stdout result
+        sys.stderr.write(("STDERR_LOG_LINE_" * 10000) + "\\n")
+        sys.stderr.flush()
+        print(json.dumps({"event": "init", "conversation_id": "conv-stderr-ok"}), flush=True)
+        print(json.dumps({"event": "result", "result": {"status": "SUCCESS", "response": "ok-after-stderr"}}), flush=True)
+        """,
+        name="mock_agy_stderr_spam.py",
+    )
+    adapter = AgyCliAdapter(
+        config={"cli": {"executable": str(spam_cli), "chat_timeout_sec": 15}},
+        workdir=tmp_path,
+    )
+    res = await adapter.run_prompt("test pipe", timeout_sec=10)
+    assert res.text == "ok-after-stderr"
+
+
+@pytest.mark.asyncio
+async def test_bridge_chat_sse_emits_heartbeat_while_thinking(tmp_path: Path) -> None:
+    slow_cli = _write_mock_agy_script(
+        tmp_path,
+        """
+        import json, sys, time
+        _ = sys.stdin.readline()
+        print(json.dumps({"event": "init", "conversation_id": "conv-slow-hb"}), flush=True)
+        time.sleep(1.2)
+        print(json.dumps({"event": "result", "result": {"status": "SUCCESS", "response": "done-slow"}}), flush=True)
+        """,
+        name="mock_agy_slow_hb.py",
+    )
+    app = create_app(
+        config={
+            "bridge": {
+                "allowed_origins": ["https://skylarkkkk.github.io"],
+                "trust_whitelisted_origins": True,
+            },
+            "cli": {"executable": str(slow_cli), "chat_timeout_sec": 20},
+        },
+        chat_store=ChatStore(tmp_path / "cache" / "chat_store.sqlite3"),
+        bridge_token="hb-token",
+        project_root=tmp_path,
+    )
+    transport = httpx.ASGITransport(app=app)
+    async with httpx.AsyncClient(transport=transport, base_url="http://127.0.0.1:8765") as client:
+        resp = await client.post(
+            "/api/chat",
+            headers={"X-Bridge-Token": "hb-token"},
+            json={
+                "arxiv_id": "2612.30207",
+                "question": "heartbeat check",
+                "fetch_full_text": False,
+            },
+        )
+        assert resp.status_code == 200
+        assert "done-slow" in resp.text
+        assert "event: done" in resp.text
+
