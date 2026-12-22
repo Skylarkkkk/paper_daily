@@ -1,8 +1,19 @@
 {
-  "updated_at": "2026-12-21T09:40:09+08:00",
-  "total_days": 15,
-  "total_papers": 133,
+  "updated_at": "2026-12-22T09:46:27+08:00",
+  "total_days": 16,
+  "total_papers": 143,
   "dates": [
+    {
+      "date": "2026-12-22",
+      "edition_type": "weekday",
+      "total_papers": 10,
+      "dexterous_count": 5,
+      "expanded_count": 5,
+      "open_source_count": 0,
+      "five_star_count": 0,
+      "trend_preview": "- **世界-动作模型（WAM）向接触动力学与细粒度纠偏深化**：从纯本体感知重定位（PWAM）、触觉可微世界模型（TacMimic）到 V-JEPA 2 潜态流蒸馏（DexPrism）与末段失败对比引导（CALM），研究正集中攻克“接触临界点”的物理灵敏度与微小误差修正。...",
+      "has_weekly_spotlight": false
+    },
     {
       "date": "2026-12-21",
       "edition_type": "weekday",

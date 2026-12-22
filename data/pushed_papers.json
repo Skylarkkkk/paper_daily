@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T09:40:09+08:00",
+  "updated_at": "2026-12-22T09:46:27+08:00",
   "entries": [
     {
       "arxiv_id": "2612.07741",
@@ -931,6 +931,76 @@
       "normalized_title": "arc-agi-3d:benchmarkingtaskexecutionfromabstractgoalsinsimulated3denvironments",
       "title_en": "ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments",
       "pushed_date": "2026-12-21"
+    },
+    {
+      "arxiv_id": "2612.30207",
+      "normalized_url": "https://arxiv.org/abs/2612.30207",
+      "normalized_title": "dexterousin-handreorientationviaproprioceptiveworldactionmodel",
+      "title_en": "Dexterous In-Hand Reorientation via Proprioceptive World Action Model",
+      "pushed_date": "2026-12-22"
+    },
+    {
+      "arxiv_id": "2612.29869",
+      "normalized_url": "https://arxiv.org/abs/2612.29869",
+      "normalized_title": "dexprism:decouplingdemonstrationfuturesintolatentanticipationandflowcorrectionfordexterousvlas",
+      "title_en": "DexPrism: Decoupling Demonstration Futures into Latent Anticipation and Flow Correction for Dexterous VLAs",
+      "pushed_date": "2026-12-22"
+    },
+    {
+      "arxiv_id": "2612.30622",
+      "normalized_url": "https://arxiv.org/abs/2612.30622",
+      "normalized_title": "tacmimic:tactile-awareworldmodelisallyouneedfordexteroushand-objecttrackingcontrol",
+      "title_en": "TacMimic: Tactile-Aware World Model Is All You Need for Dexterous Hand-Object Tracking Control",
+      "pushed_date": "2026-12-22"
+    },
+    {
+      "arxiv_id": "2612.29980",
+      "normalized_url": "https://arxiv.org/abs/2612.29980",
+      "normalized_title": "interharness:agenticsynthesisofdiversedexteroushumanoidloco-manipulation",
+      "title_en": "InterHarness: Agentic Synthesis of Diverse Dexterous Humanoid Loco-Manipulation",
+      "pushed_date": "2026-12-22"
+    },
+    {
+      "arxiv_id": "2612.30130",
+      "normalized_url": "https://arxiv.org/abs/2612.30130",
+      "normalized_title": "dexskydive:real-timecomputer-useagentssteerin-handmanipulationthroughacurvedynamicsmodel",
+      "title_en": "DexSkydive: Real-Time Computer-Use Agents Steer In-Hand Manipulation through a Curve Dynamics Model",
+      "pushed_date": "2026-12-22"
+    },
+    {
+      "arxiv_id": "2612.30834",
+      "normalized_url": "https://arxiv.org/abs/2612.30834",
+      "normalized_title": "manicycle:closingthelooponpolicyself-improvementwithweightediting",
+      "title_en": "ManiCycle: Closing the Loop on Policy Self-Improvement with Weight Editing",
+      "pushed_date": "2026-12-22"
+    },
+    {
+      "arxiv_id": "2612.31345",
+      "normalized_url": "https://arxiv.org/abs/2612.31345",
+      "normalized_title": "aurorua:trainingvlmsintoopen-sourcerobot-useagentswithreflectivefine-tuning",
+      "title_en": "AuroRUA: Training VLMs into Open-Source Robot-Use Agents with Reflective Fine-Tuning",
+      "pushed_date": "2026-12-22"
+    },
+    {
+      "arxiv_id": "2612.30343",
+      "normalized_url": "https://arxiv.org/abs/2612.30343",
+      "normalized_title": "factoredq-chunking",
+      "title_en": "Factored Q-Chunking",
+      "pushed_date": "2026-12-22"
+    },
+    {
+      "arxiv_id": "2612.30695",
+      "normalized_url": "https://arxiv.org/abs/2612.30695",
+      "normalized_title": "ds-grpo:noise-spaceadaptationofdiffusionpolicieswithaction-spaceverification",
+      "title_en": "DS-GRPO: Noise-Space Adaptation of Diffusion Policies with Action-Space Verification",
+      "pushed_date": "2026-12-22"
+    },
+    {
+      "arxiv_id": "2612.30370",
+      "normalized_url": "https://arxiv.org/abs/2612.30370",
+      "normalized_title": "learningfromlast-milefailuresinfine-grainedroboticmanipulation",
+      "title_en": "Learning from Last-Mile Failures in Fine-Grained Robotic Manipulation",
+      "pushed_date": "2026-12-22"
     }
   ]
 }
