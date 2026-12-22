@@ -25,6 +25,7 @@ export function renderLatex(latex: string, displayMode = false): string {
   try {
     html = katex.renderToString(cleaned, {
       displayMode,
+      output: 'html',
       throwOnError: false,
       strict: 'ignore',
       trust: false,

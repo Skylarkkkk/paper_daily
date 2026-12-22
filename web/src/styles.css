@@ -1849,14 +1849,15 @@ button:disabled {
   position: relative;
   flex: 1;
   min-height: 0;
-  display: flex;
-  flex-direction: column;
 }
 
 .chat-messages {
-  flex: 1;
+  position: absolute;
+  inset: 0;
   overflow-y: auto;
-  overflow-anchor: auto;
+  overscroll-behavior: contain;
+  contain: strict;
+  will-change: scroll-position;
   padding: 12px;
   display: flex;
   flex-direction: column;
@@ -1970,11 +1971,61 @@ button:disabled {
   line-height: 1.55;
   max-width: 100%;
   word-break: break-word;
-  contain: layout style;
+  flex-shrink: 0;
 }
 
-.chat-bubble--completed {
-  contain: layout style;
+.folded-reply-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.folded-reply-preview {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.folded-reply-btn {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--accent-border);
+  background: var(--surface);
+  color: var(--accent);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.folded-reply-btn:hover {
+  background: var(--accent-soft);
+}
+
+.bubble-fold-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.73rem;
+  font-weight: 500;
+  cursor: pointer;
+  margin-right: 6px;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.bubble-fold-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
 }
 
 .streaming-md-wrap > .math-md + .math-md {
@@ -2077,6 +2128,7 @@ button:disabled {
 
 .chat-composer textarea {
   width: 100%;
+  field-sizing: content;
   min-height: 68px;
   max-height: 168px;
   resize: none;

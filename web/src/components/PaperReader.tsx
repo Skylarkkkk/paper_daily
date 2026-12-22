@@ -163,20 +163,22 @@ export function PaperReader({
     setFloatingSel({ text, x, y });
   }, []);
 
+  const hasFloatingSel = Boolean(floatingSel);
   useEffect(() => {
+    if (!hasFloatingSel) return;
     const handleScroll = () => setFloatingSel(null);
     const handleMouseDown = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
       if (target && target.closest('.highlight-ask-btn')) return;
       // Selection clears naturally if user clicks elsewhere
     };
-    window.addEventListener('scroll', handleScroll, true);
-    window.addEventListener('mousedown', handleMouseDown);
+    window.addEventListener('scroll', handleScroll, { capture: true, passive: true });
+    window.addEventListener('mousedown', handleMouseDown, { passive: true });
     return () => {
-      window.removeEventListener('scroll', handleScroll, true);
+      window.removeEventListener('scroll', handleScroll, { capture: true });
       window.removeEventListener('mousedown', handleMouseDown);
     };
-  }, []);
+  }, [hasFloatingSel]);
 
   const handleAskSelectedText = () => {
     if (!floatingSel) return;
