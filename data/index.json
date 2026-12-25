@@ -1,8 +1,19 @@
 {
-  "updated_at": "2026-12-22T09:46:27+08:00",
-  "total_days": 16,
-  "total_papers": 143,
+  "updated_at": "2026-12-25T09:45:13+08:00",
+  "total_days": 17,
+  "total_papers": 153,
   "dates": [
+    {
+      "date": "2026-12-25",
+      "edition_type": "weekday",
+      "total_papers": 10,
+      "dexterous_count": 5,
+      "expanded_count": 5,
+      "open_source_count": 3,
+      "five_star_count": 3,
+      "trend_preview": "- **触觉-几何融合与盲操手内操作走向真机闭环**：《Belief in Hand》《TacSpace》与《Touch-AoE》将粒子信念估计、运动学手部锚点及第一视角触觉-几何联合表征融入流匹配与 RL 策略，推动灵巧手在无视觉或强遮挡接触任务中实现高成功率真机迁移。...",
+      "has_weekly_spotlight": false
+    },
     {
       "date": "2026-12-22",
       "edition_type": "weekday",

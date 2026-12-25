@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T09:46:27+08:00",
+  "updated_at": "2026-12-25T09:45:13+08:00",
   "entries": [
     {
       "arxiv_id": "2612.07741",
@@ -1001,6 +1001,76 @@
       "normalized_title": "learningfromlast-milefailuresinfine-grainedroboticmanipulation",
       "title_en": "Learning from Last-Mile Failures in Fine-Grained Robotic Manipulation",
       "pushed_date": "2026-12-22"
+    },
+    {
+      "arxiv_id": "2612.39744",
+      "normalized_url": "https://arxiv.org/abs/2612.39744",
+      "normalized_title": "beliefinhand:purelytactileobjectreorientationfromunknowninitialposes",
+      "title_en": "Belief in Hand: Purely Tactile Object Reorientation from Unknown Initial Poses",
+      "pushed_date": "2026-12-25"
+    },
+    {
+      "arxiv_id": "2612.39639",
+      "normalized_url": "https://arxiv.org/abs/2612.39639",
+      "normalized_title": "tacspace:kinematichand-cloudqueryingwithspatialtactile-geometricfusionforcontact-richdexterousmanipulation",
+      "title_en": "TacSpace: Kinematic Hand-Cloud Querying with Spatial Tactile-Geometric Fusion for Contact-Rich Dexterous Manipulation",
+      "pushed_date": "2026-12-25"
+    },
+    {
+      "arxiv_id": "2612.39492",
+      "normalized_url": "https://arxiv.org/abs/2612.39492",
+      "normalized_title": "fastwhirl:acceleratingandstabilizingpolicylearningforin-handmanipulation",
+      "title_en": "FastWhirl: Accelerating and Stabilizing Policy Learning for In-Hand Manipulation",
+      "pushed_date": "2026-12-25"
+    },
+    {
+      "arxiv_id": "2612.39252",
+      "normalized_url": "https://arxiv.org/abs/2612.39252",
+      "normalized_title": "ego2dex:learningdexterousmanipulationthroughsharedhuman-robothandlatents",
+      "title_en": "Ego2Dex: Learning Dexterous Manipulation through Shared Human-Robot Hand Latents",
+      "pushed_date": "2026-12-25"
+    },
+    {
+      "arxiv_id": "2612.37032",
+      "normalized_url": "https://arxiv.org/abs/2612.37032",
+      "normalized_title": "touch-aoe:jointtactileandgeometricmodelingofegocentrichandmanipulation",
+      "title_en": "Touch-AoE: Joint Tactile and Geometric Modeling of Egocentric Hand Manipulation",
+      "pushed_date": "2026-12-25"
+    },
+    {
+      "arxiv_id": "2612.39768",
+      "normalized_url": "https://arxiv.org/abs/2612.39768",
+      "normalized_title": "mimicnow:full-coverage,large-scalemotiontrackinginminutesviaworld-modelcurricula",
+      "title_en": "MimicNow: Full-Coverage, Large-Scale Motion Tracking in Minutes via World-Model Curricula",
+      "pushed_date": "2026-12-25"
+    },
+    {
+      "arxiv_id": "2612.39249",
+      "normalized_url": "https://arxiv.org/abs/2612.39249",
+      "normalized_title": "dashforl:stabilizingandacceleratingcontact-richfirst-orderreinforcementlearning",
+      "title_en": "DashFORL: Stabilizing and Accelerating Contact-Rich First-Order Reinforcement Learning",
+      "pushed_date": "2026-12-25"
+    },
+    {
+      "arxiv_id": "2612.39739",
+      "normalized_url": "https://arxiv.org/abs/2612.39739",
+      "normalized_title": "theharness:oneagentharnessforanythingthatacts",
+      "title_en": "The Harness: One Agent Harness for Anything that Acts",
+      "pushed_date": "2026-12-25"
+    },
+    {
+      "arxiv_id": "2612.39169",
+      "normalized_url": "https://arxiv.org/abs/2612.39169",
+      "normalized_title": "marple:largelanguagemodelsarescalablerobotpolicylearners",
+      "title_en": "MARPLE: Large Language Models Are Scalable Robot Policy Learners",
+      "pushed_date": "2026-12-25"
+    },
+    {
+      "arxiv_id": "2612.38896",
+      "normalized_url": "https://arxiv.org/abs/2612.38896",
+      "normalized_title": "environment-freelearningfromagenttrajectorieswithbottleneckupsampling",
+      "title_en": "Environment-Free Learning from Agent Trajectories with Bottleneck Upsampling",
+      "pushed_date": "2026-12-25"
     }
   ]
 }
