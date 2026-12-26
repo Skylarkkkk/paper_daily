@@ -1,8 +1,19 @@
 {
-  "updated_at": "2026-12-25T09:45:13+08:00",
-  "total_days": 17,
-  "total_papers": 153,
+  "updated_at": "2026-12-26T09:45:17+08:00",
+  "total_days": 18,
+  "total_papers": 163,
   "dates": [
+    {
+      "date": "2026-12-26",
+      "edition_type": "saturday",
+      "total_papers": 10,
+      "dexterous_count": 5,
+      "expanded_count": 5,
+      "open_source_count": 6,
+      "five_star_count": 4,
+      "trend_preview": "- **Robot-Use Agent 向双灵巧手与真机闭环加速渗透**：WEDex、COLD、η_0 与 RUA-R1 集中验证了大模型通过工具调用、物理纠错与异构仿真纯在线 RL 直接操控高维机械臂与多指灵巧手的路径，但长程接触耦合与跨次稳定性仍是核心瓶颈。\n- **世...",
+      "has_weekly_spotlight": false
+    },
     {
       "date": "2026-12-25",
       "edition_type": "weekday",

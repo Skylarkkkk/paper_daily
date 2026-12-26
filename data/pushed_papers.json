@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T09:45:13+08:00",
+  "updated_at": "2026-12-26T09:45:17+08:00",
   "entries": [
     {
       "arxiv_id": "2612.07741",
@@ -1071,6 +1071,76 @@
       "normalized_title": "environment-freelearningfromagenttrajectorieswithbottleneckupsampling",
       "title_en": "Environment-Free Learning from Agent Trajectories with Bottleneck Upsampling",
       "pushed_date": "2026-12-25"
+    },
+    {
+      "arxiv_id": "2612.40532",
+      "normalized_url": "https://arxiv.org/abs/2612.40532",
+      "normalized_title": "wedex:canfrontiermodelscontroltwodexteroushandsintherealworld?",
+      "title_en": "WEDex: Can Frontier Models Control Two Dexterous Hands in the Real World?",
+      "pushed_date": "2026-12-26"
+    },
+    {
+      "arxiv_id": "2612.41243",
+      "normalized_url": "https://arxiv.org/abs/2612.41243",
+      "normalized_title": "yanling:contact-centrichumanoidskilllearningfromlanguageandhumandemonstrations",
+      "title_en": "YanLing: Contact-Centric Humanoid Skill Learning from Language and Human Demonstrations",
+      "pushed_date": "2026-12-26"
+    },
+    {
+      "arxiv_id": "2612.41132",
+      "normalized_url": "https://arxiv.org/abs/2612.41132",
+      "normalized_title": "cold:correctingopen-loopdexteroustrajectoriesfromreinforcementlearningwithllmsandhumanfeedback",
+      "title_en": "COLD: Correcting Open-Loop Dexterous Trajectories from Reinforcement Learning with LLMs and Human Feedback",
+      "pushed_date": "2026-12-26"
+    },
+    {
+      "arxiv_id": "2612.35449",
+      "normalized_url": "https://arxiv.org/abs/2612.35449",
+      "normalized_title": "dexwla:scalingembodiedfoundationmodelsforagenticdexterousmanipulation",
+      "title_en": "DexWLA: Scaling Embodied Foundation Models for Agentic Dexterous Manipulation",
+      "pushed_date": "2026-12-26"
+    },
+    {
+      "arxiv_id": "2612.35975",
+      "normalized_url": "https://arxiv.org/abs/2612.35975",
+      "normalized_title": "fovi-dex:foveationenablesefficientperceptivelearningofdexterousmanipulationinsimulation",
+      "title_en": "FOVI-Dex: Foveation enables efficient perceptive learning of dexterous manipulation in simulation",
+      "pushed_date": "2026-12-26"
+    },
+    {
+      "arxiv_id": "2612.40976",
+      "normalized_url": "https://arxiv.org/abs/2612.40976",
+      "normalized_title": "$η_0$:ontheemergenceofrobotusecapabilitiesinagenticmodels",
+      "title_en": "$η_0$: On the Emergence of Robot Use Capabilities in Agentic Models",
+      "pushed_date": "2026-12-26"
+    },
+    {
+      "arxiv_id": "2612.41454",
+      "normalized_url": "https://arxiv.org/abs/2612.41454",
+      "normalized_title": "wambeatsvlaonmosttasksinacontrolledcomparison",
+      "title_en": "WAM Beats VLA on Most Tasks in a Controlled Comparison",
+      "pushed_date": "2026-12-26"
+    },
+    {
+      "arxiv_id": "2612.41437",
+      "normalized_url": "https://arxiv.org/abs/2612.41437",
+      "normalized_title": "rua-r1:scalingreinforcementlearningacrossheterogeneoussimulatorsforrobot-useagents",
+      "title_en": "RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents",
+      "pushed_date": "2026-12-26"
+    },
+    {
+      "arxiv_id": "2612.41128",
+      "normalized_url": "https://arxiv.org/abs/2612.41128",
+      "normalized_title": "mf-opd:on-policydistillationformulti-taskflowvlas",
+      "title_en": "MF-OPD: On-Policy Distillation for Multi-Task Flow VLAs",
+      "pushed_date": "2026-12-26"
+    },
+    {
+      "arxiv_id": "2612.41057",
+      "normalized_url": "https://arxiv.org/abs/2612.41057",
+      "normalized_title": "nesterovpolicyoptimization",
+      "title_en": "Nesterov Policy Optimization",
+      "pushed_date": "2026-12-26"
     }
   ]
 }
