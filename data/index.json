@@ -1,8 +1,19 @@
 {
-  "updated_at": "2026-12-26T09:45:17+08:00",
-  "total_days": 18,
-  "total_papers": 163,
+  "updated_at": "2026-12-27T09:47:07+08:00",
+  "total_days": 19,
+  "total_papers": 173,
   "dates": [
+    {
+      "date": "2026-12-27",
+      "edition_type": "sunday",
+      "total_papers": 10,
+      "dexterous_count": 5,
+      "expanded_count": 5,
+      "open_source_count": 1,
+      "five_star_count": 0,
+      "trend_preview": "- **Agentic 策略全面向高维灵巧操作渗透**：从 57 自由度双臂灵巧手代码策略（ProDigi）、自进化手内操作（EvoDex），到真机感知工具共进化（Obs2Act）与过期上下文熔断（RUA-Forget），本周 Robot-Use Agent 已从高层规划深...",
+      "has_weekly_spotlight": true
+    },
     {
       "date": "2026-12-26",
       "edition_type": "saturday",

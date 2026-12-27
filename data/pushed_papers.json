@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T09:45:17+08:00",
+  "updated_at": "2026-12-27T09:47:07+08:00",
   "entries": [
     {
       "arxiv_id": "2612.07741",
@@ -1141,6 +1141,76 @@
       "normalized_title": "nesterovpolicyoptimization",
       "title_en": "Nesterov Policy Optimization",
       "pushed_date": "2026-12-26"
+    },
+    {
+      "arxiv_id": "2612.41434",
+      "normalized_url": "https://arxiv.org/abs/2612.41434",
+      "normalized_title": "prodigi:towardsgeneralizeddexterousmanipulationwithagenticpolicies",
+      "title_en": "ProDigi: Towards Generalized Dexterous Manipulation with Agentic Policies",
+      "pushed_date": "2026-12-27"
+    },
+    {
+      "arxiv_id": "2612.32395",
+      "normalized_url": "https://arxiv.org/abs/2612.32395",
+      "normalized_title": "evodex:unlockingcomplexdexterousmanipulationwithself-evolvingagents",
+      "title_en": "EvoDex: Unlocking Complex Dexterous Manipulation with Self-Evolving Agents",
+      "pushed_date": "2026-12-27"
+    },
+    {
+      "arxiv_id": "2612.40788",
+      "normalized_url": "https://arxiv.org/abs/2612.40788",
+      "normalized_title": "dextrust:learningdexterousmanipulationfromnoisyhand-objectestimatesinmonocularvideos",
+      "title_en": "DexTrust: Learning Dexterous Manipulation from Noisy Hand-Object Estimates in Monocular Videos",
+      "pushed_date": "2026-12-27"
+    },
+    {
+      "arxiv_id": "2612.40583",
+      "normalized_url": "https://arxiv.org/abs/2612.40583",
+      "normalized_title": "leanretarget:areweovercomplicatingphysics-baseddexterousretargeting?",
+      "title_en": "LeanRetarget: Are We Overcomplicating Physics-Based Dexterous Retargeting?",
+      "pushed_date": "2026-12-27"
+    },
+    {
+      "arxiv_id": "2612.36161",
+      "normalized_url": "https://arxiv.org/abs/2612.36161",
+      "normalized_title": "dexdual:coordination-awareandcontact-guidedactiongenerationforhigh-dofbimanualdexterousmanipulation",
+      "title_en": "DexDual: Coordination-Aware and Contact-Guided Action Generation for High-DoF Bimanual Dexterous Manipulation",
+      "pushed_date": "2026-12-27"
+    },
+    {
+      "arxiv_id": "2612.40758",
+      "normalized_url": "https://arxiv.org/abs/2612.40758",
+      "normalized_title": "hi-h2h:humanmotionmid-trainingfordata-efficienthumanoidlearning",
+      "title_en": "Hi-H2H: Human Motion Mid-Training for Data-Efficient Humanoid Learning",
+      "pushed_date": "2026-12-27"
+    },
+    {
+      "arxiv_id": "2612.40796",
+      "normalized_url": "https://arxiv.org/abs/2612.40796",
+      "normalized_title": "origin-0:embracingaction-centricphysicalaipretraining",
+      "title_en": "ORIGIN-0: Embracing Action-Centric Physical AI Pretraining",
+      "pushed_date": "2026-12-27"
+    },
+    {
+      "arxiv_id": "2612.40783",
+      "normalized_url": "https://arxiv.org/abs/2612.40783",
+      "normalized_title": "obs2act:co-evolvingreusabletoolsandtaskexperiencefromstructuredexecutionfeedback",
+      "title_en": "Obs2Act: Co-Evolving Reusable Tools and Task Experience from Structured Execution Feedback",
+      "pushed_date": "2026-12-27"
+    },
+    {
+      "arxiv_id": "2612.41181",
+      "normalized_url": "https://arxiv.org/abs/2612.41181",
+      "normalized_title": "whenshouldrobot-useagentsforget?",
+      "title_en": "When Should Robot-Use Agents Forget?",
+      "pushed_date": "2026-12-27"
+    },
+    {
+      "arxiv_id": "2612.40955",
+      "normalized_url": "https://arxiv.org/abs/2612.40955",
+      "normalized_title": "crema:stablerlinllmswithoutimportanceratiosorrouterreplay",
+      "title_en": "CREMA: Stable RL in LLMs without importance ratios or router replay",
+      "pushed_date": "2026-12-27"
     }
   ]
 }
