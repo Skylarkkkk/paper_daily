@@ -1,8 +1,19 @@
 {
-  "updated_at": "2026-12-27T09:47:07+08:00",
-  "total_days": 19,
-  "total_papers": 173,
+  "updated_at": "2026-12-28T09:45:54+08:00",
+  "total_days": 20,
+  "total_papers": 183,
   "dates": [
+    {
+      "date": "2026-12-28",
+      "edition_type": "weekday",
+      "total_papers": 10,
+      "dexterous_count": 5,
+      "expanded_count": 5,
+      "open_source_count": 0,
+      "five_star_count": 1,
+      "trend_preview": "- **功能性灵巧操作与跨本体零样本泛化**：CrossFunGrasp、Grasp2Use 与 AgenDexGrasp 分别通过接触解耦优化、人类参考打分器与代码智能体技能库，推动多指灵巧手从单纯稳态抓取迈向跨构型功能性工具使用。\n- **超越成功率的物理接触与触觉细粒...",
+      "has_weekly_spotlight": false
+    },
     {
       "date": "2026-12-27",
       "edition_type": "sunday",

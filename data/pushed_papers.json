@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T09:47:07+08:00",
+  "updated_at": "2026-12-28T09:45:54+08:00",
   "entries": [
     {
       "arxiv_id": "2612.07741",
@@ -1211,6 +1211,76 @@
       "normalized_title": "crema:stablerlinllmswithoutimportanceratiosorrouterreplay",
       "title_en": "CREMA: Stable RL in LLMs without importance ratios or router replay",
       "pushed_date": "2026-12-27"
+    },
+    {
+      "arxiv_id": "2612.38805",
+      "normalized_url": "https://arxiv.org/abs/2612.38805",
+      "normalized_title": "crossfungrasp:cross-embodimentfunctionalgraspsynthesisviacoordinatedoptimizationoffunctionalcontactsandgraspstability",
+      "title_en": "CrossFunGrasp: Cross-Embodiment Functional Grasp Synthesis via Coordinated Optimization of Functional Contacts and Grasp Stability",
+      "pushed_date": "2026-12-28"
+    },
+    {
+      "arxiv_id": "2612.38303",
+      "normalized_url": "https://arxiv.org/abs/2612.38303",
+      "normalized_title": "dexgauge:benchmarkingdexterousmanipulationbeyondtasksuccess",
+      "title_en": "DexGauge: Benchmarking Dexterous Manipulation Beyond Task Success",
+      "pushed_date": "2026-12-28"
+    },
+    {
+      "arxiv_id": "2612.37691",
+      "normalized_url": "https://arxiv.org/abs/2612.37691",
+      "normalized_title": "keep-in-touch(kit):preservingtask-criticalcontactinhumanoidloco-manipulationusinggeneratedhumanvideo",
+      "title_en": "Keep-In-Touch (KIT): Preserving Task-Critical Contact in Humanoid Loco-Manipulation Using Generated Human Video",
+      "pushed_date": "2026-12-28"
+    },
+    {
+      "arxiv_id": "2612.37328",
+      "normalized_url": "https://arxiv.org/abs/2612.37328",
+      "normalized_title": "agendexgrasp:universalcross-embodimentdexterousgraspingwithagent-learnedskills",
+      "title_en": "AgenDexGrasp: Universal Cross-Embodiment Dexterous Grasping with Agent-Learned Skills",
+      "pushed_date": "2026-12-28"
+    },
+    {
+      "arxiv_id": "2612.36388",
+      "normalized_url": "https://arxiv.org/abs/2612.36388",
+      "normalized_title": "grasp2use:human-guidedgraspscoringforreinforcementlearninginfunctionaltoolmanipulation",
+      "title_en": "Grasp2Use: Human-Guided Grasp Scoring for Reinforcement Learning in Functional Tool Manipulation",
+      "pushed_date": "2026-12-28"
+    },
+    {
+      "arxiv_id": "2612.41331",
+      "normalized_url": "https://arxiv.org/abs/2612.41331",
+      "normalized_title": "groundedrua:localphysicalgroundingforlong-horizonrobot-useagents",
+      "title_en": "GroundedRUA: Local Physical Grounding for Long-Horizon Robot-Use Agents",
+      "pushed_date": "2026-12-28"
+    },
+    {
+      "arxiv_id": "2612.40549",
+      "normalized_url": "https://arxiv.org/abs/2612.40549",
+      "normalized_title": "looprua:aself-improvingrobot-useagent:thewinningsolutiontophyrc2027phase1",
+      "title_en": "LoopRUA: A Self-Improving Robot-Use Agent: the Winning Solution to PhyRC 2027 Phase 1",
+      "pushed_date": "2026-12-28"
+    },
+    {
+      "arxiv_id": "2612.40741",
+      "normalized_url": "https://arxiv.org/abs/2612.40741",
+      "normalized_title": "r3m-wam:rethinkingend-to-endmemorysupervisionforhistory-dependentroboticmanipulation",
+      "title_en": "R3M-WAM: Rethinking End-to-End Memory Supervision for History-Dependent Robotic Manipulation",
+      "pushed_date": "2026-12-28"
+    },
+    {
+      "arxiv_id": "2612.41247",
+      "normalized_url": "https://arxiv.org/abs/2612.41247",
+      "normalized_title": "ppato:whole-bodytrajectoryoptimizationwithatracking-policypriorforhumanoid-objectinteraction",
+      "title_en": "PPATO: Whole-Body Trajectory Optimization with a Tracking-Policy Prior for Humanoid-Object Interaction",
+      "pushed_date": "2026-12-28"
+    },
+    {
+      "arxiv_id": "2612.40728",
+      "normalized_url": "https://arxiv.org/abs/2612.40728",
+      "normalized_title": "groupadvantage-invariancepolicyoptimization",
+      "title_en": "Group Advantage-Invariance Policy Optimization",
+      "pushed_date": "2026-12-28"
     }
   ]
 }
