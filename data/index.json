@@ -1,8 +1,19 @@
 {
-  "updated_at": "2026-12-28T09:45:54+08:00",
-  "total_days": 20,
-  "total_papers": 183,
+  "updated_at": "2026-12-29T09:45:49+08:00",
+  "total_days": 21,
+  "total_papers": 193,
   "dates": [
+    {
+      "date": "2026-12-29",
+      "edition_type": "weekday",
+      "total_papers": 10,
+      "dexterous_count": 5,
+      "expanded_count": 5,
+      "open_source_count": 1,
+      "five_star_count": 0,
+      "trend_preview": "- **显式几何/视觉中间表征破局高维灵巧控制**：Linker-IRIS（任务关键帧）、MWMs（稠密运动+深度联合预测）与单样本关键点重定向（2612.41192）不约而同地弱化端到端黑盒直出，转向以显式几何、运动或接触点表征衔接高层推理与底层执行。\n- **VLA 迈...",
+      "has_weekly_spotlight": false
+    },
     {
       "date": "2026-12-28",
       "edition_type": "weekday",

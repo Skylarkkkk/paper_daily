@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T09:45:54+08:00",
+  "updated_at": "2026-12-29T09:45:49+08:00",
   "entries": [
     {
       "arxiv_id": "2612.07741",
@@ -1281,6 +1281,76 @@
       "normalized_title": "groupadvantage-invariancepolicyoptimization",
       "title_en": "Group Advantage-Invariance Policy Optimization",
       "pushed_date": "2026-12-28"
+    },
+    {
+      "arxiv_id": "2612.37123",
+      "normalized_url": "https://arxiv.org/abs/2612.37123",
+      "normalized_title": "linker-iris:imaginedreferencesforinteractionsynthesis",
+      "title_en": "Linker-IRIS: Imagined References for Interaction Synthesis",
+      "pushed_date": "2026-12-29"
+    },
+    {
+      "arxiv_id": "2612.36166",
+      "normalized_url": "https://arxiv.org/abs/2612.36166",
+      "normalized_title": "memseek:learningwhole-bodysearchandspatial-memoryrecallforhumanoidvlas",
+      "title_en": "MemSeek: Learning Whole-Body Search and Spatial-Memory Recall for Humanoid VLAs",
+      "pushed_date": "2026-12-29"
+    },
+    {
+      "arxiv_id": "2612.34442",
+      "normalized_url": "https://arxiv.org/abs/2612.34442",
+      "normalized_title": "pianospline:hardware-groundedreceding-horizonsplineoptimizationforbimanualpianoplayingwithdexteroushands",
+      "title_en": "PianoSpline: Hardware-Grounded Receding-Horizon Spline Optimization for Bimanual Piano Playing with Dexterous Hands",
+      "pushed_date": "2026-12-29"
+    },
+    {
+      "arxiv_id": "2612.34384",
+      "normalized_url": "https://arxiv.org/abs/2612.34384",
+      "normalized_title": "afterimage:object-groundedattentionforvision-language-actionpolicies",
+      "title_en": "AfterImage: Object-Grounded Attention for Vision-Language-Action Policies",
+      "pushed_date": "2026-12-29"
+    },
+    {
+      "arxiv_id": "2612.32280",
+      "normalized_url": "https://arxiv.org/abs/2612.32280",
+      "normalized_title": "mirohoi:frommulti-viewhuman-objectinteractiontocross-embodimentrobotlearning",
+      "title_en": "MiroHOI: From Multi-View Human-Object Interaction to Cross-Embodiment Robot Learning",
+      "pushed_date": "2026-12-29"
+    },
+    {
+      "arxiv_id": "2612.41448",
+      "normalized_url": "https://arxiv.org/abs/2612.41448",
+      "normalized_title": "motionworldmodelsforrobotcontrol",
+      "title_en": "Motion World Models for Robot Control",
+      "pushed_date": "2026-12-29"
+    },
+    {
+      "arxiv_id": "2612.41192",
+      "normalized_url": "https://arxiv.org/abs/2612.41192",
+      "normalized_title": "one-shotcontact-richmanipulationviakeypoint-anchoredretargeting",
+      "title_en": "One-shot contact-rich manipulation via keypoint-anchored retargeting",
+      "pushed_date": "2026-12-29"
+    },
+    {
+      "arxiv_id": "2612.41052",
+      "normalized_url": "https://arxiv.org/abs/2612.41052",
+      "normalized_title": "physbarrier-wm:division-freepolytopecontrolbarriers,statelessantitheticdithering,andstructure-preservingonlineworldmodels",
+      "title_en": "PhysBarrier-WM: Division-Free Polytope Control Barriers, Stateless Antithetic Dithering, and Structure-Preserving Online World Models",
+      "pushed_date": "2026-12-29"
+    },
+    {
+      "arxiv_id": "2612.41298",
+      "normalized_url": "https://arxiv.org/abs/2612.41298",
+      "normalized_title": "leveraginggenerativeuncertaintymodelingfordistributionallyrobustofflinereinforcementlearning",
+      "title_en": "Leveraging Generative Uncertainty Modeling for Distributionally Robust Offline Reinforcement Learning",
+      "pushed_date": "2026-12-29"
+    },
+    {
+      "arxiv_id": "2612.41035",
+      "normalized_url": "https://arxiv.org/abs/2612.41035",
+      "normalized_title": "wsp4vla:cross-taskgeneralizationinweightspaceprogrammingforvision-language-actionmodels",
+      "title_en": "WSP4VLA: Cross-Task Generalization in Weight Space Programming for Vision-Language-Action Models",
+      "pushed_date": "2026-12-29"
     }
   ]
 }
