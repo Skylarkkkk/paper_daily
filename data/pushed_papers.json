@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T09:45:49+08:00",
+  "updated_at": "2026-12-30T09:44:09+08:00",
   "entries": [
     {
       "arxiv_id": "2612.07741",
@@ -1351,6 +1351,69 @@
       "normalized_title": "wsp4vla:cross-taskgeneralizationinweightspaceprogrammingforvision-language-actionmodels",
       "title_en": "WSP4VLA: Cross-Task Generalization in Weight Space Programming for Vision-Language-Action Models",
       "pushed_date": "2026-12-29"
+    },
+    {
+      "arxiv_id": "2612.44304",
+      "normalized_url": "https://arxiv.org/abs/2612.44304",
+      "normalized_title": "paidex:denseinteractioncaptionisallyouneed",
+      "title_en": "Paidex: Dense Interaction Caption is All You Need",
+      "pushed_date": "2026-12-30"
+    },
+    {
+      "arxiv_id": "2612.44851",
+      "normalized_url": "https://arxiv.org/abs/2612.44851",
+      "normalized_title": "mxi-heft:outcome-drivendexterouscontrolfromincompleteintents",
+      "title_en": "MXI-Heft: Outcome-Driven Dexterous Control from Incomplete Intents",
+      "pushed_date": "2026-12-30"
+    },
+    {
+      "arxiv_id": "2612.44305",
+      "normalized_url": "https://arxiv.org/abs/2612.44305",
+      "normalized_title": "unifyingfingertipmotionandjointposturefordexteroushandretargeting",
+      "title_en": "Unifying Fingertip Motion and Joint Posture for Dexterous Hand Retargeting",
+      "pushed_date": "2026-12-30"
+    },
+    {
+      "arxiv_id": "2612.43260",
+      "normalized_url": "https://arxiv.org/abs/2612.43260",
+      "normalized_title": "dextacmimic:towardlong-horizondexterousmanipulationviatouchworldmodeling",
+      "title_en": "DexTacMimic: Toward Long-Horizon Dexterous Manipulation via Touch World Modeling",
+      "pushed_date": "2026-12-30"
+    },
+    {
+      "arxiv_id": "2612.44337",
+      "normalized_url": "https://arxiv.org/abs/2612.44337",
+      "normalized_title": "dm1-flash:towardsdexterousintelligence",
+      "title_en": "DM1-Flash: Towards Dexterous Intelligence",
+      "pushed_date": "2026-12-30"
+    },
+    {
+      "arxiv_id": "2612.45317",
+      "normalized_url": "https://arxiv.org/abs/2612.45317",
+      "normalized_title": "$η_0$-rltowardsgeneralembodiedintelligence",
+      "title_en": "$η_0$-RL Towards General Embodied Intelligence",
+      "pushed_date": "2026-12-30"
+    },
+    {
+      "arxiv_id": "2612.45193",
+      "normalized_url": "https://arxiv.org/abs/2612.45193",
+      "normalized_title": "ora:acontrolledstudyofscaffoldingandactionabstractionforopenrobot-useagents",
+      "title_en": "ORA: A Controlled Study of Scaffolding and Action Abstraction for Open Robot-Use Agents",
+      "pushed_date": "2026-12-30"
+    },
+    {
+      "arxiv_id": "2612.45387",
+      "normalized_url": "https://arxiv.org/abs/2612.45387",
+      "normalized_title": "lookaheadtogether,actlocally:learningasharedpredictivebrainformulti-robotmanipulation",
+      "title_en": "Look Ahead Together, Act Locally: Learning a Shared Predictive Brain for Multi-Robot Manipulation",
+      "pushed_date": "2026-12-30"
+    },
+    {
+      "arxiv_id": "2612.45358",
+      "normalized_url": "https://arxiv.org/abs/2612.45358",
+      "normalized_title": "mimicduo:co-designeddifferentiablephysicsandpolicylearningforgeneralhumanoidmotiontrackinginminutes",
+      "title_en": "MimicDuo: Co-Designed Differentiable Physics and Policy Learning for General Humanoid Motion Tracking in Minutes",
+      "pushed_date": "2026-12-30"
     }
   ]
 }

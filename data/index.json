@@ -1,8 +1,19 @@
 {
-  "updated_at": "2026-12-29T09:45:49+08:00",
-  "total_days": 21,
-  "total_papers": 193,
+  "updated_at": "2026-12-30T09:44:09+08:00",
+  "total_days": 22,
+  "total_papers": 202,
   "dates": [
+    {
+      "date": "2026-12-30",
+      "edition_type": "weekday",
+      "total_papers": 9,
+      "dexterous_count": 4,
+      "expanded_count": 5,
+      "open_source_count": 3,
+      "five_star_count": 4,
+      "trend_preview": "- **Robot-Use Agent 迈入 RLVR 与开源代码实操阶段**：η0-RL 与 ORA 证明，将物理操作转化为“3D 标定感知 + 代码工具调用”并辅以纯仿真 RLVR，已可实现零人类演示到实体双臂机器人的零样本迁移与物理自调试。\n- **接触物理与触觉世界...",
+      "has_weekly_spotlight": false
+    },
     {
       "date": "2026-12-29",
       "edition_type": "weekday",
