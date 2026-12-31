@@ -1,8 +1,19 @@
 {
-  "updated_at": "2026-12-30T09:44:09+08:00",
-  "total_days": 22,
-  "total_papers": 202,
+  "updated_at": "2026-12-31T09:43:27+08:00",
+  "total_days": 23,
+  "total_papers": 211,
   "dates": [
+    {
+      "date": "2026-12-31",
+      "edition_type": "weekday",
+      "total_papers": 9,
+      "dexterous_count": 4,
+      "expanded_count": 5,
+      "open_source_count": 0,
+      "five_star_count": 1,
+      "trend_preview": "- **灵巧手真机自进化与新控制范式并行**：SoftSkill 与 RS2R 分别通过“柔顺硬件+在线 RL”和“仿真-策略递归协同演化”在多指灵巧手真机上实现近零失误突破，同时 V2W（权重空间编程）与 US0（22-DoF 统一执行协议）正探索免梯度训练与跨本体解耦的...",
+      "has_weekly_spotlight": false
+    },
     {
       "date": "2026-12-30",
       "edition_type": "weekday",

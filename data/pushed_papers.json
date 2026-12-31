@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T09:44:09+08:00",
+  "updated_at": "2026-12-31T09:43:27+08:00",
   "entries": [
     {
       "arxiv_id": "2612.07741",
@@ -1414,6 +1414,69 @@
       "normalized_title": "mimicduo:co-designeddifferentiablephysicsandpolicylearningforgeneralhumanoidmotiontrackinginminutes",
       "title_en": "MimicDuo: Co-Designed Differentiable Physics and Policy Learning for General Humanoid Motion Tracking in Minutes",
       "pushed_date": "2026-12-30"
+    },
+    {
+      "arxiv_id": "2612.47051",
+      "normalized_url": "https://arxiv.org/abs/2612.47051",
+      "normalized_title": "unlockingreliabledexterousmanipulationfromreal-worldonlinelearningthroughasofthand",
+      "title_en": "Unlocking reliable dexterous manipulation from real-world online learning through a soft hand",
+      "pushed_date": "2026-12-31"
+    },
+    {
+      "arxiv_id": "2612.46234",
+      "normalized_url": "https://arxiv.org/abs/2612.46234",
+      "normalized_title": "recursivesim-to-real:co-evolvingasimulatorandapolicythroughphysicalself-improvement",
+      "title_en": "Recursive Sim-to-Real: Co-Evolving a Simulator and a Policy through Physical Self-Improvement",
+      "pushed_date": "2026-12-31"
+    },
+    {
+      "arxiv_id": "2612.46069",
+      "normalized_url": "https://arxiv.org/abs/2612.46069",
+      "normalized_title": "v2w:vision-guidedprecisiondexterousmanipulationviaweight-spaceprogramming",
+      "title_en": "V2W: Vision-Guided Precision Dexterous Manipulation via Weight-Space Programming",
+      "pushed_date": "2026-12-31"
+    },
+    {
+      "arxiv_id": "2612.45982",
+      "normalized_url": "https://arxiv.org/abs/2612.45982",
+      "normalized_title": "oneactionprotocolforallrobots",
+      "title_en": "One Action Protocol for All Robots",
+      "pushed_date": "2026-12-31"
+    },
+    {
+      "arxiv_id": "2612.46910",
+      "normalized_url": "https://arxiv.org/abs/2612.46910",
+      "normalized_title": "robox:scaffoldingend-to-endtrainingforrobotmanipulationagents",
+      "title_en": "RoboX: Scaffolding End-to-End Training for Robot Manipulation Agents",
+      "pushed_date": "2026-12-31"
+    },
+    {
+      "arxiv_id": "2612.47164",
+      "normalized_url": "https://arxiv.org/abs/2612.47164",
+      "normalized_title": "worv-0:nativerobotcontrolwithmemoryandreasoningfromsimulateddemonstrations",
+      "title_en": "WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations",
+      "pushed_date": "2026-12-31"
+    },
+    {
+      "arxiv_id": "2612.46308",
+      "normalized_url": "https://arxiv.org/abs/2612.46308",
+      "normalized_title": "robota-pd:compressingreasoningandacceleratingtraininginrobot-useagentsviaprivilegeddistillation",
+      "title_en": "Robota-PD: Compressing Reasoning and Accelerating Training in Robot-Use Agents via Privileged Distillation",
+      "pushed_date": "2026-12-31"
+    },
+    {
+      "arxiv_id": "2612.46774",
+      "normalized_url": "https://arxiv.org/abs/2612.46774",
+      "normalized_title": "keepwhatyouknow,fixasyougo:evolvingvision-language-actionmodelsbeyonddemonstrations",
+      "title_en": "Keep What You Know, Fix As You Go: Evolving Vision-Language-Action Models Beyond Demonstrations",
+      "pushed_date": "2026-12-31"
+    },
+    {
+      "arxiv_id": "2612.46184",
+      "normalized_url": "https://arxiv.org/abs/2612.46184",
+      "normalized_title": "roborel:bayesoptimalofflinemetareinforcementlearningforroboticmanipulation",
+      "title_en": "RoBOReL: Bayes Optimal Offline Meta Reinforcement Learning for Robotic Manipulation",
+      "pushed_date": "2026-12-31"
     }
   ]
 }
