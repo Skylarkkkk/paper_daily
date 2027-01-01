@@ -1,8 +1,19 @@
 {
-  "updated_at": "2026-12-31T09:43:27+08:00",
-  "total_days": 23,
-  "total_papers": 211,
+  "updated_at": "2027-01-01T09:43:49+08:00",
+  "total_days": 24,
+  "total_papers": 220,
   "dates": [
+    {
+      "date": "2027-01-01",
+      "edition_type": "weekday",
+      "total_papers": 9,
+      "dexterous_count": 4,
+      "expanded_count": 5,
+      "open_source_count": 0,
+      "five_star_count": 1,
+      "trend_preview": "- **真机实时化与系统级提速**：从 $\\pi_{0.5}$ 单卡 60 Hz 闭环重规划到 AnthroVLA 的锚定实时分块（A-RTC），VLA 与全身控制正突破推理延迟与分块停顿瓶颈，加速落地动态真机操作。\n- **无权重更新的具身 Agent 与记忆/检索范式*...",
+      "has_weekly_spotlight": false
+    },
     {
       "date": "2026-12-31",
       "edition_type": "weekday",

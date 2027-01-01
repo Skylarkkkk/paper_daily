@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T09:43:27+08:00",
+  "updated_at": "2027-01-01T09:43:49+08:00",
   "entries": [
     {
       "arxiv_id": "2612.07741",
@@ -1477,6 +1477,69 @@
       "normalized_title": "roborel:bayesoptimalofflinemetareinforcementlearningforroboticmanipulation",
       "title_en": "RoBOReL: Bayes Optimal Offline Meta Reinforcement Learning for Robotic Manipulation",
       "pushed_date": "2026-12-31"
+    },
+    {
+      "arxiv_id": "2612.44148",
+      "normalized_url": "https://arxiv.org/abs/2612.44148",
+      "normalized_title": "egotui:egocentrictactileuniversalinterfacefromhumantohumanoid",
+      "title_en": "EgoTUI: Egocentric Tactile Universal Interface from Human to Humanoid",
+      "pushed_date": "2027-01-01"
+    },
+    {
+      "arxiv_id": "2612.42549",
+      "normalized_url": "https://arxiv.org/abs/2612.42549",
+      "normalized_title": "bringing$π_{0.5}$to60hz:real-timeinferencefordynamicdexterousmanipulation",
+      "title_en": "Bringing $π_{0.5}$ to 60 Hz: Real-Time Inference for Dynamic Dexterous Manipulation",
+      "pushed_date": "2027-01-01"
+    },
+    {
+      "arxiv_id": "2612.42300",
+      "normalized_url": "https://arxiv.org/abs/2612.42300",
+      "normalized_title": "dexharness:harnesslearningfordexterousmanipulation",
+      "title_en": "DexHarness: Harness Learning for Dexterous Manipulation",
+      "pushed_date": "2027-01-01"
+    },
+    {
+      "arxiv_id": "2612.41909",
+      "normalized_url": "https://arxiv.org/abs/2612.41909",
+      "normalized_title": "dexwar:reliabledexterousmanipulationviaworldmodel-guidedactionrefinement",
+      "title_en": "DexWAR: Reliable Dexterous Manipulation via World Model-Guided Action Refinement",
+      "pushed_date": "2027-01-01"
+    },
+    {
+      "arxiv_id": "2612.49157",
+      "normalized_url": "https://arxiv.org/abs/2612.49157",
+      "normalized_title": "anthrovla:towardshuman-likewhole-bodyintelligence",
+      "title_en": "AnthroVLA: Towards Human-Like Whole-Body Intelligence",
+      "pushed_date": "2027-01-01"
+    },
+    {
+      "arxiv_id": "2612.48582",
+      "normalized_url": "https://arxiv.org/abs/2612.48582",
+      "normalized_title": "robodb:retrieval-augmentedrobotin-contextlearningfrominternetdemonstrations",
+      "title_en": "RoboDB: Retrieval-Augmented Robot In-Context Learning from Internet Demonstrations",
+      "pushed_date": "2027-01-01"
+    },
+    {
+      "arxiv_id": "2612.48606",
+      "normalized_url": "https://arxiv.org/abs/2612.48606",
+      "normalized_title": "memi:reverse-engineeringwhatrobotsshouldremember",
+      "title_en": "MEMI: Reverse-Engineering What Robots Should Remember",
+      "pushed_date": "2027-01-01"
+    },
+    {
+      "arxiv_id": "2612.48879",
+      "normalized_url": "https://arxiv.org/abs/2612.48879",
+      "normalized_title": "he-fastsac:heterogeneoustrainingobjectivesformassivelyparalleloff-policyreinforcementlearning",
+      "title_en": "HE-FastSAC: Heterogeneous Training Objectives for Massively Parallel Off-Policy Reinforcement Learning",
+      "pushed_date": "2027-01-01"
+    },
+    {
+      "arxiv_id": "2612.48168",
+      "normalized_url": "https://arxiv.org/abs/2612.48168",
+      "normalized_title": "flowmapcreditassignmentfordiffusionreinforcementlearning",
+      "title_en": "Flow Map Credit Assignment for Diffusion Reinforcement Learning",
+      "pushed_date": "2027-01-01"
     }
   ]
 }
