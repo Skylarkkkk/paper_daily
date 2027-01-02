@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T09:43:49+08:00",
+  "updated_at": "2027-01-02T09:43:42+08:00",
   "entries": [
     {
       "arxiv_id": "2612.07741",
@@ -1540,6 +1540,69 @@
       "normalized_title": "flowmapcreditassignmentfordiffusionreinforcementlearning",
       "title_en": "Flow Map Credit Assignment for Diffusion Reinforcement Learning",
       "pushed_date": "2027-01-01"
+    },
+    {
+      "arxiv_id": "2612.49599",
+      "normalized_url": "https://arxiv.org/abs/2612.49599",
+      "normalized_title": "dexfacet:capability-factoredlearningforlong-horizonbimanualdexterousmanipulation",
+      "title_en": "DexFacet: Capability-Factored Learning for Long-Horizon Bimanual Dexterous Manipulation",
+      "pushed_date": "2027-01-02"
+    },
+    {
+      "arxiv_id": "2612.49752",
+      "normalized_url": "https://arxiv.org/abs/2612.49752",
+      "normalized_title": "dexgentransfer:cross-embodimentdexterousgraspgenerationwithtraining-freeinteractionadaptation",
+      "title_en": "DexGenTransfer: Cross-Embodiment Dexterous Grasp Generation with Training-Free Interaction Adaptation",
+      "pushed_date": "2027-01-02"
+    },
+    {
+      "arxiv_id": "2612.50100",
+      "normalized_url": "https://arxiv.org/abs/2612.50100",
+      "normalized_title": "dextactile-harness:visuotactilein-contextlearningfordexterousmanipulation",
+      "title_en": "DexTactile-Harness: Visuotactile In-Context Learning for Dexterous Manipulation",
+      "pushed_date": "2027-01-02"
+    },
+    {
+      "arxiv_id": "2612.50477",
+      "normalized_url": "https://arxiv.org/abs/2612.50477",
+      "normalized_title": "wheretotouchtograspapartiallyoccludedpart:touchingwherethegraspsuccessprobabilityrisesmost",
+      "title_en": "Where to Touch to Grasp a Partially Occluded Part: Touching Where the Grasp Success Probability Rises Most",
+      "pushed_date": "2027-01-02"
+    },
+    {
+      "arxiv_id": "2612.49210",
+      "normalized_url": "https://arxiv.org/abs/2612.49210",
+      "normalized_title": "ora:real-time,long-contextrobotintelligence",
+      "title_en": "Ora: Real-Time, Long-Context Robot Intelligence",
+      "pushed_date": "2027-01-02"
+    },
+    {
+      "arxiv_id": "2612.51192",
+      "normalized_url": "https://arxiv.org/abs/2612.51192",
+      "normalized_title": "dreamone:video-onlydreamingenablesself-improvingunifiedworld-actionmodels",
+      "title_en": "DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models",
+      "pushed_date": "2027-01-02"
+    },
+    {
+      "arxiv_id": "2612.51119",
+      "normalized_url": "https://arxiv.org/abs/2612.51119",
+      "normalized_title": "ittakestwo:learningfromreplayedrobotfailuresviaproactiveandreactivetakeovers",
+      "title_en": "It Takes Two: Learning from Replayed Robot Failures via Proactive and Reactive Takeovers",
+      "pushed_date": "2027-01-02"
+    },
+    {
+      "arxiv_id": "2612.49308",
+      "normalized_url": "https://arxiv.org/abs/2612.49308",
+      "normalized_title": "openlam:alatentactionfoundationmodelforworldmodelingandrobotcontrol",
+      "title_en": "OpenLAM: A Latent Action Foundation Model for World Modeling and Robot Control",
+      "pushed_date": "2027-01-02"
+    },
+    {
+      "arxiv_id": "2612.51082",
+      "normalized_url": "https://arxiv.org/abs/2612.51082",
+      "normalized_title": "theweightofintelligence:howmanyexpertsdoesarobotneed?",
+      "title_en": "The Weight of Intelligence: How Many Experts Does a Robot Need?",
+      "pushed_date": "2027-01-02"
     }
   ]
 }

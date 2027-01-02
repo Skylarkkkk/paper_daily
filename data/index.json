@@ -1,8 +1,19 @@
 {
-  "updated_at": "2027-01-01T09:43:49+08:00",
-  "total_days": 24,
-  "total_papers": 220,
+  "updated_at": "2027-01-02T09:43:42+08:00",
+  "total_days": 25,
+  "total_papers": 229,
   "dates": [
+    {
+      "date": "2027-01-02",
+      "edition_type": "saturday",
+      "total_papers": 9,
+      "dexterous_count": 4,
+      "expanded_count": 5,
+      "open_source_count": 4,
+      "five_star_count": 3,
+      "trend_preview": "- **灵巧操作走向“能力解耦 + 跨本体/触觉增强”**：DexFacet 将长程规划、双臂协同与手内微操按监督信号拆解协作，DexGenTransfer 借助 MANO 实现跨五种灵巧手免训练真机抓取，DexTactile-Harness 则推动多模态 Agent 视触...",
+      "has_weekly_spotlight": false
+    },
     {
       "date": "2027-01-01",
       "edition_type": "weekday",
